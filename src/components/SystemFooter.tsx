@@ -50,8 +50,8 @@ export default function SystemFooter() {
             <a href="#home" className="system-footer-wordmark" aria-label={en ? "Hayden Design — back to top" : "Hayden Design — 返回顶部"}>HAYDEN <span>+</span> DESIGN</a>
             <p>{en ? "Connecting human factors research, engineering thinking, and interface design." : "以人因研究连接工程思维与界面设计。"}</p>
             <nav aria-label={en ? "Footer navigation" : "页脚导航"}>
-              <a href="#research">{en ? "Research" : "人因研究"}</a>
-              <a href="#projects">{en ? "Projects" : "精选作品"}</a>
+              <a href="#projects">{en ? "Project gallery" : "作品画廊"}</a>
+              <a href="#capabilities">{en ? "Capabilities" : "核心能力"}</a>
               <a href="#method">{en ? "Method" : "设计流程"}</a>
               <a href="#about">{en ? "About" : "关于我"}</a>
             </nav>

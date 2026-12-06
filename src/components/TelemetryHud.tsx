@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
 import { useLanguage } from "../context/LanguageContext";
 
-const chapters = ["home", "research", "projects", "capabilities", "method", "about", "contact"] as const;
+const chapters = ["home", "projects", "capabilities", "method", "about", "contact"] as const;
 
 /** Local page state only: no eye tracking, persistence, or network telemetry. */
 export default function TelemetryHud() {

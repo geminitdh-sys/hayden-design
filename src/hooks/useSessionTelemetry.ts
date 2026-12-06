@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const SECTION_IDS = ["home", "research", "projects", "capabilities", "method", "about", "contact"] as const;
+const SECTION_IDS = ["home", "projects", "capabilities", "method", "about", "contact"] as const;
 
 /** Local, page-session counters. No storage, network requests, or pointer sampling. */
 export function useSessionTelemetry() {

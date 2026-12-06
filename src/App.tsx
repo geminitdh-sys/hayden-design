@@ -7,8 +7,7 @@ import { useLayoutEffect } from "react";
 import { MotionConfig } from "motion/react";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
-import ResearchSection from "./components/ResearchSection";
-import ProjectsSection from "./components/ProjectsSection";
+import HomeGallerySection from "./components/HomeGallerySection";
 import CapabilitiesSection from "./components/CapabilitiesSection";
 import MethodSection from "./components/MethodSection";
 import AboutSection from "./components/AboutSection";
@@ -60,10 +59,7 @@ function HomePage() {
       <Navbar />
       <HeroSection />
       <MotionConfig reducedMotion="user" transition={{ duration: 0.6, ease: LAB_EASE }}>
-        <SectionDivider />
-        <ResearchSection />
-        <SectionDivider />
-        <ProjectsSection />
+        <HomeGallerySection />
         <SectionDivider />
         <CapabilitiesSection />
         <SectionDivider />

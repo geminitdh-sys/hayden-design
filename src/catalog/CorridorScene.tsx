@@ -16,6 +16,7 @@ export type CorridorHandle = {
   getItemRect: (id: string) => ScreenRect | null;
 };
 export type CorridorSceneProps = {
+  embedded?: boolean;
   language: Language;
   reducedMotion: boolean;
   active: boolean;
@@ -306,11 +307,13 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
         const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
         if (!drag.moved && Math.hypot(dx, dy) > 6) {
           drag.moved = true;
-          if (focusedId) { drag.blocked = true; exitFocus(); }
+          // A vertical gesture belongs to the homepage, including on touch devices.
+          if (current.current.embedded && Math.abs(dy) > Math.abs(dx)) drag.blocked = true;
+          else if (focusedId) { drag.blocked = true; exitFocus(); }
         }
         if (drag.moved && !drag.blocked) {
           glide = null;
-          targetAngle = drag.angle + (Math.abs(dx) > Math.abs(dy) ? dx : dy) * (small ? .0042 : .0022);
+          targetAngle = drag.angle + (current.current.embedded || Math.abs(dx) > Math.abs(dy) ? dx : dy) * (small ? .0042 : .0022);
         }
       }
       wake();
@@ -346,6 +349,7 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
     };
     const onWheel = (event: WheelEvent) => {
       if (!current.current.active || !started) return;
+      if (current.current.embedded && !event.shiftKey) return;
       event.preventDefault();
       if (focusedId) { exitFocus(); return; }
       glide = null;
@@ -355,6 +359,10 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (!current.current.active || !started || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (current.current.embedded) {
+        if (!visible || !(event.target instanceof Node) || !host.closest(".catalog-app")?.contains(event.target)) return;
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") return;
+      }
       if (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable='true']")) return;
       if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(event.key)) {
         event.preventDefault();

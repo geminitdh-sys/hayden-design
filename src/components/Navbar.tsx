@@ -7,7 +7,6 @@ export default function Navbar({ page = "home", onProjectsClick }: { page?: "hom
   const { language } = useLanguage();
 
   const navLinks = [
-    { nameEn: "Research", nameZh: "人因研究", slugEn: "Research" },
     { nameEn: "Projects", nameZh: "项目", slugEn: "Projects" },
     { nameEn: "Capabilities", nameZh: "能力", slugEn: "Capabilities" },
     { nameEn: "Process", nameZh: "流程", slugEn: "Process" },
@@ -16,7 +15,7 @@ export default function Navbar({ page = "home", onProjectsClick }: { page?: "hom
   ];
 
   const getSlug = (slugEn: string) => {
-    if (slugEn === "Projects") return assetUrl("projects.html");
+    if (slugEn === "Projects") return page === "projects" ? assetUrl("projects.html") : "#projects";
     const hash = slugEn === "Capabilities" ? "#capabilities" : slugEn === "Process" ? "#method" : `#${slugEn.toLowerCase().replace(/\s+/g, "-")}`;
     return page === "projects" ? assetUrl(hash) : hash;
   };

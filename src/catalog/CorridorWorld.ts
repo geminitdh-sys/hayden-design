@@ -188,7 +188,11 @@ export class CorridorWorld {
     const labelCanvas = createLabelCanvas(item, this.language);
     const sign = new THREE.Group();
     sign.name = `side-sign-${item.id}`;
-    sign.position.set(-width / 2 - .18, height / 2 - .52, 0);
+    // The inner wall faces the opposite direction. Its local right edge is the
+    // far edge when approaching along the corridor, keeping the sign clear of
+    // the artwork instead of projecting across its near-side silhouette.
+    const signSide = side === "inner" ? 1 : -1;
+    sign.position.set(signSide * (width / 2 + .18), height / 2 - .52, 0);
     const signGeometry = this.ownGeometry(new THREE.BoxGeometry(.026, .96, .72));
     const signBody = new THREE.Mesh(signGeometry, this.ownMaterial(new THREE.MeshBasicMaterial({ color: "#FAF9F6", transparent: false, opacity: 1, depthWrite: true })));
     signBody.position.z = .40;

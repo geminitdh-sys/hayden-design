@@ -110,6 +110,13 @@ for (const exhibit of world.exhibits) {
   assert.equal(exhibit.signBody.material.depthWrite, true);
   assert.equal(exhibit.signBody.material.opacity, 1);
   assert.equal(exhibit.signBody.material.color.getHexString(), "faf9f6");
+  // Along the normal decreasing-angle walk, the sign belongs to the far edge
+  // of either wall's artwork. The inner wall needs the opposite local side.
+  const approach = walkPose(exhibit.angle + .45, false);
+  const observer = new THREE.Vector3(approach.r * Math.cos(approach.th), approach.y, approach.r * Math.sin(approach.th));
+  const signCenter = exhibit.sign.localToWorld(new THREE.Vector3(0, 0, .40));
+  const oppositeEdge = exhibit.group.localToWorld(new THREE.Vector3(-exhibit.sign.position.x, exhibit.sign.position.y, .40));
+  assert.ok(signCenter.distanceTo(observer) > oppositeEdge.distanceTo(observer), "wing signs sit beyond their artwork when approached, not across its near edge");
   const faceNormal = new THREE.Vector3(0, 0, 1).transformDirection(exhibit.label.matrixWorld);
   const reverseNormal = new THREE.Vector3(0, 0, 1).transformDirection(exhibit.labelReverse.matrixWorld);
   close(faceNormal.dot(reverseNormal), -1);

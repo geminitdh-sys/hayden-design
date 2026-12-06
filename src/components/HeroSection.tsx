@@ -70,7 +70,7 @@ export default function HeroSection() {
         {PROJECTS.map(project => <a key={project.id} href={project.href}>{project.code} // {en ? project.title : project.titleZh}<ArrowUpRight size={14} /></a>)}
       </nav>
       <div className="portrait-tools">
-        <a className="portrait-scroll" href="#research" aria-label={en ? "Scroll to research" : "向下探索人因研究"}><ArrowDown size={16} /></a>
+        <a className="portrait-scroll" href="#projects" aria-label={en ? "Scroll to the project gallery" : "向下探索作品画廊"}><ArrowDown size={16} /></a>
         <button className="portrait-pause" type="button" disabled={reducedMotion || phase !== "ready"} aria-pressed={paused || reducedMotion}
           aria-label={reducedMotion ? (en ? "Reduced motion enabled" : "已启用减少动态效果") : paused ? (en ? "Resume animation" : "继续动画") : (en ? "Pause animation" : "暂停动画")}
           title={reducedMotion ? (en ? "Reduced motion enabled" : "已启用减少动态效果") : paused ? (en ? "Resume animation" : "继续动画") : (en ? "Pause animation" : "暂停动画")}
