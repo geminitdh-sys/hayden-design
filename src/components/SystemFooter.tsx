@@ -95,7 +95,11 @@ export default function SystemFooter() {
             </div>
           </div>
         </div>
-        <div className="system-footer-baseline"><span>© 2026 HAYDEN DESIGN. {en ? "ALL RIGHTS RESERVED." : "版权所有。"}</span><span><i aria-hidden="true" />{en ? "END OF TRANSMISSION / KEEP EXPLORING" : "本页探索告一段落 / 保持好奇"}</span></div>
+        <div className="system-footer-baseline">
+          <span>© 2026 HAYDEN DESIGN. {en ? "ALL RIGHTS RESERVED." : "版权所有。"}</span>
+          <a href={assetUrl(`/model-credits.html#${en ? "en" : "zh"}`)}>{en ? "PORTRAIT MODEL CREDITS" : "粒子肖像 · 模型鸣谢"}</a>
+          <span><i aria-hidden="true" />{en ? "END OF TRANSMISSION / KEEP EXPLORING" : "本页探索告一段落 / 保持好奇"}</span>
+        </div>
       </div>
     </footer>
   );

@@ -1,0 +1,189 @@
+import assert from "node:assert/strict";
+import * as THREE from "three";
+import { ITEMS, SHELVES } from "../src/catalog/data";
+import { CorridorWorld } from "../src/catalog/CorridorWorld";
+import {
+  INNER_RADIUS, INNER_SLOTS, OUTER_SLOTS, RADIUS, SHELF_ARC, TAU, WALK_STEP, cameraNearPlane, dampAngle, focusPose, galleryFov,
+  interpolatePose, itemPlacement, nearestAngle, nextWalkAngle, shelfAtAngle,
+  shelfStart, walkOffset, walkPose, type Pose,
+} from "../src/catalog/corridorMath";
+
+const close = (a: number, b: number, tolerance = 1e-6) => assert.ok(Math.abs(a - b) < tolerance, `${a} != ${b}`);
+assert.equal(new Set(ITEMS.map(item => item.id)).size, 15);
+assert.equal(OUTER_SLOTS, 15);
+assert.equal(INNER_SLOTS, 10);
+for (const [index, shelf] of SHELVES.entries()) {
+  assert.equal(shelf.items.length, 5);
+  const positions = shelf.items.map((_, itemIndex) => itemPlacement(index, itemIndex));
+  assert.equal(positions.filter(item => item.side === "outer").length, 3);
+  assert.equal(positions.filter(item => item.side === "inner").length, 2);
+  close(positions[0].angle, -index * SHELF_ARC - Math.PI / 15);
+  for (const placement of positions) {
+    const slots = placement.side === "outer" ? OUTER_SLOTS : INNER_SLOTS;
+    const slot = -placement.angle / TAU * slots - .5;
+    close(slot, Math.round(slot));
+  }
+  for (const placement of positions) {
+    assert.ok(-placement.angle >= index * SHELF_ARC - 1e-8);
+    assert.ok(-placement.angle < (index + 1) * SHELF_ARC);
+  }
+  for (const portrait of [false, true]) {
+    const offset = walkOffset(portrait);
+    assert.equal(shelfAtAngle(shelfStart(shelf.id, offset), offset), shelf.id);
+    assert.equal(shelfAtAngle(shelfStart(shelf.id, offset) - 5 * TAU, offset), shelf.id);
+    close(nextWalkAngle(offset, offset, 1), offset - WALK_STEP);
+    close(nextWalkAngle(offset, offset, -1), offset + WALK_STEP);
+  }
+}
+close(dampAngle(0, 1, .36), 1 - Math.exp(-1));
+close(dampAngle(dampAngle(0, 1, .18), 1, .18), dampAngle(0, 1, .36));
+close(dampAngle(0, 1, 0), 0);
+assert.ok(Math.abs(nearestAngle(-TAU + .1, -.1) - -.1) < .21);
+for (let angle = -20; angle < 20; angle += .13) assert.ok(Math.abs(nearestAngle(2.9, angle) - angle) <= Math.PI);
+const start = walkPose(.14, false);
+const end = focusPose(-.6, "outer", false);
+assert.deepEqual(interpolatePose(start, end, 0), start);
+for (const key of ["th", "r", "yaw", "y", "pitch"] as const) close(interpolatePose(start, end, 1)[key], end[key]);
+const half = interpolatePose(start, end, .5);
+close((half.th - start.th) / (end.th - start.th), .9375);
+close((half.yaw - start.yaw) / (end.yaw - start.yaw), .75);
+for (const portrait of [false, true]) {
+  for (const side of ["outer", "inner"] as const) {
+    const pose = focusPose(0, side, portrait);
+    close(side === "outer" ? RADIUS - pose.r : pose.r - INNER_RADIUS, portrait ? 6 : 5.05);
+    if (portrait) close(cameraNearPlane(pose.r), 1.2);
+    else assert.ok(pose.r > INNER_RADIUS && pose.r < RADIUS);
+  }
+}
+close(cameraNearPlane(walkPose(0, false).r), .05);
+// The opposite wing's full depth envelope is clipped at the requested 6 m dolly.
+assert.ok(cameraNearPlane(12) > Math.hypot(INNER_RADIUS + .04 + .76, 3.2 / 2 + .18 + .013) - 12);
+
+// Canvas is only a test double here; browser checks cover artwork and actual pixels.
+const noop = () => {};
+const gradient = { addColorStop: noop };
+const context = new Proxy({}, {
+  get: (_, key) => key === "measureText" ? (text: string) => ({ width: text.length * 20 })
+    : key === "createLinearGradient" || key === "createRadialGradient" ? () => gradient : noop,
+  set: () => true,
+});
+const originalDocument = globalThis.document;
+Object.defineProperty(globalThis, "document", {
+  configurable: true, writable: true,
+  value: { createElement: () => ({ width: 0, height: 0, getContext: () => context }) },
+});
+const renderer = { capabilities: { getMaxAnisotropy: () => 16 } } as THREE.WebGLRenderer;
+const world = new CorridorWorld(renderer, "en", noop);
+assert.equal(world.exhibits.length, 15);
+assert.equal(new Set(world.exhibits.map(exhibit => exhibit.item.id)).size, 15);
+world.group.traverse(object => {
+  if (object instanceof THREE.Mesh) {
+    for (const material of [object.material].flat()) assert.notEqual(material.blending, THREE.AdditiveBlending, "museum lighting uses natural blending, not colored glow");
+  }
+  assert.ok(!object.name.startsWith("ceiling-guide-"), "the luminous ceiling rings are removed");
+});
+const camera = new THREE.PerspectiveCamera(56, 1440 / 900, .05, 100);
+function applyPose(pose: Pose) {
+  camera.near = cameraNearPlane(pose.r);
+  camera.updateProjectionMatrix();
+  const ct = Math.cos(pose.th), st = Math.sin(pose.th);
+  camera.position.set(pose.r * ct, pose.y, pose.r * st);
+  camera.lookAt(camera.position.x + Math.cos(pose.yaw) * st + Math.sin(pose.yaw) * ct, pose.y + pose.pitch,
+    camera.position.z - Math.cos(pose.yaw) * ct + Math.sin(pose.yaw) * st);
+  camera.updateMatrixWorld();
+}
+const ray = new THREE.Raycaster();
+for (const exhibit of world.exhibits) {
+  assert.equal(exhibit.art.material.map?.colorSpace, THREE.SRGBColorSpace);
+  assert.equal(exhibit.art.material.map?.anisotropy, 16);
+  applyPose(focusPose(exhibit.angle, exhibit.side, false));
+  const target = exhibit.art.getWorldPosition(new THREE.Vector3());
+  ray.set(camera.position, target.clone().sub(camera.position).normalize());
+  ray.near = camera.near;
+  assert.equal(world.pick(ray)?.item.id, exhibit.item.id, "front-facing art must be selectable on both walls");
+  const rect = world.projectRect(exhibit.item.id, camera, { left: 0, top: 0, width: 1440, height: 900 } as DOMRect);
+  assert.ok(rect && rect.width > 100 && rect.height > 80);
+  close(rect!.left + rect!.width / 2, 720, .01);
+  assert.equal(exhibit.label.material.map, exhibit.labelReverse.material.map);
+  assert.equal(exhibit.label.material.side, THREE.FrontSide);
+  assert.equal(exhibit.signBody.material.transparent, false);
+  assert.equal(exhibit.signBody.material.depthWrite, true);
+  assert.equal(exhibit.signBody.material.opacity, 1);
+  assert.equal(exhibit.signBody.material.color.getHexString(), "faf9f6");
+  const faceNormal = new THREE.Vector3(0, 0, 1).transformDirection(exhibit.label.matrixWorld);
+  const reverseNormal = new THREE.Vector3(0, 0, 1).transformDirection(exhibit.labelReverse.matrixWorld);
+  close(faceNormal.dot(reverseNormal), -1);
+  // Neither readable side uses a mirrored transform or a back-face material.
+  assert.ok(exhibit.label.matrixWorld.determinant() > 0 && exhibit.labelReverse.matrixWorld.determinant() > 0);
+  for (const face of [exhibit.label, exhibit.labelReverse]) {
+    const position = face.getWorldPosition(new THREE.Vector3());
+    const normal = new THREE.Vector3(0, 0, 1).transformDirection(face.matrixWorld);
+    ray.near = .05;
+    ray.set(position.clone().addScaledVector(normal, .4), normal.clone().negate());
+    assert.equal(world.pick(ray)?.item.id, exhibit.item.id, "both side-wing faces must open their own case");
+  }
+}
+for (const [width, height] of [[375, 812], [320, 900]]) {
+  camera.aspect = width / height;
+  camera.fov = galleryFov(camera.aspect, Math.max(...SHELVES.map(shelf => shelf.width)));
+  for (const exhibit of world.exhibits) {
+    applyPose(focusPose(exhibit.angle, exhibit.side, true));
+    const rect = world.projectRect(exhibit.item.id, camera, { left: 0, top: 0, width, height } as DOMRect);
+    assert.ok(rect && rect.left > 10 && rect.left + rect.width < width - 10, "large panels retain portrait side margins");
+    assert.ok(rect!.top > 180 && rect!.top + rect!.height < height - 200, "portrait panels avoid navigation and lower controls");
+    const target = exhibit.art.getWorldPosition(new THREE.Vector3());
+    ray.near = camera.near;
+    ray.set(camera.position, target.clone().sub(camera.position).normalize());
+    assert.equal(world.pick(ray)?.item.id, exhibit.item.id, "opposite-wall signs cannot intercept portrait focus");
+  }
+}
+for (const side of ["outer", "inner"] as const) {
+  const onWall = world.exhibits.filter(exhibit => exhibit.side === side).sort((a, b) => a.angle - b.angle);
+  const radius = side === "outer" ? RADIUS : INNER_RADIUS;
+  for (let i = 0; i < onWall.length; i++) {
+    const next = onWall[(i + 1) % onWall.length];
+    const gap = Math.abs(nearestAngle(next.angle, onWall[i].angle) - onWall[i].angle) * radius;
+    assert.ok(gap > (onWall[i].width + next.width) / 2 + .18 + .72 + 1, "occupied slots leave over 1 m around the enlarged panels and wings");
+  }
+}
+camera.aspect = 1440 / 900;
+camera.fov = 56;
+applyPose(walkPose(0, false));
+ray.set(camera.position, new THREE.Vector3(-1, 0, 0));
+assert.equal(world.pick(ray), undefined, "the inner pillar blocks back-side exhibits");
+const selected = world.exhibits[0];
+world.updateHighlights(selected.item.id, null, 0, true);
+close(selected.highlight, 1);
+assert.equal(selected.innerEdge.material.color.getHexString(), SHELVES[0].accent.slice(1).toLowerCase());
+const fixedSignZ = selected.sign.position.z;
+for (const shelf of SHELVES) {
+  const exhibit = world.exhibits.find(work => work.item.shelf === shelf.id)!;
+  world.updateHighlights(null, exhibit.item.id, 0, true);
+  assert.equal(exhibit.innerEdge.material.color.getHexString(), shelf.accent.slice(1).toLowerCase());
+  close(exhibit.lightStrip.material.opacity, 1);
+  close(exhibit.art.position.z, .108);
+  close(exhibit.frame.position.z, .078);
+  close(exhibit.shadow.material.opacity, .24);
+  applyPose(focusPose(exhibit.angle, exhibit.side, false));
+  const floatingRect = world.projectRect(exhibit.item.id, camera, {left:0, top:0, width:1440, height:900} as DOMRect);
+  assert.ok(floatingRect && floatingRect.width > 100, "Flyer retains the projected floating artwork bounds");
+}
+world.updateHighlights(null, null, 0, true);
+close(selected.highlight, 0);
+close(selected.lightStrip.material.opacity, 1);
+close(selected.sign.position.z, fixedSignZ);
+close(selected.art.position.z, .068);
+close(selected.shadow.material.opacity, .18);
+const oldArt = selected.art.material.map!;
+let disposedArt = 0;
+oldArt.addEventListener("dispose", () => disposedArt++);
+world.setLanguage("zh");
+assert.equal(disposedArt, 1);
+let disposedGeometry = 0;
+selected.art.geometry.addEventListener("dispose", () => disposedGeometry++);
+world.dispose();
+world.dispose();
+assert.equal(disposedGeometry, 1);
+assert.equal(world.group.children.length, 0);
+Object.defineProperty(globalThis, "document", { configurable: true, writable: true, value: originalDocument });
+console.log("PASS: corridor slots, distinct projects, sector transitions, shortest-path glides, inertia, mobile camera fit, both-wall picking, occlusion, projected Flyers and resource cleanup.");

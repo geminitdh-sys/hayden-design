@@ -1,0 +1,282 @@
+export type Language = "zh" | "en";
+export type Localized = { zh: string; en: string };
+export type ShelfId = "uiux" | "product" | "video";
+export type CatalogAccordion = { id: string; title: Localized; body: Localized };
+export type CatalogItem = {
+  id: string;
+  shelf: ShelfId;
+  code: string;
+  title: Localized;
+  subtitle: Localized;
+  year: string;
+  role: Localized;
+  tools: string[];
+  summary: Localized;
+  /** Independent cover image URL. Null keeps the generated technical artwork. */
+  cover: string | null;
+  /** A video source URL, such as ./videos/attention-study.mp4. No autoplay is used. */
+  videoUrl: string | null;
+  /** Optional display duration. Placeholder examples are labelled as concept previews. */
+  duration: string | null;
+  accordions: CatalogAccordion[];
+  /** Existing full case-study route, when available. */
+  caseHref?: string;
+};
+export type CatalogShelf = {
+  id: ShelfId;
+  index: number;
+  title: Localized;
+  kicker: string;
+  accent: string;
+  width: number;
+  height: number;
+  items: CatalogItem[];
+};
+
+export const localized = (value: Localized, language: Language) => value[language];
+const text = (zh: string, en: string): Localized => ({ zh, en });
+const accordions = (background: Localized, solution: Localized, output: Localized): CatalogAccordion[] => [
+  { id: "background", title: text("设计背景", "Design context"), body: background },
+  { id: "solution", title: text("核心方案", "Design approach"), body: solution },
+  { id: "output", title: text("工具与产出", "Tools & outcomes"), body: output },
+];
+
+/** Three independent shelves, five unique projects each. Replace media URLs in place. */
+export const SHELVES: CatalogShelf[] = [
+  {
+    id: "uiux", index: 1, title: text("UI/UX 设计", "UI & UX"), kicker: "UI & UX",
+    accent: "#0D8A4B", width: 3.10, height: 1.94,
+    items: [
+      {
+        id: "conning-display", shelf: "uiux", code: "01.01",
+        title: text("船舶驾控台", "Conning Display"),
+        subtitle: text("用视觉注意力组织航行信息", "Navigation shaped by visual attention"),
+        year: "2026", role: text("HMI 设计 / 人因研究", "HMI design / Human factors research"),
+        tools: ["Figma", "Tobii Pro Lab", "Python"],
+        summary: text("以视觉注意力与眼动评估为线索，重构船舶驾控台的核心信息层级，让界面响应航行场景与操作任务。", "A maritime HMI study connecting visual attention, eye-tracking evaluation and scenario-based information hierarchy."),
+        cover: null, videoUrl: null, duration: null, caseHref: "/projects/conning-display",
+        accordions: accordions(
+          text("高负荷航行任务要求操作者快速辨识航向、航速与告警。研究关注密集信息与任务优先级之间的关系。", "High-load navigation requires quick recognition of heading, speed and alerts. The study considers dense information in relation to task priorities."),
+          text("把核心航行信息拆解为组件，并围绕港内航行、靠泊等场景调整尺寸、位置、表现形态与对比度。", "Core navigation data becomes a component system, with size, position, visual form and contrast adapted to harbor navigation and berthing."),
+          text("使用 Figma 构建界面，结合 Tobii Pro Lab 与 Python 分析 RFT、TTFF、AFC 指标。完整案例保留研究过程与页面展示。", "Figma supports interface construction; Tobii Pro Lab and Python support RFT, TTFF and AFC analysis. The full case retains the research and design documentation."),
+        ),
+      },
+      {
+        id: "pawmind", shelf: "uiux", code: "01.02",
+        title: text("爪语通", "PawMind"),
+        subtitle: text("看懂它没说的情绪", "Understand what they cannot say"),
+        year: "2026", role: text("UI/UX 设计 / 产品设计", "UI/UX design / Product design"),
+        tools: ["Figma", "AI-assisted design"],
+        summary: text("围绕宠物照护场景，将图像、声音和行为线索转化为可解释的情绪提示与温和的互动建议。", "A pet companion concept translating visual, audio and behavioral cues into explainable emotional insights and gentle care suggestions."),
+        cover: null, videoUrl: null, duration: null, caseHref: "/projects/pawmind",
+        accordions: accordions(
+          text("宠物无法直接表达感受，照护者需要把零散的行为线索放回具体情境中理解。", "Pets cannot describe their feelings directly. Caregivers need to understand scattered behavioral cues in context."),
+          text("以观察、理解和行动构建体验路径，使分析结果保持可解释性，并明确区分线索与确定结论。", "The experience follows observation, interpretation and action, keeping insights explainable and distinguishing cues from firm conclusions."),
+          text("以 Figma 与 AI 辅助设计推进界面探索。当前展板为占位封面，完整案例可查看现有 App 设计页面。", "Figma and AI-assisted design support interface exploration. This panel uses placeholder artwork; the full case presents the existing app designs."),
+        ),
+      },
+      {
+        id: "attention-atlas", shelf: "uiux", code: "01.03",
+        title: text("注意力图谱", "Attention Atlas"),
+        subtitle: text("研究界面的概念预览", "A research interface concept"),
+        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
+        tools: ["Canvas", "SVG", "Figma"],
+        summary: text("概念预览：把注视、扫视路径与兴趣区组织为一个可探索的研究工作台。当前图形与数据均为展示示意。", "Concept preview: an exploratory workbench for fixations, scanpaths and areas of interest. Graphics and data are illustrative."),
+        cover: null, videoUrl: null, duration: null,
+        accordions: accordions(
+          text("设想研究者需要在任务时间线与注意力分布之间来回对照。", "A proposed research workflow compares task timelines with attention distributions."),
+          text("以统一时间轴连接热力图、兴趣区与观察笔记；保留数据来源与解读边界的空间。", "A common timeline connects heatmaps, areas of interest and observation notes, with space for data provenance and interpretation limits."),
+          text("此条目用于展示后续案例结构。计划放入研究流程、可交互原型与结果图，当前不代表已完成实验。", "This entry reserves a future case structure for research workflows, interactive prototypes and findings. It does not represent a completed experiment."),
+        ),
+      },
+      {
+        id: "mobility-console", shelf: "uiux", code: "01.04",
+        title: text("行途座舱", "Mobility Console"),
+        subtitle: text("驾驶信息界面的概念预览", "A driving information concept"),
+        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
+        tools: ["Figma", "Motion study"],
+        summary: text("概念预览：探索驾驶状态、导航提示与任务切换之间的信息层级，以克制的动态反馈表达状态变化。", "Concept preview: an information hierarchy for driving state, navigation and task changes, using restrained motion to communicate transitions."),
+        cover: null, videoUrl: null, duration: null,
+        accordions: accordions(
+          text("围绕驾驶场景中有限的注意力资源，设想更容易扫读的信息组织方式。", "The concept considers glanceable information under the limited attention available while driving."),
+          text("把持续信息、临时提示和需要操作的内容分层，探索提示出现与消退的节奏。", "Persistent information, temporary cues and actionable content occupy separate layers, with deliberate cue timing."),
+          text("此条目预留座舱布局、状态动效与原型演示；占位仪表数值不代表车辆实测数据。", "Reserved for cockpit layouts, state transitions and prototype demonstrations. Placeholder instrument values are not vehicle measurements."),
+        ),
+      },
+      {
+        id: "field-notes", shelf: "uiux", code: "01.05",
+        title: text("田野笔记", "Field Notes"),
+        subtitle: text("面向观察与归纳的概念预览", "A concept for observation and synthesis"),
+        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
+        tools: ["Figma", "Information architecture"],
+        summary: text("概念预览：把现场片段、访谈线索与设计假设连接起来，帮助研究过程保留情境与证据。", "Concept preview: connecting field observations, interview cues and design hypotheses while preserving context and evidence."),
+        cover: null, videoUrl: null, duration: null,
+        accordions: accordions(
+          text("分散的文字、图片与录音容易脱离原始观察情境，难以回溯设计判断的来源。", "Scattered notes, images and recordings can lose the context needed to trace a design judgment."),
+          text("以事件为单位组织材料，用标签、关联与版本记录呈现从观察到判断的过程。", "Materials are organized around events, with tags, links and revision history tracing observations into interpretations."),
+          text("此条目为案例占位，预留信息架构、任务路径及研究工具原型。", "A case placeholder reserved for information architecture, task flows and a research-tool prototype."),
+        ),
+      },
+    ],
+  },
+  {
+    id: "product", index: 2, title: text("产品设计", "Product Design"), kicker: "PRODUCT DESIGN",
+    accent: "#A66328", width: 2.75, height: 2.06,
+    items: [
+      {
+        id: "haier", shelf: "product", code: "02.01",
+        title: text("超越屏幕", "Beyond the Screen"),
+        subtitle: text("海尔厨电的具身交互探索", "Embodied interaction for Haier appliances"),
+        year: "2026", role: text("交互设计 / 产品体验设计", "Interaction design / Product experience"),
+        tools: ["Embodied interaction", "Scenario design"],
+        summary: text("从厨电的产品属性与自然行为出发，用味觉记录串联冰箱、烟机与灶台，让烹饪保持参与感与记忆。", "Flavor memory connects a refrigerator, hood and cooktop through their physical properties and natural behavior, preserving participation in cooking."),
+        cover: null, videoUrl: null, duration: null, caseHref: "/projects/haier",
+        accordions: accordions(
+          text("当 AI 提升烹饪效率，产品仍需要回应人的参与、感知与情感记忆。", "As AI improves cooking efficiency, appliances still need to support participation, perception and emotional memory."),
+          text("减少不必要的抽象，让感知、记录、对话与参与融入真实的厨房活动。", "Reduce unnecessary abstraction and embed sensing, recording, dialogue and participation within real kitchen activity."),
+          text("围绕味觉记录、具身交互与场景设计展开概念表达。完整案例展示三类厨电的交互探索。", "The concept uses flavor memory, embodied interaction and scenario design. The full case documents the three appliance experiences."),
+        ),
+      },
+      {
+        id: "ctc-device", shelf: "product", code: "02.02",
+        title: text("CTC 检测设备", "CTC Detection Device"),
+        subtitle: text("以任务为中心的医疗设备设计", "Medical equipment organized around tasks"),
+        year: "2026", role: text("工业设计 / UI/UX 设计", "Industrial design / UI/UX design"),
+        tools: ["Task analysis", "Interaction design", "Usability evaluation"],
+        summary: text("将外观结构与界面设计放在同一条任务流程中，重组操作触点、维护通道与状态反馈。", "Enclosure and interface design share a task flow, reorganizing operating touchpoints, maintenance access and status feedback."),
+        cover: null, videoUrl: null, duration: null, caseHref: "/projects/ctc-device",
+        accordions: accordions(
+          text("CTC 富集与染色设备需要区分高频操作与维护任务，并清晰表达流程进度及告警。", "A CTC enrichment and staining system needs to separate frequent operation from maintenance, while clearly expressing progress and alerts."),
+          text("围绕人的操作路径组织产品结构，使高频触点更易到达，维护操作退出核心工作区。", "The physical structure follows operator tasks, making frequent touchpoints accessible and separating maintenance from the main working area."),
+          text("案例包括设备外观、操作界面与可用性评估的设计表达，不在此占位展板中给出临床效果结论。", "The case covers enclosure design, operating interfaces and usability evaluation. This placeholder makes no claims about clinical outcomes."),
+        ),
+      },
+      {
+        id: "tactile-dial", shelf: "product", code: "02.03",
+        title: text("触觉旋钮", "Tactile Dial"),
+        subtitle: text("手边控制器的概念预览", "A physical controller concept"),
+        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
+        tools: ["Rhino", "Prototyping"],
+        summary: text("概念预览：研究旋转、按压与触觉阻尼如何形成可理解的控制关系，连接数字状态与手部动作。", "Concept preview: exploring how rotation, pressing and tactile resistance connect digital state to hand movement."),
+        cover: null, videoUrl: null, duration: null,
+        accordions: accordions(
+          text("屏幕中的连续参数需要与手部操作建立稳定、容易理解的对应关系。", "Continuous on-screen parameters need a clear and consistent relationship with physical input."),
+          text("用形态、刻度与反馈节奏提示操作方向，设想一种可在不同任务中复用的旋钮控制器。", "Form, markings and feedback rhythm suggest input direction in a dial concept that can serve different tasks."),
+          text("此条目预留形态推演、三维模型与原型测试记录。图中尺寸标线为视觉示意。", "Reserved for form exploration, 3D models and prototype-testing records. Dimension marks are illustrative."),
+        ),
+      },
+      {
+        id: "modular-sensor", shelf: "product", code: "02.04",
+        title: text("模块感知器", "Modular Sensor"),
+        subtitle: text("环境设备的概念预览", "An environmental device concept"),
+        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
+        tools: ["Rhino", "CMF study"],
+        summary: text("概念预览：用模块化结构表达安装、维护与反馈，探索小型环境感知设备在空间中的存在方式。", "Concept preview: modular structure expresses installation, maintenance and feedback for a compact environmental sensing device."),
+        cover: null, videoUrl: null, duration: null,
+        accordions: accordions(
+          text("在公共空间中，设备既需要被识别，也需要让安装与维护步骤容易理解。", "Devices in shared spaces need to be recognizable, with understandable installation and maintenance steps."),
+          text("通过分层壳体、状态光与可拆卸模块，让产品结构与使用逻辑相互对应。", "Layered housings, status light and removable modules connect physical structure with use."),
+          text("此条目用于后续补入工业设计草图、结构表达与 CMF 方案，目前为独立概念占位。", "An independent concept placeholder for future industrial-design sketches, construction studies and CMF proposals."),
+        ),
+      },
+      {
+        id: "desktop-light", shelf: "product", code: "02.05",
+        title: text("静域台灯", "Quiet Field Light"),
+        subtitle: text("工作空间照明的概念预览", "A workspace lighting concept"),
+        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
+        tools: ["Rhino", "Light study"],
+        summary: text("概念预览：围绕专注与休息的节奏，探索灯具姿态、触点与柔和反馈之间的关系。", "Concept preview: exploring lamp posture, touchpoints and gentle feedback around the rhythm of focus and rest."),
+        cover: null, videoUrl: null, duration: null,
+        accordions: accordions(
+          text("桌面照明是一种长期伴随人的产品，调节动作与视觉存在感需要保持克制。", "Desk lighting accompanies people over long periods; adjustment and visual presence should remain restrained."),
+          text("通过可辨识的转轴与手边触点，把光的方向、亮度与人的动作联系起来。", "Legible pivots and accessible controls connect light direction and brightness to physical actions."),
+          text("此条目预留形态、关节结构与照明场景的设计研究，尚未提供产品实图。", "Reserved for form, joint construction and lighting-scenario studies. Product photography is not yet supplied."),
+        ),
+      },
+    ],
+  },
+  {
+    id: "video", index: 3, title: text("视频作品", "Motion & Film"), kicker: "MOTION & FILM",
+    accent: "#1B6B8A", width: 3.20, height: 1.80,
+    items: [
+      {
+        id: "attention-in-motion", shelf: "video", code: "03.01",
+        title: text("注意力的形状", "The Shape of Attention"),
+        subtitle: text("研究影像 / 概念预览", "Research film / Concept preview"),
+        year: "2026", role: text("影像预留 / 待补充", "Film placeholder / To be documented"),
+        tools: ["Motion study", "Storyboarding"],
+        summary: text("影像概念预览：用粒子、停留与路径讲述注意力如何在画面中移动。当前未接入视频，时长为版式示意。", "Film concept preview: particles, dwell and paths describe attention moving through a frame. No video is attached; the duration is illustrative."),
+        cover: null, videoUrl: null, duration: "00:42",
+        accordions: accordions(
+          text("探索如何把抽象的注意力概念转译为容易感知的时间与运动。", "Exploring how abstract attention concepts can become perceptible through time and movement."),
+          text("以停留、跳转和重组形成视觉段落，保留静默与留白的节奏。", "Dwell, jumps and reorganization form visual sequences, leaving room for silence and negative space."),
+          text("预留脚本、分镜、实验片段与成片。上传 videoUrl 后即可在案例页播放。", "Reserved for scripts, storyboards, experiments and a final film. Adding videoUrl enables playback on the case page."),
+        ),
+      },
+      {
+        id: "signal-studies", shelf: "video", code: "03.02",
+        title: text("信号练习", "Signal Studies"),
+        subtitle: text("动态图形 / 概念预览", "Motion graphics / Concept preview"),
+        year: "2026", role: text("影像预留 / 待补充", "Film placeholder / To be documented"),
+        tools: ["Motion study", "Sound sketch"],
+        summary: text("影像概念预览：以波形和节拍构建克制的视听关系，观察信息由噪声变得清晰的过程。当前未接入视频。", "Film concept preview: restrained audiovisual relationships built from waveforms and rhythm, tracing information emerging from noise. No video is attached."),
+        cover: null, videoUrl: null, duration: "01:06",
+        accordions: accordions(
+          text("把日常界面中的信号、等待与响应作为动态创作的起点。", "Signals, waiting and responses in everyday interfaces form the starting point for motion exploration."),
+          text("通过密度、频率与对齐建立连续段落，让亮点承担视觉转场的作用。", "Density, frequency and alignment create sequences, with light accents carrying transitions."),
+          text("预留动态图形测试、声音草图和输出版本；时长是占位封面的示例标记。", "Reserved for motion tests, sound sketches and exported versions. The duration is a placeholder label."),
+        ),
+      },
+      {
+        id: "material-dialogue", shelf: "video", code: "03.03",
+        title: text("材质对话", "Material Dialogue"),
+        subtitle: text("产品影像 / 概念预览", "Product film / Concept preview"),
+        year: "2026", role: text("影像预留 / 待补充", "Film placeholder / To be documented"),
+        tools: ["Lighting study", "Storyboarding"],
+        summary: text("影像概念预览：以缓慢的镜头和局部光照表达金属、玻璃与织物的差异。当前未接入视频。", "Film concept preview: slow framing and local light express the differences between metal, glass and fabric. No video is attached."),
+        cover: null, videoUrl: null, duration: "00:38",
+        accordions: accordions(
+          text("产品的触感无法直接穿过屏幕，需要通过光线、节奏与取景被间接感知。", "Tactility cannot pass directly through a screen; light, timing and framing help communicate it."),
+          text("在近景表面与整体轮廓之间切换，以有限的运动表达材料属性。", "Move between surface close-ups and overall silhouettes, using limited motion to suggest material qualities."),
+          text("预留灯光实验、镜头分解与产品短片，后续可独立替换封面和视频文件。", "Reserved for lighting experiments, shot breakdowns and a product short, with independently replaceable cover and video files."),
+        ),
+      },
+      {
+        id: "interface-rhythm", shelf: "video", code: "03.04",
+        title: text("界面节奏", "Interface Rhythm"),
+        subtitle: text("交互叙事 / 概念预览", "Interaction narrative / Concept preview"),
+        year: "2026", role: text("影像预留 / 待补充", "Film placeholder / To be documented"),
+        tools: ["Figma", "Motion study"],
+        summary: text("影像概念预览：将一次操作拆成预期、动作与反馈，探索界面运动如何表达因果。当前未接入视频。", "Film concept preview: expectation, action and response reveal how interface motion communicates cause and effect. No video is attached."),
+        cover: null, videoUrl: null, duration: "00:54",
+        accordions: accordions(
+          text("操作反馈既有时间长度，也有信息顺序，二者共同影响对系统状态的理解。", "Feedback has both duration and information order, which together influence how system state is understood."),
+          text("以简单界面构件串联输入、过渡与结果，让每一次运动都对应状态变化。", "Simple interface elements connect input, transition and outcome, giving each movement a state-related purpose."),
+          text("预留动效曲线、交互分镜与原型录屏。示例时长用于预览排版。", "Reserved for easing studies, interaction storyboards and prototype recordings. The sample duration supports the preview layout."),
+        ),
+      },
+      {
+        id: "quiet-machines", shelf: "video", code: "03.05",
+        title: text("安静的机器", "Quiet Machines"),
+        subtitle: text("空间叙事 / 概念预览", "Spatial narrative / Concept preview"),
+        year: "2026", role: text("影像预留 / 待补充", "Film placeholder / To be documented"),
+        tools: ["Spatial study", "Storyboarding"],
+        summary: text("影像概念预览：观察设备、空间与人的行动关系，用留白与微小变化记录技术的日常存在。当前未接入视频。", "Film concept preview: devices, spaces and human actions are observed through negative space and small changes. No video is attached."),
+        cover: null, videoUrl: null, duration: "01:12",
+        accordions: accordions(
+          text("机器不仅完成任务，也通过体量、声音和反馈参与空间中的体验。", "Machines participate in a space through scale, sound and feedback as well as the tasks they perform."),
+          text("以固定视角、缓慢推进和局部状态变化，记录产品与环境之间的关系。", "Fixed views, slow movement and local state changes explore relationships between products and their environments."),
+          text("预留空间分镜、场景测试与完整影片；本条目目前为可替换的作品占位。", "Reserved for spatial storyboards, scene tests and a complete film. This entry is currently a replaceable portfolio placeholder."),
+        ),
+      },
+    ],
+  },
+];
+
+export const ITEMS: CatalogItem[] = SHELVES.flatMap(shelf => shelf.items);
+export function getShelf(id: ShelfId): CatalogShelf {
+  return SHELVES.find(shelf => shelf.id === id)!;
+}
+export function getItem(id: string): CatalogItem | undefined {
+  return ITEMS.find(item => item.id === id);
+}

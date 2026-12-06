@@ -1,8 +1,9 @@
 import { useLanguage } from "../context/LanguageContext";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { assetUrl } from "../lib/assetUrl";
 import "./final-sections.css";
 
-export default function Navbar() {
+export default function Navbar({ page = "home", onProjectsClick }: { page?: "home" | "projects"; onProjectsClick?: () => void }) {
   const { language } = useLanguage();
 
   const navLinks = [
@@ -15,16 +16,16 @@ export default function Navbar() {
   ];
 
   const getSlug = (slugEn: string) => {
-    if (slugEn === "Capabilities") return "#capabilities";
-    if (slugEn === "Process") return "#method";
-    return `#${slugEn.toLowerCase().replace(/\s+/g, "-")}`;
+    if (slugEn === "Projects") return assetUrl("projects.html");
+    const hash = slugEn === "Capabilities" ? "#capabilities" : slugEn === "Process" ? "#method" : `#${slugEn.toLowerCase().replace(/\s+/g, "-")}`;
+    return page === "projects" ? assetUrl(hash) : hash;
   };
 
   return (
     <nav className="portfolio-nav lab-nav" aria-label={language === "en" ? "Main navigation" : "主导航"}>
       <div className="lab-nav-brand-row">
         <a
-          href="#home"
+          href={page === "projects" ? assetUrl("#home") : "#home"}
           className="lab-nav-brand"
         >
           HAYDEN<span className="nav-brand-mark">+</span>DESIGN
@@ -40,6 +41,8 @@ export default function Navbar() {
             <a
               key={link.slugEn}
               href={getSlug(link.slugEn)}
+              aria-current={page === "projects" && link.slugEn === "Projects" ? "page" : undefined}
+              onClick={page === "projects" && link.slugEn === "Projects" && onProjectsClick ? event => { event.preventDefault(); onProjectsClick(); } : undefined}
             >
               {language === "en" ? link.nameEn : link.nameZh}
             </a>
