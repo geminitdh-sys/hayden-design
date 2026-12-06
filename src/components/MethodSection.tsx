@@ -101,10 +101,6 @@ export default function MethodSection() {
 
   return (
     <section id="method" className="py-24 px-6 md:px-12 lg:px-20 bg-hero-bg relative z-20 border-t border-border/25">
-      {/* Background neon ambient line */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-      <div className="absolute top-1/4 left-10 w-72 h-72 bg-primary/2 blur-3xl pointer-events-none rounded-full" />
-
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           
@@ -161,7 +157,7 @@ export default function MethodSection() {
                 return (
                   <div
                     key={phase.number}
-                    className="relative group bg-secondary/10 hover:bg-secondary/25 border-l-2 border-border hover:border-primary/60 p-6 md:p-8 transition-all duration-300 rounded-r-md flex flex-col justify-between"
+                    className="relative group border-t border-border hover:border-primary/60 py-6 md:py-8 transition-colors duration-300 flex flex-col justify-between"
                   >
                     <div>
                       {/* Index Number & Connecting Line Style */}

@@ -1,153 +1,51 @@
-import React, { Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useState } from "react";
+import { ArrowDown, ArrowUpRight, Download, Pause, Play, ScanEye } from "lucide-react";
+import { useReducedMotion } from "motion/react";
 import { useLanguage } from "../context/LanguageContext";
 import { assetUrl } from "../lib/assetUrl";
+import AttentionHeatmap from "./AttentionHeatmap";
 
-const Spline = React.lazy(() => import("@splinetool/react-spline"));
-const MOBILE_POINTER_QUERY = "(hover: none), (pointer: coarse)";
+const AttentionScene = lazy(() => import("./AttentionScene"));
 
 export default function HeroSection() {
   const { language } = useLanguage();
-  const [isMobilePointer, setIsMobilePointer] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia(MOBILE_POINTER_QUERY);
-    const updateMobilePointer = () => setIsMobilePointer(mediaQuery.matches);
-
-    updateMobilePointer();
-    mediaQuery.addEventListener("change", updateMobilePointer);
-
-    return () => {
-      mediaQuery.removeEventListener("change", updateMobilePointer);
-    };
-  }, []);
-
-  const preservePageScroll = (event: React.WheelEvent<HTMLElement>) => {
-    event.stopPropagation();
-  };
-
-  const content = {
-    en: {
-      heading: "HAYDEN",
-      headingAccent: "DESIGN",
-      tagline: "Industrial Design · HMI · AI-assisted Design",
-      intro: "I am Hayden Tan",
-      subheading: "I design human-centered products and interfaces through research, systems thinking, and visual storytelling.",
-      viewProjects: "View Projects",
-      downloadResume: "Download Resume",
-      footerNote: "Selected works in industrial design, maritime HMI, AI-assisted UI, and product visualization."
-    },
-    zh: {
-      heading: "Tan Dehai",
-      headingAccent: "DESIGN",
-      tagline: "工业设计 · 人机交互 (HMI) · AI辅助设计",
-      intro: "我是谭德海",
-      subheading: "关注工业产品、智能界面与人因体验之间的关系，并通过研究驱动的方式构建设计方案。",
-      viewProjects: "查看相关项目",
-      downloadResume: "下载设计简历",
-      footerNote: "涵盖工业硬件设计、船舶人机交互(HMI)、AI辅助UI设计及高保真产品视觉化作品。"
-    }
-  };
-
-  const t = language === "en" ? content.en : content.zh;
+  const reducedMotion = useReducedMotion();
+  const [mode, setMode] = useState<"scanpath" | "field">("scanpath");
+  const [paused, setPaused] = useState(false);
+  const en = language === "en";
+  const frozen = paused || !!reducedMotion;
 
   return (
-    <section
-      className="relative min-h-screen flex items-end bg-hero-bg overflow-hidden"
-      onWheelCapture={preservePageScroll}
-    >
-      <svg width="0" height="0" aria-hidden="true" focusable="false" className="absolute">
-        <filter id="hero-blue-shift" colorInterpolationFilters="sRGB">
-          <feColorMatrix
-            type="matrix"
-            values="
-              1    0    0    0 0
-              0    .72  0    0 0
-              0    .48  1.08 0 0
-              0    0    0    1 0
-            "
-          />
-        </filter>
-      </svg>
-
-      {/* Spline 3D Background */}
-      <div
-        className={`absolute inset-0 w-full h-full z-0 hero-spline-background ${isMobilePointer ? "hero-spline-background-mobile pointer-events-none" : ""}`}
-        style={{ filter: "hue-rotate(259deg) saturate(1.8) contrast(1.05) url(#hero-blue-shift)" }}
-      >
-        <Suspense fallback={<div className="absolute inset-0 bg-hero-bg animate-pulse" />}>
-          <Spline
-            scene="https://prod.spline.design/Slk6b8kz3LRlKiyk/scene.splinecode"
-            className={`w-full h-full ${isMobilePointer ? "pointer-events-none" : ""}`}
-          />
-        </Suspense>
+    <section className="attention-hero" id="home" aria-labelledby="hero-title">
+      <Suspense fallback={null}><AttentionScene mode={mode} paused={frozen} /></Suspense>
+      <AttentionHeatmap paused={frozen} />
+      <div className="hero-grid" aria-hidden="true" />
+      <div className="hero-topline mono-label">
+        <span><span className="status-dot" /> HUMAN FACTORS / DESIGN RESEARCH</span>
+        <span className="hero-edition">PORTFOLIO &nbsp; 2026</span>
       </div>
-
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/30 z-[1] pointer-events-none" />
-
-      {/* Content container */}
-      <div className="relative z-10 pointer-events-none w-full max-w-[90%] sm:max-w-md lg:max-w-2xl px-6 md:px-10 pb-10 md:pb-16 pt-32 select-none">
-        
-        {/* Heading */}
-        <h1
-          className="text-[clamp(3rem,8vw,6rem)] font-bold leading-[1.05] tracking-[-0.05em] text-foreground mb-1 opacity-0 animate-fade-up"
-          style={{ animationDelay: "0.2s" }}
-        >
-          {t.heading} <span className="text-primary font-bold">{t.headingAccent}</span>
-        </h1>
-
-        {/* Industrial Design · HMI · AI-assisted Design Label */}
-        <p
-          className="text-primary text-xs md:text-sm tracking-[0.15em] font-medium uppercase mb-3 md:mb-5 opacity-0 animate-fade-up"
-          style={{ animationDelay: "0.3s" }}
-        >
-          {t.tagline}
-        </p>
-
-        {/* Intro */}
-        <p
-          className="text-foreground/90 text-[clamp(1.125rem,2.2vw,1.75rem)] font-normal leading-relaxed mb-2 opacity-0 animate-fade-up"
-          style={{ animationDelay: "0.4s" }}
-        >
-          {t.intro}
-        </p>
-
-        {/* Subheading */}
-        <p
-          className="text-foreground/90 text-[clamp(1.125rem,2.2vw,1.75rem)] font-light leading-relaxed mb-4 md:mb-6 opacity-0 animate-fade-up"
-          style={{ animationDelay: "0.45s" }}
-        >
-          {t.subheading}
-        </p>
-
-        {/* Two CTA buttons */}
-        <div
-          className="flex flex-wrap gap-3 font-semibold mb-6 md:mb-8 opacity-0 animate-fade-up"
-          style={{ animationDelay: "0.6s" }}
-        >
-          <a
-            href="#projects"
-            className="bg-primary text-primary-foreground px-6 py-3 md:px-8 md:py-4 text-sm font-bold rounded-sm cursor-pointer hover:brightness-110 active:scale-[0.97] transition-all pointer-events-auto uppercase tracking-wider shadow-[0_4px_20px_rgba(235,92,32,0.15)]"
-          >
-            {t.viewProjects}
-          </a>
-          <a
-            href={assetUrl("/resume-hayden.pdf")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-white text-background px-6 py-3 md:px-8 md:py-4 text-sm font-bold rounded-sm cursor-pointer hover:brightness-90 active:scale-[0.97] transition-all pointer-events-auto uppercase tracking-wider text-center"
-          >
-            {language === "en" ? "Download Resume" : "下载简历"}
-          </a>
+      <div className="attention-hero-copy">
+        <p className="hero-signature">HAYDEN <span>/ {en ? "TAN DEHAI" : "谭德海"}</span></p>
+        <h1 id="hero-title">{en ? <>Human factors.<br /><span>Human futures.</span></> : <>人因研究<br /><span>驱动设计。</span></>}</h1>
+        <p className="hero-thesis">{en ? "Understand attention. Design for people." : "看见注意力，理解人与设计。"}</p>
+        <p className="hero-intro">{en ? "From eye-tracking experiments to intelligent interfaces, I turn evidence about human perception into considered design." : "从眼动实验到智能界面，将人的感知、认知与行为，转化为有依据的设计。"}</p>
+        <div className="hero-actions">
+          <a href="#projects" className="hero-primary-link">{en ? "Explore the work" : "探索设计项目"}<ArrowUpRight size={19} /></a>
+          <a href={assetUrl("/resume-hayden.pdf")} target="_blank" rel="noopener noreferrer" className="hero-resume" aria-label={en ? "Download resume" : "下载简历"} title={en ? "Download resume" : "下载简历"}><Download size={18} /></a>
         </div>
-
-        {/* Trust line */}
-        <p
-          className="text-muted-foreground/60 text-xs md:text-sm font-light mt-4 md:mt-6 opacity-0 animate-fade-up leading-relaxed"
-          style={{ animationDelay: "0.75s" }}
-        >
-          {t.footerNote}
-        </p>
+      </div>
+      <div className="eye-annotation annotation-top" aria-hidden="true"><span>01</span> VISUAL PERCEPTION</div>
+      <div className="eye-annotation annotation-bottom" aria-hidden="true"><span className="annotation-line" /> ATTENTION IS A DESIGN MATERIAL</div>
+      <div className="hero-controls">
+        <div className="scene-mode" role="group" aria-label={en ? "Visualization mode" : "可视化模式"}>
+          <button type="button" aria-pressed={mode === "scanpath"} onClick={() => setMode("scanpath")}><ScanEye size={15} />{en ? "Scanpath" : "注视轨迹"}</button>
+          <button type="button" aria-pressed={mode === "field"} onClick={() => setMode("field")}>{en ? "Attention field" : "注意力场"}</button>
+        </div>
+        <button type="button" className="scene-pause" disabled={!!reducedMotion} onClick={() => setPaused(!paused)} aria-label={frozen ? (en ? "Play animation" : "播放动画") : (en ? "Pause animation" : "暂停动画")} title={reducedMotion ? (en ? "Reduced motion enabled" : "已启用减少动态效果") : frozen ? (en ? "Play animation" : "播放动画") : (en ? "Pause animation" : "暂停动画")}>{frozen ? <Play size={15} /> : <Pause size={15} />}</button>
+      </div>
+      <div className="hero-bottomline mono-label">
+        <a href="#research"><ArrowDown size={16} /><span>{en ? "FROM PERCEPTION TO DESIGN" : "从感知出发"}</span></a>
+        <span className="simulation-label">{en ? "POINTER SIMULATION / NO EYE DATA COLLECTED" : "鼠标热力模拟 / 不采集眼动数据"}</span>
       </div>
     </section>
   );

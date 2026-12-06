@@ -1,0 +1,174 @@
+.pawmind-experience {
+  --pawmind-ink: #584650;
+  --pawmind-muted: #8b7d82;
+  --pawmind-purple: #8e779a;
+  --pawmind-mood: #b7c6a2;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--pawmind-ink);
+  background: #f6ede5;
+  border: 1px solid #e6d8cf;
+  border-radius: 6px;
+  text-align: left;
+}
+.pawmind-experience::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 80% 42%, #e6d7e58c 0, transparent 56%), radial-gradient(ellipse at 6% 85%, #f4dcca88, transparent 45%); }
+.pawmind-experience button { cursor: pointer; }
+.pawmind-experience button:focus-visible { outline: 2px solid #8b689c; outline-offset: 4px; }
+.pawmind-topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 38px; border-bottom: 1px solid #e3d8d1; }
+.pawmind-wordmark { display: inline-flex; align-items: center; gap: 9px; font-size: 21px; font-weight: 650; letter-spacing: -.03em; }
+.pawmind-wordmark > svg { color: #997799; transform: rotate(-12deg); }
+.pawmind-wordmark > span { margin-left: 6px; font-size: 12px; font-weight: 400; letter-spacing: 0; color: #9b898f; }
+.pawmind-edition { font-size: 10px; letter-spacing: .08em; color: #9b898f; }
+.pawmind-main { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 28px; padding: 36px 54px 35px; }
+.pawmind-story { min-width: 0; padding-block: 10px; }
+.pawmind-kicker { display: inline-flex; align-items: center; gap: 8px; color: #95758d; font-size: 11px; letter-spacing: .04em; }
+.pawmind-kicker svg { fill: #dbc6d3; stroke-width: 1.5; }
+.pawmind-story h4 { margin: 22px 0; font-size: clamp(37px, 4.4vw, 59px); font-weight: 480; line-height: 1.24; letter-spacing: -.045em; }
+.pawmind-story h4 em { color: #92799a; font-style: normal; }
+.pawmind-intro { color: #8d7c80; font-size: 14px; line-height: 1.9; white-space: pre-line; max-width: 330px; }
+.pawmind-mood-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 29px; }
+.pawmind-mood-options button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 13px; border: 1px solid #ddcdd6; border-radius: 24px; font-size: 12px; color: #8b7584; transition: background .25s, border-color .25s, color .25s; }
+.pawmind-mood-options button[aria-pressed="true"] { color: #fff8f4; border-color: #937c96; background: #937c96; box-shadow: 0 5px 12px #9d7c8b20; }
+.pawmind-mood-options button:hover:not([aria-pressed="true"]) { background: #eee0e8; color: #705d72; }
+.pawmind-story-note { display: flex; align-items: center; gap: 8px; margin-top: 19px; color: #9d8387; font-size: 11px; line-height: 1.7; min-height: 38px; }
+.pawmind-story-note > span { flex-shrink: 0; width: 5px; height: 5px; background: var(--pawmind-mood); border-radius: 50%; transition: background .5s; }
+.pawmind-observe { display: flex; align-items: center; justify-content: center; gap: 13px; min-height: 48px; margin-top: 20px; padding: 13px 24px; border-radius: 9px; background: #594852; color: #fff8ef; font-size: 13px; box-shadow: 0 8px 18px #5c495412; transition: background .2s, transform .2s; }
+.pawmind-observe:hover:not(:disabled) { background: #786071; transform: translateY(-2px); }
+.pawmind-observe:disabled { cursor: progress; background: #8d7987; }
+.pawmind-demo-note { max-width: 330px; margin-top: 14px; font-size: 10px; color: #a39195; line-height: 1.8; white-space: pre-line; }
+.pawmind-scene { position: relative; display: grid; place-items: center; min-width: 0; padding: 12px 0 26px; }
+.pawmind-orbit { position: absolute; border: 1px solid #dbc9d46e; border-radius: 50%; pointer-events: none; }
+.pawmind-orbit-one { width: 480px; height: 480px; top: 64px; transform: rotate(-16deg); animation: pawmind-orbit-breathe 9s ease-in-out infinite; }
+.pawmind-orbit-two { width: 400px; height: 540px; top: 20px; transform: rotate(28deg); border-color: #e4d4cd; animation: pawmind-orbit-breathe 11s -5s ease-in-out infinite; }
+.pawmind-phone { position: relative; width: 288px; max-width: 100%; padding: 15px 17px 0; border: 6px solid #fffaf6; outline: 1px solid #d9cdd2; border-radius: 38px; background: #fcf8f4; box-shadow: 12px 24px 35px -18px #9a768a55, -8px -4px 20px #ffffff90; transform: rotate(3deg); z-index: 1; transition: transform .65s ease; }
+.pawmind-scene:hover .pawmind-phone { transform: rotate(0deg) translateY(-3px); }
+.pawmind-phone-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #6e6069; font: 10px Consolas, monospace; padding: 0 1px 16px; }
+.pawmind-phone-top > i { width: 62px; height: 15px; background: #463f45; border-radius: 16px; margin-top: -4px; }
+.pawmind-phone-signal { font-size: 9px; letter-spacing: 1px; }
+.pawmind-app-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pawmind-app-header > div > span { display: block; color: #b19caa; font-size: 8px; line-height: 1.6; letter-spacing: .02em; }
+.pawmind-app-header strong { display: block; color: #65515d; font-size: 17px; font-weight: 550; margin-top: 3px; }
+.pawmind-avatar { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: #ede2e9; color: #99819b; }
+.pawmind-pet-stage { position: relative; overflow: hidden; margin-top: 17px; padding: 28px 0 6px; background: #f1ebe4; border-radius: 17px; transition: background .6s; }
+.pawmind-experience[data-mood="curious"] .pawmind-pet-stage { background: #f6ead6; }
+.pawmind-experience[data-mood="space"] .pawmind-pet-stage { background: #eee8f0; }
+.pawmind-pet-state { position: absolute; top: 11px; left: 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 8px; padding: 4px 7px; background: #fffbf4bc; border-radius: 12px; color: #9b8388; }
+.pawmind-pet-state > i { height: 4px; width: 4px; border-radius: 50%; background: var(--pawmind-mood); }
+.pawmind-puppy { display: block; width: 100%; height: auto; overflow: visible; }
+.pawmind-puppy-body { transform-origin: 160px 240px; animation: pawmind-breathe 4s ease-in-out infinite; }
+.pawmind-puppy-head { transform-origin: 160px 174px; transform: rotate(0); transition: transform .7s ease; }
+.pawmind-experience[data-mood="curious"] .pawmind-puppy-head { transform: rotate(-11deg); }
+.pawmind-experience[data-mood="space"] .pawmind-puppy-head { transform: translate(4px, 5px) rotate(8deg); }
+.pawmind-ear { transition: transform .7s ease; }
+.pawmind-ear-left { transform-origin: 119px 77px; }
+.pawmind-ear-right { transform-origin: 201px 77px; }
+.pawmind-experience[data-mood="curious"] .pawmind-ear-left { transform: rotate(22deg); }
+.pawmind-experience[data-mood="curious"] .pawmind-ear-right { transform: rotate(-16deg); }
+.pawmind-experience[data-mood="space"] .pawmind-ear-left { transform: rotate(-9deg); }
+.pawmind-experience[data-mood="space"] .pawmind-ear-right { transform: rotate(9deg); }
+.pawmind-tail { transform-origin: 222px 205px; animation: pawmind-tail-wag 2s ease-in-out infinite; }
+.pawmind-experience[data-mood="curious"] .pawmind-tail { animation-duration: .7s; }
+.pawmind-experience[data-mood="space"] .pawmind-tail { animation-duration: 6s; opacity: .8; }
+.pawmind-eye { transform-box: fill-box; transform-origin: center; animation: pawmind-blink 5.5s ease-in-out infinite; }
+.pawmind-experience[data-mood="relaxed"] .pawmind-eye { --pawmind-eye-scale: .7; }
+.pawmind-experience[data-mood="space"] .pawmind-eye { --pawmind-eye-scale: .8; }
+.pawmind-pet-symbol { animation: pawmind-symbol-float 4s ease-in-out infinite; }
+.pawmind-pet-name { display: block; text-align: center; margin-top: -6px; color: #ad8e81; font: 8px Consolas, monospace; letter-spacing: .13em; }
+.pawmind-pet-name > span { display: block; font-size: 7px; letter-spacing: .02em; color: #b9a397; margin-top: 3px; }
+.pawmind-scan-corners { position: absolute; inset: 32px 19px 29px; opacity: 0; transition: opacity .2s; }
+.pawmind-scan-corners > i { position: absolute; width: 16px; height: 16px; border-color: #a28da8; border-style: solid; }
+.pawmind-scan-corners > i:nth-child(1) { left: 0; top: 0; border-width: 1px 0 0 1px; border-radius: 5px 0 0; }
+.pawmind-scan-corners > i:nth-child(2) { right: 0; top: 0; border-width: 1px 1px 0 0; border-radius: 0 5px 0 0; }
+.pawmind-scan-corners > i:nth-child(3) { right: 0; bottom: 0; border-width: 0 1px 1px 0; border-radius: 0 0 5px; }
+.pawmind-scan-corners > i:nth-child(4) { left: 0; bottom: 0; border-width: 0 0 1px 1px; border-radius: 0 0 0 5px; }
+.pawmind-experience[data-scanning="true"] .pawmind-scan-corners { opacity: .8; }
+.pawmind-scan-line { position: absolute; top: 40px; left: 21px; right: 21px; height: 1px; background: #a48ba5; box-shadow: 0 -10px 18px 7px #bba5c03b; animation: pawmind-scan 1.1s ease-in-out infinite alternate; }
+.pawmind-emotion-card { display: flex; align-items: center; gap: 9px; min-height: 61px; margin-top: 12px; padding: 10px 11px; border: 1px solid #e9e0e7; border-radius: 12px; background: #f2ebf2; }
+.pawmind-emotion-icon { display: grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; color: #a183a1; background: #e5d8e7; }
+.pawmind-emotion-card > div > span { display: block; color: #a38ca6; font-size: 7px; line-height: 1.5; }
+.pawmind-emotion-card strong { display: block; font-size: 12px; font-weight: 550; line-height: 1.5; color: #806b84; margin-top: 3px; }
+.pawmind-cues { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 12px; margin: 13px 5px 0; }
+.pawmind-cues > span { display: flex; align-items: center; gap: 4px; color: #a29098; font-size: 8px; }
+.pawmind-cues > div { height: 3px; overflow: hidden; border-radius: 2px; background: #ede5e8; }
+.pawmind-cues > div > i { display: block; height: 100%; background: var(--pawmind-mood); transition: width .7s ease, background .5s; border-radius: 2px; }
+.pawmind-care-card { margin-top: 14px; padding: 10px 11px; border-radius: 10px; background: #f4efe6; border: 1px solid #ebe3d5; }
+.pawmind-care-card > span { display: flex; align-items: center; gap: 5px; font-size: 9px; color: #a38b70; }
+.pawmind-care-card p { margin-top: 6px; color: #8d7b6c; font-size: 10px; line-height: 1.75; }
+.pawmind-app-nav { display: flex; justify-content: space-around; padding-block: 14px 17px; gap: 10px; }
+.pawmind-app-nav > span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 7px; color: #c0b0b8; }
+.pawmind-app-nav .is-current { color: #9b7ca0; }
+.pawmind-phone::after { content: ""; position: absolute; bottom: 5px; left: 36%; width: 28%; height: 3px; background: #75656f; opacity: .5; border-radius: 3px; }
+.pawmind-floating-note { position: absolute; display: flex; align-items: center; gap: 9px; z-index: 2; background: #fffaf5f0; border: 1px solid #e9dfe2; box-shadow: 0 8px 25px #92768512; color: #a08597; animation: pawmind-note-float 6s ease-in-out infinite; }
+.pawmind-note-heart { left: -7%; top: 116px; padding: 14px 16px; border-radius: 17px 17px 17px 4px; font-size: 11px; transform: rotate(-8deg); }
+.pawmind-note-heart svg { stroke-width: 1.5; color: #ad8f9d; fill: #f2e4e5; }
+.pawmind-note-insight { right: -7%; bottom: 55px; width: 204px; padding: 13px; border-radius: 13px; animation-delay: -3s; }
+.pawmind-insight-icon { width: 29px; height: 29px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: #e9e0ed; color: #9c86aa; }
+.pawmind-note-insight strong { color: #927b8e; font-size: 9px; font-weight: 500; }
+.pawmind-note-insight p { color: #ab98a1; font-size: 8px; line-height: 1.7; margin-top: 3px; }
+.pawmind-bottomline { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; margin: 0 38px; border-top: 1px solid #e0d2d5; }
+.pawmind-journey { display: flex; align-items: center; gap: 16px; color: #947e8d; font-size: 11px; }
+.pawmind-journey > i { height: 1px; width: 30px; background: #cdb9c8; }
+.pawmind-journey > span:last-child { color: #84698e; }
+.pawmind-pause { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 9px 14px; font-size: 10px; color: #978494; border: 1px solid #d8c9d4; border-radius: 20px; }
+.pawmind-pause:hover { background: #eadfe8; }
+.pawmind-pause:disabled { opacity: .7; cursor: default; }
+.pawmind-footnote { padding: 0 38px 20px; font-size: 9px; color: #9e8b92; line-height: 1.8; }
+.pawmind-experience[data-running="false"] *, .pawmind-experience[data-running="false"] *::before, .pawmind-experience[data-running="false"] *::after { animation-play-state: paused !important; }
+@keyframes pawmind-breathe { 50% { transform: scale(1.015, 1.025); } }
+@keyframes pawmind-tail-wag { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+@keyframes pawmind-blink { 0%, 43%, 47%, 100% { transform: scaleY(var(--pawmind-eye-scale, 1)); } 45% { transform: scaleY(.08); } }
+@keyframes pawmind-symbol-float { 50% { transform: translateY(-5px); opacity: .7; } }
+@keyframes pawmind-note-float { 50% { translate: 0 -7px; } }
+@keyframes pawmind-orbit-breathe { 50% { scale: 1.04; opacity: .45; } }
+@keyframes pawmind-scan { to { top: calc(100% - 40px); } }
+@media (min-width: 1500px) { .pawmind-main { gap: 65px; padding-inline: 75px; } .pawmind-phone { width: 310px; } .pawmind-app-header strong { font-size: 18px; } .pawmind-emotion-card strong { font-size: 13px; } .pawmind-care-card p { font-size: 11px; } .pawmind-note-heart { left: -2%; } .pawmind-note-insight { right: -2%; } }
+@media (max-width: 1100px) { .pawmind-main { padding-inline: 32px; gap: 14px; } .pawmind-story h4 { font-size: 44px; } .pawmind-mood-options { gap: 6px; } .pawmind-mood-options button { padding-inline: 10px; font-size: 11px; } .pawmind-note-heart { left: -2%; padding: 11px 12px; font-size: 10px; } .pawmind-note-insight { width: 180px; right: -1%; } .pawmind-orbit-one { width: 380px; height: 430px; } .pawmind-orbit-two { width: 335px; height: 520px; } }
+@media (max-width: 760px) {
+  .pawmind-topline { padding: 20px 24px; }
+  .pawmind-edition { font-size: 8px; max-width: 110px; text-align: right; line-height: 1.7; }
+  .pawmind-main { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 30px 30px 20px; }
+  .pawmind-story { text-align: center; }
+  .pawmind-kicker { font-size: 10px; }
+  .pawmind-story h4 { font-size: 43px; margin-block: 18px; }
+  .pawmind-intro { max-width: 360px; margin-inline: auto; font-size: 13px; }
+  .pawmind-mood-options { justify-content: center; margin-top: 24px; gap: 7px; }
+  .pawmind-mood-options button { min-height: 43px; padding-inline: 14px; font-size: 12px; }
+  .pawmind-story-note { justify-content: center; min-height: 28px; margin-top: 15px; }
+  .pawmind-observe { margin-inline: auto; margin-top: 15px; }
+  .pawmind-demo-note { margin-inline: auto; }
+  .pawmind-scene { width: min(410px, 100%); margin-inline: auto; padding-block: 10px 24px; }
+  .pawmind-phone { width: 288px; }
+  .pawmind-note-heart { left: 0; top: 120px; }
+  .pawmind-note-insight { right: 0; bottom: 40px; }
+  .pawmind-bottomline { margin-inline: 24px; gap: 12px; }
+  .pawmind-journey { gap: 10px; font-size: 10px; }
+  .pawmind-journey > i { width: 20px; }
+  .pawmind-footnote { padding-inline: 24px; }
+}
+@media (max-width: 460px) {
+  .pawmind-topline { padding: 18px; gap: 10px; }
+  .pawmind-wordmark { font-size: 20px; gap: 7px; }
+  .pawmind-wordmark > span { display: none; }
+  .pawmind-main { padding: 27px 18px 16px; gap: 19px; }
+  .pawmind-story h4 { font-size: 39px; }
+  .pawmind-intro { font-size: 12px; }
+  .pawmind-mood-options { gap: 5px; }
+  .pawmind-mood-options button { font-size: 10px; gap: 5px; padding-inline: 10px; }
+  .pawmind-story-note { font-size: 10px; }
+  .pawmind-demo-note { font-size: 9px; }
+  .pawmind-scene { padding-inline: 3px; }
+  .pawmind-phone { transform: rotate(0); width: 278px; padding-inline: 13px; border-width: 5px; border-radius: 33px; }
+  .pawmind-scene:hover .pawmind-phone { transform: none; }
+  .pawmind-floating-note { display: none; }
+  .pawmind-orbit-one { width: 310px; height: 390px; top: 90px; }
+  .pawmind-orbit-two { width: 280px; height: 490px; top: 28px; }
+  .pawmind-app-header strong { font-size: 16px; }
+  .pawmind-bottomline { flex-wrap: wrap; justify-content: center; margin-inline: 18px; gap: 13px; padding-block: 16px; }
+  .pawmind-journey { justify-content: center; width: 100%; }
+  .pawmind-pause { min-height: 40px; font-size: 10px; }
+  .pawmind-footnote { text-align: center; padding-inline: 18px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pawmind-experience *, .pawmind-experience *::before, .pawmind-experience *::after { animation: none !important; transition: none !important; }
+}

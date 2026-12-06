@@ -17,6 +17,8 @@ type InfoItemProps = {
   value?: string | string[];
 };
 
+type CaseImage = string | { src: string; width: number; height: number };
+
 export default function ProjectDetail() {
   const { slug } = useParams();
   const { language } = useLanguage();
@@ -104,7 +106,7 @@ export default function ProjectDetail() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-10 lg:gap-16 mt-12 items-end">
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-3 mb-5">
                 <span className="text-primary font-mono text-sm">NO. {project.number}</span>
                 <span className="h-px w-12 bg-primary/40" />
@@ -113,7 +115,7 @@ export default function ProjectDetail() {
                 </span>
               </div>
 
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight uppercase leading-[0.98]">
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-normal uppercase leading-tight text-balance [overflow-wrap:anywhere]">
                 {title}
               </h1>
 
@@ -185,21 +187,35 @@ export default function ProjectDetail() {
           </div>
 
           <div className="flex flex-col items-center gap-10 md:gap-14">
-            {caseImages.map((image: string, index: number) => (
-              <figure key={image} className="w-full max-w-[1120px] mx-auto">
-                <img
-                  src={assetUrl(image)}
-                  alt={`${title} ${labels.imageAlt} ${index + 1}`}
-                  loading="lazy"
-                  className="w-full h-auto object-contain border border-border/30 bg-secondary/20 shadow-2xl"
-                />
-                <figcaption className="mt-3 text-center text-[10px] md:text-xs uppercase tracking-[0.18em] font-mono text-muted-foreground/70">
-                  {isEnglish
-                    ? `${labels.imagePage} ${formatPageNumber(index + 1)} ${labels.imageTotal} ${formatPageNumber(caseImages.length)}`
-                    : `${labels.imagePage} ${formatPageNumber(index + 1)} ${labels.imageTotal} ${formatPageNumber(caseImages.length)} 页`}
-                </figcaption>
-              </figure>
-            ))}
+            {caseImages.map((image: CaseImage, index: number) => {
+              const src = assetUrl(typeof image === "string" ? image : image.src);
+              return (
+                <figure key={src} className="w-full max-w-[1120px] mx-auto">
+                  <a
+                    href={src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={isEnglish ? "Open full-size image" : "查看原图"}
+                    className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  >
+                    <img
+                      src={src}
+                      alt={`${title} ${labels.imageAlt} ${index + 1}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={typeof image === "string" ? undefined : image.width}
+                      height={typeof image === "string" ? undefined : image.height}
+                      className="w-full h-auto object-contain border border-border/30 bg-secondary/20 shadow-2xl"
+                    />
+                  </a>
+                  <figcaption className="mt-3 text-center text-[10px] md:text-xs uppercase tracking-[0.18em] font-mono text-muted-foreground/70">
+                    {isEnglish
+                      ? `${labels.imagePage} ${formatPageNumber(index + 1)} ${labels.imageTotal} ${formatPageNumber(caseImages.length)}`
+                      : `${labels.imagePage} ${formatPageNumber(index + 1)} ${labels.imageTotal} ${formatPageNumber(caseImages.length)} 页`}
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
         </section>
       ) : null}

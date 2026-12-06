@@ -3,8 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useLayoutEffect } from "react";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
+import ResearchSection from "./components/ResearchSection";
 import ProjectsSection from "./components/ProjectsSection";
 import CapabilitiesSection from "./components/CapabilitiesSection";
 import MethodSection from "./components/MethodSection";
@@ -12,13 +14,14 @@ import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
 import { LanguageProvider } from "./context/LanguageContext";
 import ProjectDetail from "./pages/ProjectDetail";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { routerBasename } from "./lib/assetUrl";
 
 export default function App() {
   return (
     <LanguageProvider>
       <BrowserRouter basename={routerBasename()}>
+        <ScrollToRoute />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/projects/:slug" element={<ProjectDetail />} />
@@ -28,11 +31,27 @@ export default function App() {
   );
 }
 
+function ScrollToRoute() {
+  const { pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    const section = hash ? document.getElementById(hash.slice(1)) : null;
+    if (section) {
+      section.scrollIntoView({ behavior: "instant", block: "start" });
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
+
 function HomePage() {
   return (
     <div id="sentinel-landing-wrapper" className="bg-hero-bg min-h-screen relative font-sora selection:bg-primary/30 selection:text-white">
       <Navbar />
       <HeroSection />
+      <ResearchSection />
       <ProjectsSection />
       <CapabilitiesSection />
       <MethodSection />

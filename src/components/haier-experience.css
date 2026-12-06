@@ -1,0 +1,189 @@
+.haier-experience { --haier-copper: #eda971; --haier-light: #eee8d8; position: relative; isolation: isolate; overflow: hidden; color: var(--haier-light); background: #1b2922; border: 1px solid #556348; border-radius: 3px; box-shadow: 0 32px 75px -38px #0008; }
+.haier-experience::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 92% 40%, #bd916019, transparent 53%), linear-gradient(130deg, #81936b08, transparent 65%); }
+.haier-experience button { cursor: pointer; }
+.haier-experience :is(button, input):focus-visible { outline: 2px solid #e4b98d; outline-offset: 5px; }
+.haier-experience-top { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 36px; border-bottom: 1px solid #66735844; }
+.haier-experience-wordmark { display: inline-flex; align-items: center; gap: 15px; color: #e4e5d4; font: 11px Consolas, "SFMono-Regular", monospace; letter-spacing: .04em; }
+.haier-experience-wordmark::first-letter { font-size: 15px; }
+.haier-experience-wordmark > span { font-size: 15px; color: #8a9a7d; }
+.haier-experience-top > span:last-child { color: #a9b39c; font: 10px Consolas, monospace; }
+.haier-experience-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; padding: 36px 40px 0; }
+.haier-experience-heading h4 { margin: 0; font-size: clamp(30px, 3.2vw, 45px); line-height: 1.34; font-weight: 450; letter-spacing: -.03em; }
+.haier-experience-heading h4 em { color: #d5bc90; font-style: normal; }
+.haier-experience-heading > p { max-width: 220px; margin: 0 5px 7px 0; color: #aab49e; font-size: 13px; line-height: 1.95; }
+.haier-experience-main { display: grid; grid-template-columns: minmax(0, .76fr) minmax(0, 1.6fr); align-items: center; column-gap: 10px; padding: 12px 25px 20px 40px; }
+.haier-story { position: relative; z-index: 1; min-width: 0; padding: 22px 0 8px; }
+.haier-story-kicker { display: inline-flex; align-items: center; gap: 8px; font: 9px Consolas, monospace; color: var(--haier-copper); letter-spacing: .06em; }
+.haier-story-kicker svg { opacity: .8; }
+.haier-story-copy { min-height: 142px; }
+.haier-story-copy h5 { color: #e6e5d5; font-size: 20px; line-height: 1.65; font-weight: 450; margin: 12px 0 8px; }
+.haier-story-copy > p { color: #a7b29e; font-size: 12px; line-height: 1.95; margin: 0; max-width: 260px; }
+.haier-physical-control { margin-top: 18px; padding-top: 21px; border-top: 1px solid #79826940; min-height: 174px; }
+.haier-dial-row { display: flex; align-items: center; gap: 22px; }
+.haier-dial { width: 76px; height: 76px; flex-shrink: 0; padding: 7px; border: 1px solid #7c816153; border-radius: 50%; background: repeating-conic-gradient(from -130deg, #a9ad8e 0deg 1deg, transparent 1deg 12deg); position: relative; }
+.haier-dial::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #1d2a22; }
+.haier-dial > div { position: relative; width: 100%; height: 100%; border: 1px solid #a2a18a; border-radius: 50%; background: radial-gradient(circle at 28% 22%, #8d9077, #444c3c 60%, #222f24); box-shadow: 3px 5px 12px #0006, inset 0 0 0 3px #80847220; transform: rotate(var(--haier-dial-angle)); transition: transform .18s ease-out; }
+.haier-dial i { position: absolute; width: 3px; height: 12px; background: #f3b178; border-radius: 4px; top: 6px; left: calc(50% - 1.5px); box-shadow: 0 0 8px #ffbd8666; }
+.haier-dial-reading { min-width: 0; }
+.haier-dial-reading > span { display: block; font: 9px Consolas, monospace; color: #aab49b; letter-spacing: .04em; }
+.haier-dial-reading strong { display: block; color: #efd6ac; font-size: 25px; font-weight: 400; line-height: 1.4; margin-top: 3px; }
+.haier-dial-reading small { display: block; color: #9ca88f; font-size: 10px; margin-top: 3px; line-height: 1.5; }
+.haier-slider-label { display: flex; align-items: center; justify-content: space-between; color: #c5c8ad; font-size: 11px; margin-top: 17px; }
+.haier-slider-label > span { color: #d4b991; font: 11px Consolas, monospace; }
+.haier-range { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 28px; cursor: pointer; margin: 3px 0 0; background: transparent; touch-action: pan-y; }
+.haier-range::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(to right, #ddb185 0 var(--haier-range-fill), #556048 var(--haier-range-fill) 100%); }
+.haier-range::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; border: 3px solid #1d2a22; border-radius: 50%; background: #eec18e; box-shadow: 0 0 0 1px #c5a47c; margin-top: -6px; }
+.haier-range::-moz-range-track { height: 3px; background: #556048; }
+.haier-range::-moz-range-progress { height: 3px; background: #ddb185; }
+.haier-range::-moz-range-thumb { width: 13px; height: 13px; border: 2px solid #1d2a22; background: #eec18e; border-radius: 50%; }
+.haier-door-button { display: flex; align-items: center; gap: 12px; min-height: 49px; width: 100%; padding: 11px 14px; border: 1px solid #a5a081; color: #e7d8b8; border-radius: 3px; background: #82916a0d; font-size: 12px; text-align: left; }
+.haier-door-button:hover { background: #82916a26; }
+.haier-door-button > i { width: 7px; height: 7px; margin-left: auto; border-radius: 50%; border: 1px solid #b5ba91; }
+.haier-door-button > i.is-open { background: #eec18e; border-color: #eec18e; box-shadow: 0 0 9px #eec18e66; }
+.haier-flavor-memory { padding: 17px 0 0; transition: opacity .5s; }
+.haier-flavor-memory > span { color: #9da88a; font: 8px Consolas, monospace; letter-spacing: .12em; }
+.haier-flavor-memory > strong { display: block; color: #d6c6a6; font-size: 16px; font-weight: 400; margin: 4px 0 5px; }
+.haier-flavor-memory > p { color: #a6af97; font-size: 10px; line-height: 1.7; margin: 0; }
+.haier-flavor-memory[data-open="true"] > strong { color: #edc194; }
+.haier-interaction-hint { display: flex; align-items: center; gap: 7px; color: #b4ba9d; font-size: 10px; margin: 16px 0 0; line-height: 1.7; }
+.haier-interaction-hint svg { flex-shrink: 0; color: #b2bd9b; }
+.haier-kitchen { position: relative; min-width: 0; width: 100%; align-self: stretch; display: flex; align-items: center; justify-content: center; isolation: isolate; }
+.haier-kitchen-drawing { position: relative; z-index: 1; display: block; width: 100%; overflow: visible; }
+.haier-scene-orbit { position: absolute; z-index: -1; left: 22%; top: 12%; width: 70%; aspect-ratio: 1; border: 1px solid #9ea16b14; border-radius: 50%; }
+.haier-scene-orbit-two { left: 31%; top: 23%; width: 52%; border-style: dashed; animation: haier-orbit-drift 80s linear infinite; }
+.haier-room-line { fill: none; stroke: #728064; stroke-width: .6; opacity: .25; }
+.haier-kitchen-aura { opacity: calc(.3 + var(--haier-heat) * .6); transition: opacity .3s; animation: haier-warm-breathe 7s ease-in-out infinite; }
+.haier-fridge-door { transform-origin: 92px 260px; transform: skewY(0deg) scaleX(1); transition: transform 1s cubic-bezier(.22,.75,.2,1), filter .7s; }
+.haier-kitchen[data-open="true"] .haier-fridge-door { transform: skewY(-10deg) scaleX(.18); filter: brightness(.7); }
+.haier-fridge-light, .haier-fridge-contents { opacity: .18; transition: opacity .8s; }
+.haier-kitchen[data-open="true"] .haier-fridge-light, .haier-kitchen[data-open="true"] .haier-fridge-contents { opacity: .9; }
+.haier-fridge-sense { fill: none; stroke: #e5c79a; stroke-width: 1; opacity: 0; transition: opacity .6s; }
+.haier-kitchen[data-appliance="fridge"][data-open="false"] .haier-fridge-sense { opacity: .9; }
+.haier-fridge-sense circle { transform-origin: 166px 244px; animation: haier-sense-pulse 4s ease-in-out infinite; }
+.haier-fridge-sense circle:nth-child(2) { animation-delay: -2s; }
+.haier-fridge-body, .haier-hood-body, .haier-cooktop-body { opacity: .7; transition: opacity .7s, filter .7s; }
+.haier-kitchen[data-appliance="fridge"] .haier-fridge-body, .haier-kitchen[data-appliance="cooktop"] .haier-cooktop-body, .haier-kitchen[data-appliance="hood"] .haier-hood-body { opacity: 1; filter: drop-shadow(0 0 8px #cdaa6630); }
+.haier-burner-ring { fill: #d2965220; stroke: #9c8a5d; stroke-width: 1.2; }
+.haier-burner-back { opacity: .35; }
+.haier-heat-ring { fill: #eeb56a3b; stroke: #f6ba6f; stroke-width: 3; opacity: var(--haier-heat); filter: drop-shadow(0 0 7px #f8ba73); transition: opacity .3s; }
+.haier-flame { fill: none; stroke: #f6b76c; stroke-width: 4; stroke-linecap: round; opacity: var(--haier-heat); transform-origin: 416px 329px; animation: haier-flame-dance .9s ease-in-out infinite alternate; transition: opacity .3s; }
+.haier-food-simmer { animation: haier-simmer 2.4s ease-in-out infinite; }
+.haier-steam { opacity: calc(.2 + var(--haier-heat) * .65); transition: opacity .3s; }
+.haier-steam path { stroke-dasharray: 35 115; stroke-dashoffset: 40; animation: haier-steam-rise var(--haier-steam-speed) linear infinite; }
+.haier-steam path:nth-child(2) { animation-delay: -.8s; }
+.haier-steam path:nth-child(3) { animation-delay: -1.7s; }
+.haier-hood-light { opacity: .6; transition: opacity .5s; }
+.haier-kitchen[data-appliance="hood"] .haier-hood-light { opacity: 1; filter: drop-shadow(0 0 5px #eac795); }
+.haier-airflow { opacity: .14; transition: opacity .6s; }
+.haier-kitchen[data-appliance="hood"] .haier-airflow { opacity: calc(.2 + var(--haier-airflow) * .8); }
+.haier-airflow path { stroke-dasharray: 14 13; animation: haier-air-flow var(--haier-air-speed) linear infinite; }
+.haier-airflow path:nth-child(even) { animation-delay: -.6s; }
+.haier-room-annotation path { stroke: #65765c; stroke-width: .5; opacity: .5; }
+.haier-room-annotation text { font: 8px Consolas, monospace; fill: #8c9b7c; letter-spacing: 1px; }
+.haier-scene-caption { position: absolute; left: 35%; top: 4%; display: flex; align-items: center; gap: 8px; white-space: nowrap; color: #ccb996; font-size: 11px; }
+.haier-scene-caption > span { width: 4px; height: 4px; background: #d6ab74; border-radius: 50%; }
+.haier-scene-caption b { font-weight: 400; }
+.haier-caption-fridge { left: 12%; }
+.haier-appliance-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 40px; border-top: 1px solid #6c7c584d; border-bottom: 1px solid #6c7c584d; }
+.haier-appliance-tabs button { position: relative; display: flex; align-items: center; gap: 14px; min-height: 91px; text-align: left; padding: 17px 24px; color: #929f88; transition: color .3s, background .3s; }
+.haier-appliance-tabs button + button { border-left: 1px solid #6c7c5833; }
+.haier-appliance-tabs button[aria-pressed="true"] { color: #ecc293; background: #d4bd8510; }
+.haier-appliance-tabs button[aria-pressed="true"]::after { content: ""; position: absolute; bottom: -1px; height: 2px; background: #d8b285; inset-inline: 24px; }
+.haier-appliance-tabs button:hover { color: #e8cfaa; background: #d4bd850c; }
+.haier-appliance-tabs button > svg { flex-shrink: 0; }
+.haier-appliance-tabs strong { display: block; font-size: 14px; font-weight: 450; line-height: 1.5; }
+.haier-appliance-tabs small { display: block; margin-top: 3px; color: #a2ae93; font-size: 10px; line-height: 1.5; }
+.haier-appliance-tabs button > i { width: 5px; height: 5px; margin-left: auto; border: 1px solid currentColor; border-radius: 50%; flex-shrink: 0; }
+.haier-appliance-tabs button[aria-pressed="true"] > i { background: currentColor; }
+.haier-experience-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 21px 40px; }
+.haier-experience-footer p { font-size: 10px; line-height: 1.8; color: #9eaa92; margin: 0; }
+.haier-motion-button { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; color: #c8cbb3; font-size: 10px; padding: 7px 11px; border: 1px solid #73806070; white-space: nowrap; border-radius: 3px; }
+.haier-motion-button:hover { background: #d4bd8510; }
+.haier-motion-button:disabled { cursor: default; opacity: .6; }
+.haier-experience[data-running="false"] *, .haier-experience[data-running="false"] *::before, .haier-experience[data-running="false"] *::after { animation-play-state: paused !important; }
+@keyframes haier-orbit-drift { to { transform: rotate(360deg); } }
+@keyframes haier-warm-breathe { 50% { transform: scale(.95); } }
+@keyframes haier-sense-pulse { 50% { transform: scale(1.15); opacity: .3; } }
+@keyframes haier-steam-rise { to { stroke-dashoffset: -110; } }
+@keyframes haier-air-flow { to { stroke-dashoffset: -108; } }
+@keyframes haier-flame-dance { to { transform: scaleY(.75); } }
+@keyframes haier-simmer { 50% { opacity: .4; } }
+@media (max-width: 1100px) {
+  .haier-experience-heading { padding-inline: 28px; }
+  .haier-experience-main { padding-inline: 28px 14px; grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr); }
+  .haier-story-copy h5 { font-size: 18px; }
+  .haier-story-copy { min-height: 151px; }
+  .haier-appliance-tabs { margin-inline: 28px; }
+  .haier-appliance-tabs button { padding-inline: 16px; gap: 10px; }
+  .haier-experience-footer { padding-inline: 28px; }
+  .haier-scene-caption { top: 12%; left: 20%; font-size: 10px; }
+  .haier-caption-fridge { left: 8%; }
+}
+@media (max-width: 760px) {
+  .haier-experience-top { padding: 16px 22px; min-height: 54px; }
+  .haier-experience-wordmark { gap: 10px; font-size: 9px; }
+  .haier-experience-top > span:last-child { font-size: 8px; }
+  .haier-experience-heading { padding: 28px 24px 0; align-items: start; }
+  .haier-experience-heading h4 { font-size: 32px; }
+  .haier-experience-heading > p { max-width: 180px; font-size: 11px; }
+  .haier-experience-main { display: flex; flex-direction: column-reverse; padding: 6px 24px 26px; }
+  .haier-kitchen { min-height: 0; }
+  .haier-kitchen-drawing { width: 100%; max-height: 420px; }
+  .haier-scene-caption { left: 32%; top: 5%; }
+  .haier-caption-fridge { left: 11%; }
+  .haier-story { width: 100%; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; padding-top: 14px; }
+  .haier-story-kicker { grid-column: 1; align-self: start; font-size: 9px; }
+  .haier-story-copy { grid-column: 1; min-height: 0; }
+  .haier-story-copy h5 { margin-top: 9px; font-size: 18px; }
+  .haier-story-copy > p { font-size: 12px; }
+  .haier-physical-control { grid-column: 2; grid-row: 1 / 4; margin-top: 0; padding-top: 0; border-top: 0; min-height: 0; align-self: center; }
+  .haier-dial-row { gap: 16px; }
+  .haier-dial { width: 67px; height: 67px; }
+  .haier-dial-reading strong { font-size: 23px; }
+  .haier-dial-reading small { font-size: 9px; }
+  .haier-interaction-hint { grid-column: 1; margin-top: 12px; }
+  .haier-appliance-tabs { margin-inline: 24px; }
+  .haier-appliance-tabs button { min-height: 80px; padding-inline: 13px; gap: 9px; }
+  .haier-appliance-tabs strong { font-size: 12px; }
+  .haier-appliance-tabs small { font-size: 9px; }
+  .haier-appliance-tabs button > i { display: none; }
+  .haier-experience-footer { padding-inline: 24px; }
+}
+@media (max-width: 480px) {
+  .haier-experience-top { padding-inline: 16px; gap: 10px; }
+  .haier-experience-wordmark { font-size: 8px; gap: 8px; }
+  .haier-experience-top > span:last-child { max-width: 70px; text-align: right; font-size: 8px; line-height: 1.6; }
+  .haier-experience-heading { display: block; padding: 26px 20px 0; }
+  .haier-experience-heading h4 { font-size: 30px; }
+  .haier-experience-heading > p { margin: 14px 0 0; max-width: 230px; font-size: 12px; }
+  .haier-experience-main { padding: 12px 18px 24px; }
+  .haier-kitchen { margin-inline: -9px; width: calc(100% + 18px); overflow: hidden; }
+  .haier-kitchen-drawing { width: 150%; max-width: none; flex-shrink: 0; transform: translateX(-9%); transition: transform .9s cubic-bezier(.22,.75,.2,1); }
+  .haier-kitchen[data-appliance="fridge"] .haier-kitchen-drawing { transform: translateX(25%); }
+  .haier-scene-caption { position: static; order: 1; font-size: 10px; margin: 0 0 14px; white-space: normal; }
+  .haier-kitchen { flex-direction: column; }
+  .haier-story { display: block; padding-top: 10px; }
+  .haier-story-copy h5 { font-size: 20px; }
+  .haier-story-copy > p { max-width: none; font-size: 12px; }
+  .haier-physical-control { border-top: 1px solid #79826940; padding-top: 20px; margin-top: 20px; }
+  .haier-dial-row { gap: 22px; }
+  .haier-dial { width: 76px; height: 76px; }
+  .haier-dial-reading > span { font-size: 10px; }
+  .haier-dial-reading strong { font-size: 25px; }
+  .haier-dial-reading small { font-size: 10px; }
+  .haier-slider-label { margin-top: 17px; font-size: 12px; }
+  .haier-interaction-hint { margin-top: 13px; }
+  .haier-appliance-tabs { margin-inline: 18px; }
+  .haier-appliance-tabs button { min-height: 92px; padding: 14px 5px; flex-direction: column; justify-content: flex-start; gap: 7px; text-align: center; }
+  .haier-appliance-tabs button > svg { width: 20px; height: 20px; }
+  .haier-appliance-tabs strong { font-size: 11px; }
+  .haier-appliance-tabs small { font-size: 9px; line-height: 1.4; margin-top: 3px; }
+  .haier-appliance-tabs button[aria-pressed="true"]::after { inset-inline: 10px; }
+  .haier-experience-footer { padding: 18px; align-items: flex-start; gap: 12px; }
+  .haier-experience-footer p { font-size: 9px; }
+  .haier-motion-button { flex-shrink: 0; min-height: 40px; padding-inline: 8px; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .haier-experience *, .haier-experience *::before, .haier-experience *::after { animation: none !important; transition: none !important; }
+  .haier-steam path { stroke-dasharray: none; opacity: .4; }
+}

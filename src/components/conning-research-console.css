@@ -1,0 +1,231 @@
+.conning-console {
+  --console-cyan: #8ce2cf;
+  --console-muted: #91a9a9;
+  --console-line: #253c3f;
+  position: relative;
+  overflow: hidden;
+  color: #d8e6e3;
+  background: #0b1418;
+  border: 1px solid #32494b;
+  border-radius: 4px;
+  box-shadow: 0 30px 70px -35px #112a3e66;
+  font-weight: 400;
+  text-align: left;
+}
+.conning-console button { cursor: pointer; }
+.conning-console button:focus-visible { outline: 2px solid #efb384; outline-offset: 4px; }
+.conning-topbar { min-height: 54px; padding: 12px 28px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--console-line); background: #111e23; }
+.conning-brand { display: flex; align-items: center; gap: 10px; color: var(--console-cyan); font: 11px ui-monospace, monospace; letter-spacing: .06em; }
+.conning-brand b { color: #b5c8c7; font-weight: 400; }
+.conning-brand-divider { margin-inline: 14px; color: #516d72; }
+.conning-session { display: flex; align-items: center; gap: 8px; color: #a5bdb6; font: 10px ui-monospace, monospace; white-space: nowrap; }
+.conning-session i, .conning-display-bar i { width: 5px; height: 5px; display: inline-block; border-radius: 50%; background: #8ce2cf; box-shadow: 0 0 10px #8ce2cf70; }
+.conning-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 36px 32px 30px; background: radial-gradient(ellipse at 70% -50%, #24555755, transparent 65%); }
+.conning-eyebrow { font: 10px ui-monospace, monospace; letter-spacing: .15em; color: #88aaa8; }
+.conning-intro h4 { margin: 12px 0 9px; font-size: clamp(27px, 3.1vw, 42px); font-weight: 450; line-height: 1.35; letter-spacing: -.03em; }
+.conning-intro h4 em { color: var(--console-cyan); font-style: normal; }
+.conning-intro p { font-size: 13px; line-height: 1.8; color: var(--console-muted); }
+.conning-layout-switch { display: flex; padding: 4px; gap: 4px; flex-shrink: 0; background: #060d11; border: 1px solid #2b4245; border-radius: 5px; }
+.conning-layout-switch button { min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 15px; border-radius: 2px; color: #91a9a9; font-size: 12px; transition: background .25s, color .25s; }
+.conning-layout-switch button[aria-pressed="true"] { background: #9bdcca; color: #102c29; box-shadow: 0 0 20px #8ce2cf12; }
+.conning-layout-switch button:hover:not([aria-pressed="true"]) { background: #192d32; color: #d8e6e3; }
+.conning-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 22px; margin: 0 28px; }
+.conning-display { align-self: start; min-width: 0; border: 1px solid #30484d; background: #080f14; border-radius: 3px; overflow: hidden; }
+.conning-display-bar { min-height: 37px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 15px; background: #132228; border-bottom: 1px solid #294048; font: 9px ui-monospace, monospace; letter-spacing: .02em; color: #8faeaf; }
+.conning-display-bar > span:first-child { display: flex; align-items: center; gap: 8px; color: #c1dbd5; }
+.conning-board { position: relative; isolation: isolate; width: 100%; overflow: hidden; background-image: linear-gradient(#83c8b806 1px, transparent 1px), linear-gradient(90deg, #83c8b806 1px, transparent 1px); background-size: 24px 24px; }
+.conning-panel { position: absolute; overflow: hidden; padding: 13px 14px 10px; border: 1px solid #284148; border-radius: 2px; background: linear-gradient(130deg, #15272e, #101d25); transition: left .85s cubic-bezier(.2,.7,.2,1), top .85s cubic-bezier(.2,.7,.2,1), width .85s, height .85s, border-color .5s, background .5s; }
+.conning-panel[data-active="true"] { border-color: #80cbb9; background: linear-gradient(130deg, #193638, #12262c); }
+.conning-panel-label { display: flex; justify-content: space-between; align-items: center; gap: 5px; font-size: 11px; color: #a2bcbd; white-space: nowrap; }
+.conning-panel-label i { color: #678b90; font: 8px ui-monospace, monospace; }
+.conning-panel-corner { position: absolute; right: -1px; bottom: -1px; width: 8px; height: 8px; border-right: 1px solid #a2d6c9; border-bottom: 1px solid #a2d6c9; }
+.conning-compass { display: block; width: 100%; height: calc(100% - 14px); overflow: visible; }
+.compass-orbit { fill: none; stroke: #3c6970; stroke-width: 1; }
+.compass-inner { fill: #79cdb407; stroke: #304e57; stroke-width: 1; stroke-dasharray: 2 6; }
+.compass-rose { transform-origin: 150px 122px; animation: conning-compass-drift 16s ease-in-out infinite; }
+.compass-rose text { fill: #9ecccc; font: 12px ui-monospace, monospace; }
+.compass-major { stroke: #a0d6d0; stroke-width: 1.7; }
+.compass-minor { stroke: #507d83; stroke-width: 1; }
+.compass-marker, .compass-ship { fill: #98e5ce; }
+.compass-ship { filter: drop-shadow(0 0 8px #8ce2cf70); }
+.conning-compass .compass-value { fill: #e0f7ed; font: 45px ui-monospace, monospace; letter-spacing: -2px; }
+.conning-compass .compass-degree { font-size: 24px; }
+.conning-compass .compass-caption { fill: #7fa2a7; font: 8px ui-monospace, monospace; letter-spacing: 1px; }
+.compass-crosshair { stroke: #42636b; stroke-width: 1; }
+.conning-reading { display: flex; align-items: baseline; gap: 7px; margin-top: 7%; font-family: ui-monospace, monospace; }
+.conning-reading strong, .conning-rudder > strong { color: #daeee7; font-size: clamp(23px, 2.65vw, 38px); font-weight: 400; letter-spacing: -1.5px; line-height: 1.1; }
+.conning-reading > span { font-size: 12px; color: #8da9ad; }
+.conning-sparkline { display: block; width: 100%; height: 22%; margin-top: 8%; overflow: visible; }
+.sparkline-grid { fill: none; stroke: #36515a; stroke-width: .5; }
+.sparkline-data { fill: none; stroke: #87cbb8; stroke-width: 1.4; stroke-dasharray: 240; animation: conning-signal-draw 5s linear infinite; }
+.conning-wind { display: flex; align-items: baseline; gap: 8px; margin-top: 8%; font: 11px ui-monospace, monospace; }
+.conning-wind > span { font-size: 18px; color: var(--console-cyan); }
+.conning-wind b { font-weight: 400; color: #b9d0cc; }
+.conning-wind small, .conning-wind i { font-size: 9px; color: #7e9c9f; font-style: normal; }
+.conning-wind i { margin-left: auto; }
+.conning-rudder { margin-top: 8%; }
+.conning-rudder > strong { font-family: ui-monospace, monospace; font-size: clamp(20px, 2.3vw, 32px); }
+.conning-rudder small { font-size: 14px; padding-left: 3px; }
+.conning-rudder-scale { position: relative; height: 10px; margin-top: 11px; background: repeating-linear-gradient(90deg, #436169 0 1px, transparent 1px 9%); border-bottom: 1px solid #3b5961; }
+.conning-rudder-scale span { position: absolute; width: 1px; height: 14px; background: #92a8a9; bottom: 0; left: 50%; }
+.conning-rudder-scale i { position: absolute; width: 5px; height: 13px; background: #a0dec4; left: 56%; top: -2px; animation: conning-rudder 7s ease-in-out infinite; }
+.conning-scale-labels { display: flex; justify-content: space-between; margin-top: 4px; font: 7px ui-monospace, monospace; color: #759195; }
+.conning-engines { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 9px; }
+.conning-engine + .conning-engine { border-left: 1px solid #2a484f; padding-left: 26px; }
+.conning-engine > div:first-child { display: flex; justify-content: space-between; align-items: baseline; font-family: ui-monospace, monospace; }
+.conning-engine > div:first-child > span { color: #8da7a9; font-size: 9px; }
+.conning-engine strong { font-size: clamp(16px, 1.8vw, 25px); font-weight: 400; color: #c4ddd2; line-height: 1; }
+.conning-engine small { color: #7f9ea3; font-size: 9px; margin-left: 5px; }
+.conning-engine-bars { display: flex; gap: 3px; height: 13px; margin-top: 10px; }
+.conning-engine-bars i { flex: 1; background: #244049; }
+.conning-engine-bars .is-lit { background: #84bdb0; animation: conning-engine-glow 4s var(--bar-delay) ease-in-out infinite; }
+.conning-engine-note { display: flex; justify-content: space-between; margin-top: 7px; font: 7px ui-monospace, monospace; color: #84a19f; }
+.conning-engine-note b { color: #abcfc0; font-weight: 400; }
+.conning-scan-sweep { pointer-events: none; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent, #a4f4df06 47%, #b3f9e91c 50%, transparent 50.3%); transform: translateY(-100%); animation: conning-scan 10s linear infinite; }
+.conning-gaze-overlay { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.conning-gaze-line { fill: none; stroke: #f0bc8e; stroke-width: 1.1; stroke-dasharray: 5 8; opacity: .5; animation: conning-path-flow 12s linear infinite; }
+.conning-path-layer, .conning-heat-layer { transition: opacity .5s; }
+.conning-heat-layer { opacity: 0; }
+.conning-console[data-layer="heatmap"] .conning-heat-layer { opacity: 1; }
+.conning-console[data-layer="heatmap"] .conning-path-layer { opacity: 0; }
+.conning-heat-layer circle { transform-box: fill-box; transform-origin: center; animation: conning-heat-breathe 6s ease-in-out infinite; }
+.conning-fixation > circle:first-child { stroke: #eab68c; stroke-width: 1; fill: #eab68c12; }
+.conning-fixation > circle:nth-child(2) { fill: #eab68c; opacity: .7; }
+.conning-fixation text { fill: #efc5a4; font: 12px ui-monospace, monospace; paint-order: stroke; stroke: #0a171b; stroke-width: 3px; }
+.conning-fixation[data-active="true"] > circle:first-child { fill: #eab68c2b; stroke-width: 2; }
+.conning-gaze-cursor { fill: none; stroke: #ffd3a1; stroke-width: 1; filter: drop-shadow(0 0 6px #f2b38370); }
+.conning-gaze-halo { opacity: .45; transform-box: fill-box; transform-origin: center; animation: conning-gaze-pulse 1.6s ease-out infinite; }
+.conning-gaze-cursor path { opacity: .7; }
+.conning-gaze-core { fill: #ffe2bb; stroke: none; }
+.conning-display-footer { min-height: 35px; display: flex; align-items: center; gap: 16px; padding: 9px 14px; border-top: 1px solid #22373d; color: #8ba7a9; font-size: 9px; }
+.conning-display-footer > span { display: flex; align-items: center; gap: 6px; }
+.conning-display-footer > b { margin-left: auto; font: 8px ui-monospace, monospace; color: #68888c; }
+.conning-legend-aoi { width: 7px; height: 7px; border: 1px solid #7bc1ae; }
+.conning-legend-gaze { width: 6px; height: 6px; border: 1px solid #eab68c; border-radius: 50%; }
+.conning-analysis { display: flex; flex-direction: column; min-width: 0; padding: 4px 0; }
+.conning-analysis-title { display: flex; align-items: center; gap: 8px; color: #bad9d0; font-size: 12px; }
+.conning-analysis-title > svg:first-child { color: #88c8b7; }
+.conning-analysis-title > svg:last-child { margin-left: auto; color: #5d8a85; }
+.conning-layer-switch { display: flex; margin-top: 20px; padding-bottom: 0; border-bottom: 1px solid #2b4144; }
+.conning-layer-switch button { flex: 1; min-height: 38px; padding: 7px 3px 10px; font-size: 11px; color: #8ea5a6; border-bottom: 1px solid transparent; transition: color .2s; }
+.conning-layer-switch button[aria-pressed="true"] { border-bottom-color: #9cddc6; color: #b7e7d1; }
+.conning-layer-switch button:hover { color: #e5f5ee; }
+.conning-focus-readout { padding-block: 22px 20px; border-bottom: 1px solid #263d41; }
+.conning-focus-readout > span:first-child { display: block; color: #84a5a2; font: 9px ui-monospace, monospace; letter-spacing: .08em; }
+.conning-focus-readout > strong { display: block; font-size: 24px; line-height: 1.4; font-weight: 400; color: #d9ede2; margin-top: 9px; min-height: 34px; }
+.conning-signal { display: flex; gap: 4px; align-items: center; height: 57px; margin-top: 8px; overflow: hidden; }
+.conning-signal i { flex: 1; min-width: 2px; max-width: 5px; background: #8ddac0; transform-origin: center; opacity: .65; animation: conning-signal-wave 2.4s ease-in-out infinite; }
+.conning-readout-caption { display: block; font: 8px ui-monospace, monospace; color: #7f9b9b; }
+.conning-insight { padding-top: 20px; }
+.conning-insight > span { font: 8px ui-monospace, monospace; letter-spacing: .07em; color: #e9b892; }
+.conning-insight h5 { font-size: 14px; font-weight: 500; line-height: 1.7; margin-top: 8px; color: #cedfd5; }
+.conning-insight p { font-size: 11px; line-height: 1.9; color: #96adac; margin-top: 7px; }
+.conning-measures { margin-top: auto; padding-top: 24px; }
+.conning-measures > span { color: #839d9d; font: 8px ui-monospace, monospace; }
+.conning-measures > div { display: flex; gap: 8px; margin-top: 9px; }
+.conning-measures abbr { color: #adc5c1; font: 10px ui-monospace, monospace; padding: 5px 9px; border: 1px solid #2b4648; text-decoration: none; cursor: help; }
+.conning-bottom-bar { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin: 25px 28px 0; padding-block: 19px; border-top: 1px solid #263e42; }
+.conning-process { display: flex; align-items: center; gap: 16px; font-size: 11px; color: #8ca6a4; }
+.conning-process > span { display: flex; align-items: center; gap: 7px; }
+.conning-process b { font: 9px ui-monospace, monospace; color: #5f8584; }
+.conning-process > i { width: 36px; height: 1px; background: #365450; }
+.conning-process .is-current, .conning-process .is-current b { color: #b7e7d1; }
+.conning-pause { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 86px; min-height: 36px; padding: 8px; color: #b3ccc5; font-size: 11px; border: 1px solid #39514f; border-radius: 3px; }
+.conning-pause:hover { background: #1a302f; }
+.conning-pause:disabled { opacity: .65; cursor: default; }
+.conning-disclaimer { padding: 0 28px 20px; font-size: 9px; line-height: 1.6; color: #879e9f; }
+.conning-console[data-running="false"] *, .conning-console[data-running="false"] *::before, .conning-console[data-running="false"] *::after { animation-play-state: paused !important; }
+@keyframes conning-compass-drift { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes conning-signal-draw { 0% { stroke-dashoffset: 240; } 45%, 100% { stroke-dashoffset: 0; } }
+@keyframes conning-engine-glow { 50% { opacity: .65; } }
+@keyframes conning-rudder { 50% { transform: translateX(7px); } }
+@keyframes conning-scan { to { transform: translateY(100%); } }
+@keyframes conning-path-flow { to { stroke-dashoffset: -156; } }
+@keyframes conning-heat-breathe { 50% { transform: scale(1.16); opacity: .75; } }
+@keyframes conning-gaze-pulse { 0% { transform: scale(.7); opacity: .65; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes conning-signal-wave { 50% { transform: scaleY(.4); opacity: .35; } }
+@media (min-width: 1500px) { .conning-panel { padding: 17px; } .conning-panel-label { font-size: 13px; } .conning-engine-bars { height: 18px; margin-top: 13px; } .conning-analysis { padding-top: 8px; } .conning-insight p { font-size: 12px; } }
+@media (max-width: 1100px) {
+  .conning-workspace { grid-template-columns: minmax(0, 1fr) 190px; gap: 16px; margin-inline: 20px; }
+  .conning-intro { padding-inline: 24px; }
+  .conning-panel { padding: 9px; }
+  .conning-panel-label { font-size: 9px; }
+  .conning-panel-label i { font-size: 7px; }
+  .conning-focus-readout { padding-block: 14px; }
+  .conning-insight { padding-top: 14px; }
+  .conning-measures { padding-top: 15px; }
+  .conning-reading strong { font-size: 26px; }
+  .conning-engine-bars { margin-top: 7px; height: 10px; }
+  .conning-engine-note { margin-top: 5px; }
+}
+@media (max-width: 900px) {
+  .conning-workspace { grid-template-columns: minmax(0, 1fr); }
+  .conning-panel { padding: 15px; }
+  .conning-panel-label { font-size: 12px; }
+  .conning-reading strong { font-size: 34px; }
+  .conning-engine strong { font-size: 23px; }
+  .conning-engine-bars { height: 16px; margin-top: 12px; }
+  .conning-analysis { display: grid; grid-template-columns: 1fr 1.1fr; column-gap: 25px; }
+  .conning-analysis-title { grid-column: 1; }
+  .conning-layer-switch { grid-column: 1; margin-top: 9px; }
+  .conning-focus-readout { grid-column: 1; grid-row: 3 / 5; border-bottom: 0; padding-bottom: 0; }
+  .conning-focus-readout > strong { font-size: 22px; }
+  .conning-signal { height: 42px; margin-top: 4px; }
+  .conning-insight { grid-column: 2; grid-row: 1 / 4; padding-top: 0; }
+  .conning-insight p { font-size: 12px; }
+  .conning-measures { grid-column: 2; grid-row: 4; align-self: end; }
+  .conning-bottom-bar { margin-top: 21px; }
+}
+@media (max-width: 640px) {
+  .conning-topbar { padding: 13px 14px; min-height: 45px; }
+  .conning-brand { font-size: 9px; gap: 7px; }
+  .conning-brand b, .conning-brand-divider { display: none; }
+  .conning-session { font-size: 8px; }
+  .conning-intro { display: block; padding: 26px 18px 22px; }
+  .conning-eyebrow { font-size: 8px; letter-spacing: .1em; }
+  .conning-intro h4 { font-size: 30px; margin-top: 10px; }
+  .conning-intro p { font-size: 12px; }
+  .conning-layout-switch { margin-top: 23px; width: 100%; }
+  .conning-layout-switch button { flex: 1; font-size: 12px; min-height: 42px; }
+  .conning-workspace { margin-inline: 12px; gap: 22px; }
+  .conning-board { min-height: 560px; }
+  .conning-display-bar { font-size: 8px; padding-inline: 10px; }
+  .conning-panel { padding: 10px 12px; }
+  .conning-panel-label { font-size: 11px; }
+  .conning-panel-label i { font-size: 8px; }
+  .conning-compass { height: calc(100% - 8px); margin-top: -2px; }
+  .conning-reading { margin-top: 8px; }
+  .conning-reading strong { font-size: 30px; }
+  .conning-sparkline { height: 17px; margin-top: 9px; }
+  .conning-engines { margin-top: 14px; gap: 14px; }
+  .conning-engine + .conning-engine { padding-left: 14px; }
+  .conning-engine strong { font-size: 22px; }
+  .conning-engine > div:first-child > span { font-size: 8px; }
+  .conning-engine-bars { gap: 2px; height: 16px; margin-top: 13px; }
+  .conning-engine-note { margin-top: 9px; font-size: 8px; }
+  .conning-display-footer { font-size: 8px; gap: 12px; padding-inline: 10px; }
+  .conning-analysis { column-gap: 18px; padding-inline: 4px; grid-template-columns: 1fr 1fr; }
+  .conning-analysis-title { font-size: 11px; gap: 6px; }
+  .conning-analysis-title > svg:last-child { display: none; }
+  .conning-layer-switch button { font-size: 10px; min-height: 39px; }
+  .conning-focus-readout > strong { font-size: 21px; }
+  .conning-focus-readout > span:first-child { font-size: 8px; }
+  .conning-signal { gap: 3px; }
+  .conning-signal i:nth-child(n+23) { display: none; }
+  .conning-insight h5 { font-size: 13px; }
+  .conning-insight p { font-size: 11px; line-height: 1.85; }
+  .conning-insight > span { font-size: 7px; }
+  .conning-measures > div { gap: 5px; }
+  .conning-measures abbr { font-size: 9px; padding: 5px 7px; }
+  .conning-bottom-bar { margin-inline: 16px; flex-wrap: wrap; gap: 16px; padding-block: 16px; }
+  .conning-process { font-size: 10px; gap: 10px; width: 100%; justify-content: space-between; }
+  .conning-process > i { flex: 1; min-width: 8px; max-width: 28px; }
+  .conning-process > span { gap: 5px; }
+  .conning-pause { min-height: 40px; width: 100%; }
+  .conning-disclaimer { font-size: 9px; padding-inline: 16px; padding-bottom: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conning-console *, .conning-console *::before, .conning-console *::after { animation: none !important; transition: none !important; }
+  .conning-scan-sweep { display: none; }
+  .conning-sparkline .sparkline-data { stroke-dashoffset: 0; }
+}

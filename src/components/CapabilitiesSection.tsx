@@ -81,9 +81,6 @@ export default function CapabilitiesSection() {
 
   return (
     <section id="capabilities" className="py-24 px-6 md:px-12 lg:px-20 bg-background/95 relative z-20 border-t border-border/20">
-      {/* Subtle background element */}
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-80 h-80 bg-primary/2 blur-3xl pointer-events-none rounded-full" />
-
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Header Title + Subtitle */}
@@ -108,12 +105,12 @@ export default function CapabilitiesSection() {
             return (
               <div
                 key={cap.id}
-                className="group relative flex flex-col justify-between bg-transparent hover:bg-secondary/15 rounded-md p-6 md:p-8 border border-border/30 hover:border-primary/20 transition-all duration-300"
+                className="group relative flex flex-col justify-between py-7 md:py-9 border-t border-border/60 hover:border-primary/50 transition-colors duration-300"
               >
                 <div>
                   {/* Card Header: Number & Subtle Icon */}
                   <div className="flex justify-between items-center mb-6">
-                    <span className="text-xs font-mono text-primary/70 font-bold bg-primary/5 border border-primary/10 px-2 py-0.5 rounded-xs">
+                    <span className="text-xs font-mono text-primary/70 font-bold">
                       CAP &middot; {cap.number}
                     </span>
                     <Icon className="w-5 h-5 text-muted-foreground/45 group-hover:text-primary transition-colors duration-300" />

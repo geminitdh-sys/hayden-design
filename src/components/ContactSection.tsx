@@ -74,9 +74,6 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="relative bg-hero-bg z-20 border-t border-border/20">
-      {/* Background radial highlight */}
-      <div className="absolute bottom-0 right-1/4 w-[600px] h-[350px] bg-primary/2.5 blur-[130px] rounded-full pointer-events-none" />
-
       {/* Main CTA Container */}
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 pt-24 pb-16">
         
@@ -123,9 +120,7 @@ export default function ContactSection() {
 
           {/* Right Column: Key Connection Info Card (Technical layout) */}
           <div className="lg:col-span-5">
-            <div className="bg-secondary/10 border border-border/20 rounded-xl p-6 md:p-8 space-y-6 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-primary/2 blur-2xl rounded-full" />
-              <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+            <div className="border-t border-border/40 py-6 md:py-8 space-y-6 relative">
               
               <h3 className="font-mono text-xs text-primary/70 uppercase tracking-widest font-bold">
                 [ {t.registry} ]

@@ -62,8 +62,6 @@ export default function AboutSection() {
   return (
     <section id="about" className="py-24 px-6 md:px-12 lg:px-20 bg-background relative z-20 border-t border-border/20">
       {/* Background ambient glow matching the tech aesthetic */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-primary/3 blur-[120px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-10 left-10 w-72 h-72 bg-primary/2 blur-[100px] pointer-events-none rounded-full" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         
@@ -118,9 +116,9 @@ export default function AboutSection() {
           <div className="lg:col-span-5 space-y-6">
             
             {/* Visual Profile Avatar Card */}
-            <div className="relative w-full rounded-lg bg-secondary/15 hover:bg-secondary/25 border border-border/30 p-6 flex flex-col sm:flex-row items-center gap-6 overflow-hidden group transition-all duration-300">
+            <div className="relative w-full border-y border-border/40 py-6 flex flex-col sm:flex-row items-center gap-6 overflow-hidden group">
               {/* Profile photo */}
-              <div className="relative w-[6.4rem] h-[10.4rem] md:w-[7.2rem] md:h-[10.4rem] shrink-0 rounded-xl bg-black/60 border border-primary/20 group-hover:border-primary/40 flex items-center justify-center overflow-hidden transition-colors">
+              <div className="relative w-[6.4rem] h-[10.4rem] md:w-[7.2rem] md:h-[10.4rem] shrink-0 bg-black/60 flex items-center justify-center overflow-hidden">
                 <img
                   src={assetUrl("/self-photo.png")}
                   alt={language === "en" ? "Portrait of Hayden" : "谭德海头像"}
@@ -165,7 +163,7 @@ export default function AboutSection() {
             <div className="space-y-4 font-mono">
               
               {/* Card 1: Profile */}
-              <div className="bg-secondary/10 border border-border/20 rounded-lg p-5 hover:border-primary/20 transition-colors">
+              <div className="border-t border-border/40 py-5">
                 <div className="flex items-center gap-2.5 mb-3 text-white">
                   <User className="w-4 h-4 text-primary" />
                   <span className="text-xs font-bold uppercase tracking-widest">{t.profile}</span>
@@ -183,7 +181,7 @@ export default function AboutSection() {
               </div>
 
               {/* Card 2: Education */}
-              <div className="bg-secondary/10 border border-border/20 rounded-lg p-5 hover:border-primary/20 transition-colors">
+              <div className="border-t border-border/40 py-5">
                 <div className="flex items-center gap-2.5 mb-3 text-white">
                   <GraduationCap className="w-4 h-4 text-primary" />
                   <span className="text-xs font-bold uppercase tracking-widest">{t.edu}</span>
@@ -205,7 +203,7 @@ export default function AboutSection() {
               </div>
 
               {/* Card 3: Focus & Core Modules */}
-              <div className="bg-secondary/10 border border-border/20 rounded-lg p-5 hover:border-primary/20 transition-colors">
+              <div className="border-t border-border/40 py-5">
                 <div className="flex items-center gap-2.5 mb-3 text-white">
                   <Target className="w-4 h-4 text-primary" />
                   <span className="text-xs font-bold uppercase tracking-widest">{t.focus}</span>
@@ -223,7 +221,7 @@ export default function AboutSection() {
               </div>
 
               {/* Card 4: Tools Stack */}
-              <div className="bg-secondary/10 border border-border/20 rounded-lg p-5 hover:border-primary/20 transition-colors">
+              <div className="border-t border-border/40 py-5">
                 <div className="flex items-center gap-2.5 mb-3 text-white">
                   <Wrench className="w-4 h-4 text-primary" />
                   <span className="text-xs font-bold uppercase tracking-widest">{t.tools}</span>

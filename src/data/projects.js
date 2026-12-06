@@ -1,10 +1,12 @@
+import portfolioMedia from "./portfolioMedia.json";
+
 export const projects = [
   {
     id: "project-01",
     slug: "conning-display",
     number: "01",
-    titleEn: "Conning Display HMI Redesign",
-    titleZh: "航海 CONNING 主信息交互界面优化设计",
+    titleEn: "Conning Display HMI",
+    titleZh: "船舶驾控台显示界面",
     subtitle: "Conning Display HMI Redesign",
     subtitleZh: "Conning Display HMI Redesign",
     category: "Human-Computer Interaction / Academic Research / Eye-tracking / HMI Design / Maritime Interface",
@@ -12,42 +14,31 @@ export const projects = [
     year: "2026",
     role: "HMI Designer / Researcher",
     roleZh: "HMI 设计 / 研究",
-    tools: ["Figma", "Tobii Pro Lab", "Python", "HTML", "CSS"],
-    toolsZh: ["Figma", "Tobii Pro Lab", "Python", "HTML", "CSS"],
+    tools: ["Figma", "Tobii Pro Lab", "Python"],
+    toolsZh: ["Figma", "Tobii Pro Lab", "Python"],
     tagsEn: ["HMI Design", "Maritime Interface", "Visual Attention", "Eye-tracking", "Component System"],
     tagsZh: ["人机交互", "HMI", "眼动研究", "视觉注意力"],
     descriptionEn:
-      "A maritime HMI optimization project based on visual attention research, covering Conning Display information architecture, component systems, scenario-based layouts, and eye-tracking evaluation.",
+      "A ship Conning Display HMI study combining dual-channel visual attention theory, a component system, scenario-based layouts, and eye-tracking evaluation.",
     descriptionZh:
-      "基于视觉注意力研究的船舶 HMI 界面优化项目，围绕 Conning Display 的信息架构、组件系统、场景化布局与眼动评估展开。",
-    methods: ["Figma", "Tobii Pro Lab", "Python", "HTML", "CSS"],
-    methodsZh: ["Figma", "Tobii Pro Lab", "Python", "HTML", "CSS"],
+      "基于视觉注意力双通道理论、组件系统与眼动评估的船舶 Conning Display HMI 设计，探索场景任务与信息呈现之间的关系。",
+    methods: ["Figma", "Tobii Pro Lab", "Python"],
+    methodsZh: ["Figma", "Tobii Pro Lab", "Python"],
     visualPreset: "maritime",
-    cover: "/projects/conning-display/Page-01.png",
-    heroImage: "/projects/conning-display/Page-01.png",
+    cover: portfolioMedia["conning-display"][0].src,
+    coverFit: "contain",
     hideDetailCover: true,
-    pages: [
-      "/projects/conning-display/Page-01.png",
-      "/projects/conning-display/Page-02.png",
-      "/projects/conning-display/Page-03.png",
-      "/projects/conning-display/Page-04.png",
-      "/projects/conning-display/Page-05.png",
-      "/projects/conning-display/Page-06.png",
-      "/projects/conning-display/Page-07.png",
-      "/projects/conning-display/Page-08.png",
-      "/projects/conning-display/Page-09.png",
-      "/projects/conning-display/Page-10.png",
-    ],
+    pages: portfolioMedia["conning-display"],
     info: [
       { label: "Type", value: "HMI Design / Maritime Interface / Academic Research" },
       { label: "Role", value: "HMI Designer / Researcher" },
-      { label: "Tools", value: "Figma / Tobii Pro Lab / Python / HTML / CSS" },
+      { label: "Tools", value: "Figma / Tobii Pro Lab / Python" },
       { label: "Year", value: "2026" },
     ],
     infoZh: [
       { label: "项目类型", value: "人机交互 / 学术研究 / 眼动测试 / HMI Design / Maritime Interface" },
       { label: "职责", value: "HMI 设计 / 研究" },
-      { label: "工具", value: "Figma / Tobii Pro Lab / Python / HTML / CSS" },
+      { label: "工具", value: "Figma / Tobii Pro Lab / Python" },
       { label: "年份", value: "2026" },
     ],
     overviewEn:
@@ -59,9 +50,9 @@ export const projects = [
     challengeZh:
       "项目核心挑战是在高负荷航行任务中平衡密集航行数据与快速视觉识别，使操作者能够更稳定地读取船舶状态、环境信息与关键告警。",
     outcomeEn:
-      "The final solution integrates core navigation information into a modular interface system, and adopts scenario-based layout alongside an eye-tracking evaluation framework to support subsequent algorithm-driven interface optimization and verification.",
+      "The case study compares the optimized interface with two reference interfaces using RFT, TTFF, and AFC eye-tracking measures. Scenario-based size, position, visual form, and contrast help focus attention on task-relevant information.",
     outcomeZh:
-      "最终方案将主航行信息整合为组件化界面系统，并通过场景化布局与眼动评估框架支撑后续的算法寻优界面以及验证。",
+      "通过 RFT、TTFF 与 AFC 等眼动指标对比优化界面与两套参考界面，分析港内航行、靠泊等场景下的视觉注意力表现。以组件尺寸、位置、表现形态与对比度配置，引导注意力集中到任务目标。",
     reflection:
       "The project helped translate human factors research into a concrete maritime interface system, connecting component design, information hierarchy, and empirical evaluation.",
     reflectionZh:
@@ -102,59 +93,101 @@ export const projects = [
       "优化后的界面将导航、主机、报警与环境信息整合为更符合任务路径的界面系统。",
   },
   {
+    id: "project-haier",
+    slug: "haier",
+    number: "02",
+    titleEn: "Beyond the Screen",
+    titleZh: "超越屏幕",
+    subtitleEn: "Haier / Embodied interaction for kitchen appliances",
+    subtitleZh: "海尔项目 / 厨电具身交互设计",
+    category: "Interaction Design / Home Appliances / Product Concept",
+    categoryZh: "交互设计 / 家电产品 / 产品概念",
+    year: "2026",
+    role: "Interaction Design / Product Experience",
+    roleZh: "交互设计 / 产品体验设计",
+    tagsEn: ["Interaction Design", "Home Appliances", "Embodied Interaction"],
+    tagsZh: ["交互设计", "家电产品", "具身交互"],
+    methods: ["Flavor Memory", "Embodied Interaction", "Scenario Design"],
+    methodsZh: ["味觉记录", "具身交互", "场景设计"],
+    descriptionEn:
+      "A kitchen appliance concept that reduces unnecessary abstraction and connects interaction to product properties and natural human behavior.",
+    descriptionZh:
+      "减少不必要的抽象层，从产品属性与人的自然行为出发，探索冰箱、油烟机与灶台的具身交互，增强烹饪的参与感与体验感。",
+    cover: portfolioMedia.haier[3].src,
+    coverFit: "contain",
+    hideDetailCover: true,
+    pages: portfolioMedia.haier,
+    info: [
+      { label: "Type", value: "Interaction Design / Home Appliances" },
+      { label: "Context", value: "Haier project" },
+      { label: "Scope", value: "Refrigerator / Hood / Cooktop" },
+      { label: "Year", value: "2026" },
+    ],
+    infoZh: [
+      { label: "项目类型", value: "交互设计 / 家电产品" },
+      { label: "项目背景", value: "海尔项目" },
+      { label: "设计范围", value: "冰箱 / 油烟机 / 灶台" },
+      { label: "年份", value: "2026" },
+    ],
+    overviewEn:
+      "In a future where flavors can be recorded and replayed, this project explores embodied interaction across three kitchen appliances. It asks how cooking can remain participatory and memorable as AI makes it more efficient.",
+    overviewZh:
+      "在味道可以被记录与重播的未来，本项目围绕冰箱、油烟机与灶台展开交互探索。当 AI 提升烹饪效率时，设计仍然关注人的参与、感知与情感记忆，让烹饪成为可以参与和回忆的体验。",
+    challengeEn:
+      "The challenge is to connect sensing, recording, dialogue, and participation to natural kitchen behavior, while keeping the interaction understandable across different appliances.",
+    challengeZh:
+      "如何将感知、记录、对话与参与融入自然的厨房行为，并让不同设备上的反馈易于理解，是这次设计的核心问题。",
+    outcomeEn:
+      "The concept connects flavor memory with appliance-specific interactions. Its conclusion is that going beyond the screen means reducing unnecessary abstraction and bringing interaction back to real-world activity.",
+    outcomeZh:
+      "方案以味觉记录串联三类厨电的交互体验。超越屏幕并不等于去掉屏幕，而是减少不必要的抽象，让交互回到现实活动与人的体验本身。",
+  },
+  {
     id: "project-02",
     slug: "pawmind",
-    number: "02",
+    number: "03",
     title: "PawMind",
     titleEn: "PawMind",
     titleZh: "爪语通",
     subtitle: "AI 宠物情绪识别与陪伴 App UI 设计",
-    subtitleEn: "AI-powered pet emotion recognition and companion app UI design",
-    subtitleZh: "AI 宠物情绪识别与陪伴 App UI 设计",
+    subtitleEn: "Understanding the emotions they cannot put into words",
+    subtitleZh: "看懂它没说的情绪",
     category: "UI/UX Design / AI Product Concept / Pet Companion App",
     categoryZh: "UI/UX设计 / 产品概念 / 宠物陪伴App",
     year: "2026",
     role: "UI/UX Designer / Product Designer",
     roleZh: "UI/UX设计 / 产品设计",
-    tools: ["Figma", "Illustrator", "Photoshop"],
+    tools: ["Figma", "AI-assisted Design"],
+    toolsZh: ["Figma", "AI 辅助设计"],
     tagsEn: ["UI/UX Design", "AI Product Concept"],
     tagsZh: ["UI/UX Design", "AI 产品概念"],
     descriptionEn:
-      "An AI-powered pet companion app concept that helps owners understand pets' emotional states through facial expression and sound analysis.",
+      "An AI pet companion concept that turns images, sounds, and behavioral cues into explainable emotional insights and gentle, actionable care suggestions.",
     descriptionZh:
-      "AI 宠物情绪识别与陪伴 App UI 设计，帮助用户通过表情与声音分析理解宠物情绪状态。",
-    methods: ["Figma", "Illustrator", "Photoshop"],
+      "通过图像、声音与行为线索，帮助养宠人理解宠物可能的情绪状态，并将分析结果转化为温和、可执行的照护与互动建议。",
+    methods: ["Figma", "AI-assisted Design"],
+    methodsZh: ["Figma", "AI 辅助设计"],
     visualPreset: "pet",
-    cover: "/projects/pawmind/cover.png",
-    heroImage: "/projects/pawmind/cover.png",
-    pages: [
-      "/projects/pawmind/page-01.png",
-      "/projects/pawmind/page-02.png",
-      "/projects/pawmind/page-03.png",
-      "/projects/pawmind/page-04.png",
-      "/projects/pawmind/page-05.png",
-      "/projects/pawmind/page-06.png",
-      "/projects/pawmind/page-07.png",
-      "/projects/pawmind/page-08.png",
-      "/projects/pawmind/page-09.png",
-      "/projects/pawmind/page-10.png",
-    ],
+    cover: portfolioMedia.pawmind[0].src,
+    coverFit: "contain",
+    hideDetailCover: true,
+    pages: portfolioMedia.pawmind,
     info: [
       { label: "Role", value: "UI/UX Designer / Product Designer" },
-      { label: "Tools", value: "Figma / Illustrator / Photoshop" },
+      { label: "Tools", value: "Figma / AI-assisted Design" },
       { label: "Category", value: "UI/UX Design / AI Product Concept / Pet Companion App" },
       { label: "Year", value: "2026" },
     ],
     infoZh: [
       { label: "职责", value: "UI/UX设计 / 产品设计" },
-      { label: "工具", value: "Figma / Illustrator / Photoshop" },
+      { label: "工具", value: "Figma / AI 辅助设计" },
       { label: "类别", value: "UI/UX设计 / 产品概念 / 宠物陪伴App" },
       { label: "年份", value: "2026" },
     ],
     overview:
-      "PawMind is an AI-powered pet companion app concept that helps owners understand their pets' emotional states through facial expression and sound analysis. The project explores how emotional data can be translated into clear, friendly, and actionable interaction experiences.",
+      "PawMind explores a careful, explainable care workflow: observe signals, understand possible meanings, try an appropriate response, and record changes over time. Emotional insights support everyday care rather than medical diagnosis.",
     overviewZh:
-      "爪语通是一款基于人工智能打造的宠物陪伴类应用概念产品，它通过分析宠物的面部表情与声音，帮助主人读懂宠物的情绪状态。本项目探索如何将情绪数据转化为直观易懂、亲和友好且具备实操性的交互体验。",
+      "爪语通将 AI 情绪分析组织为谨慎、可解释、可行动的照护流程：看见信号、理解可能含义、尝试恰当回应，再记录状态变化。产品提供情绪洞察与日常照护建议，不将分析结果作为医疗诊断。",
     challenge:
       "The key design challenge was to transform abstract pet emotion recognition into an interface that feels trustworthy, warm, and easy to understand. The product needed to balance AI-driven analysis, emotional visualization, daily companionship, and health-related records without making the experience feel overly technical.",
     challengeZh:
@@ -169,8 +202,59 @@ export const projects = [
       "本项目让我深入探究如何将人工智能功能转化为富有情感温度的用户体验。该设计并未把技术塑造成冰冷的分析工具，而是致力于让人工智能变得通俗易懂、贴心暖心，深度融入日常宠物照料的场景之中。",
   },
   {
+    id: "project-ctc",
+    slug: "ctc-device",
+    number: "04",
+    titleEn: "CTC Detection Device",
+    titleZh: "CTC 检测设备设计优化",
+    subtitleEn: "Task-centered redesign of a CTC detection system",
+    subtitleZh: "以任务为中心的医疗设备设计",
+    category: "UI/UX Design / Industrial Design / Medical Equipment",
+    categoryZh: "UI/UX 设计 / 工业设计 / 医疗设备",
+    year: "2026",
+    role: "UI/UX Design / Industrial Design",
+    roleZh: "UI/UX 设计 / 工业设计",
+    tagsEn: ["UI/UX Design", "Industrial Design", "Medical Equipment"],
+    tagsZh: ["UI/UX 设计", "外观设计", "医疗产品"],
+    methods: ["Task Analysis", "Interaction Design", "Usability Evaluation"],
+    methodsZh: ["任务分析", "交互设计", "可用性评估"],
+    descriptionEn:
+      "A task-centered redesign of a CTC enrichment and staining system, reorganizing operating touchpoints, maintenance access, and information presentation.",
+    descriptionZh:
+      "以任务为中心，通过重组操作触点、维护通道与信息呈现方式，将 CTC 富集与染色设备从工程原型转化为更易理解和使用的医疗产品。",
+    cover: portfolioMedia["ctc-device"][0].src,
+    coverFit: "contain",
+    hideDetailCover: true,
+    pages: portfolioMedia["ctc-device"],
+    info: [
+      { label: "Type", value: "Medical Equipment / UI/UX / Industrial Design" },
+      { label: "Focus", value: "Operation / Status Feedback / Maintenance" },
+      { label: "Method", value: "Task Analysis / Usability Evaluation" },
+      { label: "Year", value: "2026" },
+    ],
+    infoZh: [
+      { label: "项目类型", value: "医疗设备 / UI/UX / 工业设计" },
+      { label: "设计重点", value: "操作触点 / 状态反馈 / 维护通道" },
+      { label: "设计方法", value: "任务分析 / 可用性评估" },
+      { label: "年份", value: "2026" },
+    ],
+    overviewEn:
+      "This case study reframes an automated CTC enrichment and staining device around the people operating it. It connects enclosure design and interface design to make frequent tasks accessible and system status understandable.",
+    overviewZh:
+      "本项目以高度自动化的 CTC 富集与染色设备为对象，将外观结构与界面设计放在同一条任务流程中考虑，让高频操作更易到达、运行状态更易理解，并使维护操作退出核心工作区。",
+    challengeEn:
+      "The design must separate frequent operations from maintenance tasks while presenting process progress, alerts, and records with a clear information hierarchy.",
+    challengeZh:
+      "设计需要在结构层面区分高频操作与维护任务，同时在界面层面清晰呈现流程进度、报警与记录，减少操作者理解设备状态和寻找操作入口的负担。",
+    outcomeEn:
+      "The case study presents the redesigned enclosure, operating interface, and usability evaluation. Follow-up work focuses on alarm action hierarchy, record export access, and onboarding states.",
+    outcomeZh:
+      "作品展示了设备外观、操作界面与可用性验证。后续优化聚焦报警处理中的关键操作层级、历史记录导出入口，以及新手引导和空状态提示。",
+  },
+  {
     id: "project-03",
     slug: "wave-radar",
+    hidden: true,
     number: "03",
     title: "Water Level & Wave Radar",
     titleEn: "Water Level & Wave Radar",
@@ -238,6 +322,7 @@ export const projects = [
   {
     id: "project-04",
     slug: "yunchang",
+    hidden: true,
     number: "04",
     title: "云裳 / AI Wardrobe",
     titleEn: "AI Wardrobe",
@@ -312,6 +397,7 @@ export const projects = [
   {
     id: "project-05",
     slug: "ai-assisted-portfolio",
+    hidden: true,
     number: "05",
     hasDetail: false,
     titleEn: "AI-Amplified Portfolio Website System",
