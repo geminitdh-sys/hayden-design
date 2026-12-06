@@ -1,6 +1,6 @@
 import portfolioMedia from "./portfolioMedia.json";
 
-export const projects = [
+const projectRecords = [
   {
     id: "project-01",
     slug: "conning-display",
@@ -448,7 +448,95 @@ export const projects = [
     reflectionZh:
       "这个过程让我把 AI 当作务实的设计协作工具，用它来组织内容、测试界面方向并加速实现，同时保留对最终设计判断的主动控制。",
   },
+  {
+    id: "archive-motion-01",
+    slug: "motion-light-study",
+    number: "05",
+    hasDetail: false,
+    titleEn: "Light, in Motion",
+    titleZh: "光的运动习作",
+    descriptionEn: "A reserved space for a moving-image study of light, depth, and spatial rhythm. This procedural cover is a visual placeholder; the film will be added later.",
+    descriptionZh: "预留给光线、纵深与空间节奏的动态影像习作。当前程序化封面为视觉占位，完整影片待补充。",
+    methods: ["Moving Image", "Light Study"],
+    methodsZh: ["动态影像", "光影探索"],
+    visualPreset: "motion-light",
+  },
+  {
+    id: "archive-motion-02",
+    slug: "motion-type-study",
+    number: "06",
+    hasDetail: false,
+    titleEn: "Type / Time",
+    titleZh: "字形与时间",
+    descriptionEn: "A reserved motion-design study exploring the relationship between typography, pacing, and attention. The animated cover previews a direction, with final work to follow.",
+    descriptionZh: "预留给字体、节奏与注意力关系的动态设计习作。动态封面用于预览视觉方向，完整作品待补充。",
+    methods: ["Kinetic Type", "Visual Rhythm"],
+    methodsZh: ["动态字体", "视觉节奏"],
+    visualPreset: "motion-type",
+  },
+  {
+    id: "archive-motion-03",
+    slug: "motion-signal-study",
+    number: "07",
+    hasDetail: false,
+    titleEn: "Signal / Rhythm",
+    titleZh: "信号与节奏",
+    descriptionEn: "A reserved audiovisual experiment exploring how a signal can become a visual rhythm. This generative cover is a placeholder for a future short film.",
+    descriptionZh: "预留给信号如何转化为视觉节奏的视听实验。当前生成式封面为占位预览，后续将补充实验短片。",
+    methods: ["Audiovisual", "Generative Motion"],
+    methodsZh: ["视听实验", "生成式动效"],
+    visualPreset: "motion-signal",
+  },
+  {
+    id: "archive-ai-01",
+    slug: "ai-research-copilot",
+    number: "08",
+    hasDetail: false,
+    titleEn: "Research Copilot",
+    titleZh: "研究协作助手",
+    descriptionEn: "A reserved AI application concept for organizing research questions, evidence, and design decisions. This preview presents an interface direction; a working application is not yet included.",
+    descriptionZh: "预留给研究问题、证据与设计决策整理的 AI 应用概念。当前展示界面方向预览，尚未包含可使用的应用。",
+    methods: ["AI Workflow", "Research Tools"],
+    methodsZh: ["AI 工作流", "研究工具"],
+    visualPreset: "ai-research",
+  },
+  {
+    id: "archive-ai-02",
+    slug: "ai-interface-lab",
+    number: "09",
+    hasDetail: false,
+    titleEn: "Adaptive Interface Lab",
+    titleZh: "自适应界面实验",
+    descriptionEn: "A reserved AI experiment exploring how interfaces might respond to task context. The procedural visualization is a concept placeholder, with the prototype and findings to be added later.",
+    descriptionZh: "预留给界面如何响应任务情境的 AI 交互实验。当前程序化视觉为概念占位，原型与研究内容待补充。",
+    methods: ["Adaptive UI", "AI Interaction"],
+    methodsZh: ["自适应界面", "AI 交互"],
+    visualPreset: "ai-interface",
+  },
 ];
+
+/** @type {Record<string, import('../types/project').ProjectMetadata>} */
+const showcaseMetadata = {
+  "conning-display": { tier: "flagship", categories: ["ui"], hasDetailPage: true },
+  haier: { tier: "flagship", categories: ["product", "ui"], hasDetailPage: true },
+  pawmind: { tier: "archive", categories: ["ui", "ai"], hasDetailPage: true },
+  "ctc-device": { tier: "archive", categories: ["product"], hasDetailPage: true },
+  "motion-light-study": { tier: "archive", categories: ["motion"], hasDetailPage: false },
+  "motion-type-study": { tier: "archive", categories: ["motion"], hasDetailPage: false },
+  "motion-signal-study": { tier: "archive", categories: ["motion"], hasDetailPage: false },
+  "ai-research-copilot": { tier: "archive", categories: ["ai"], hasDetailPage: false },
+  "ai-interface-lab": { tier: "archive", categories: ["ai"], hasDetailPage: false },
+};
+
+// Keep every original record and field intact, including the legacy detail-page flag.
+export const projects = projectRecords.map(project => ({
+  ...project,
+  ...(showcaseMetadata[project.slug] ?? {
+    tier: /** @type {import('../types/project').ProjectTier} */ ("archive"),
+    categories: /** @type {import('../types/project').ProjectCategory[]} */ ([]),
+    hasDetailPage: project.hasDetail !== false,
+  }),
+}));
 
 export function getProjectBySlug(slug) {
   return projects.find((project) => project.slug === slug && project.hasDetail !== false);

@@ -2,6 +2,18 @@
 @import "./motion-portfolio.css";
 
 :root {
+  /* Shared lab tokens; existing page tokens stay intact for Hero and case studies. */
+  --lab-bg: #050607;
+  --lab-surface: #0b0d0f;
+  --lab-surface-raised: #111417;
+  --lab-text: #edf0ed;
+  --lab-muted: #8e969c;
+  --lab-meta: #525b62;
+  --lab-accent: #d2e8a3;
+  --lab-accent-bright: #c6f075;
+  --lab-border: rgba(255, 255, 255, 0.08);
+  --lab-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lab-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   --background: 0 0% 10%;
   --foreground: 0 0% 96%;
   --primary: 18 84% 52%;
@@ -22,6 +34,14 @@
 }
 
 @theme {
+  --color-lab-bg: var(--lab-bg);
+  --color-lab-surface: var(--lab-surface);
+  --color-lab-raised: var(--lab-surface-raised);
+  --color-lab-text: var(--lab-text);
+  --color-lab-muted: var(--lab-muted);
+  --color-lab-meta: var(--lab-meta);
+  --color-lab-accent: var(--lab-accent);
+  --color-lab-line: var(--lab-border);
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-primary: hsl(var(--primary));
@@ -70,6 +90,25 @@
       opacity: 1;
     }
   }
+}
+
+/* Scope the new palette to homepage sections below Hero, including utility classes. */
+.lab-home > section:not(.attention-hero) {
+  --color-background: var(--lab-bg);
+  --color-hero-bg: var(--lab-bg);
+  --color-foreground: var(--lab-text);
+  --color-primary: var(--lab-accent);
+  --color-primary-foreground: var(--lab-bg);
+  --color-secondary: var(--lab-surface-raised);
+  --color-secondary-foreground: var(--lab-text);
+  --color-muted: var(--lab-surface);
+  --color-muted-foreground: var(--lab-muted);
+  --color-accent: var(--lab-accent);
+  --color-accent-foreground: var(--lab-bg);
+  --color-border: var(--lab-border);
+  --color-input: var(--lab-border);
+  --color-ring: var(--lab-accent);
+  --font-mono: var(--lab-font-mono);
 }
 
 @layer base {

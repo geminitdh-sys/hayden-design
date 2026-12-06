@@ -7,6 +7,22 @@ export default defineConfig(() => {
   return {
     base: process.env.VITE_BASE_PATH ?? '/',
     plugins: [react(), tailwindcss()],
+    build: {
+      rollupOptions: {
+        output: {
+          // Separate shared runtimes without pulling the lazy Three.js scene into the entry.
+          manualChunks(id) {
+            const modulePath = id.replace(/\\/g, '/');
+            if (/\/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(modulePath)) {
+              return 'react-vendor';
+            }
+            if (/\/node_modules\/(motion|framer-motion|motion-dom|motion-utils)\//.test(modulePath)) {
+              return 'motion-vendor';
+            }
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

@@ -1,6 +1,7 @@
-import React, { ComponentType } from "react";
+import type { ComponentType } from "react";
 import { Cpu, Eye, Layout, PenTool } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import "./final-sections.css";
 
 interface Capability {
   id: string;
@@ -80,68 +81,22 @@ export default function CapabilitiesSection() {
   const t = language === "en" ? labels.en : labels.zh;
 
   return (
-    <section id="capabilities" className="py-24 px-6 md:px-12 lg:px-20 bg-background/95 relative z-20 border-t border-border/20">
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Header Title + Subtitle */}
-        <div className="mb-16 md:mb-20 max-w-3xl">
-          <div className="flex items-center gap-2 mb-4">
-            <span className="h-1 w-6 bg-primary/60" />
-            <span className="text-primary text-xs uppercase tracking-[0.2em] font-medium font-mono">{t.badge}</span>
-          </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-6 uppercase">
-            {t.title}
-          </h2>
-          <p className="text-muted-foreground text-sm md:text-base lg:text-lg font-light leading-relaxed">
-            {t.subtitle}
-          </p>
-        </div>
-
-        {/* 2x2 Grid of Capabilities */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {capabilities.map((cap) => {
+    <section id="capabilities" className="lab-capabilities" aria-labelledby="capabilities-title">
+      <div className="section-width">
+        <header className="lab-capabilities-heading">
+          <div><p className="lab-section-eyebrow"><span aria-hidden="true">+</span>{t.badge}</p><h2 id="capabilities-title">{t.title}</h2></div>
+          <p>{t.subtitle}</p>
+        </header>
+        <div className="lab-capability-grid">
+          {capabilities.map(cap => {
             const Icon = cap.icon;
             const keywords = language === "en" ? cap.keywordsEn : cap.keywordsZh;
-            return (
-              <div
-                key={cap.id}
-                className="group relative flex flex-col justify-between py-7 md:py-9 border-t border-border/60 hover:border-primary/50 transition-colors duration-300"
-              >
-                <div>
-                  {/* Card Header: Number & Subtle Icon */}
-                  <div className="flex justify-between items-center mb-6">
-                    <span className="text-xs font-mono text-primary/70 font-bold">
-                      CAP &middot; {cap.number}
-                    </span>
-                    <Icon className="w-5 h-5 text-muted-foreground/45 group-hover:text-primary transition-colors duration-300" />
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-lg md:text-xl font-bold tracking-tight text-white mb-3 group-hover:text-primary transition-colors duration-300 uppercase">
-                    {language === "en" ? cap.titleEn : cap.titleZh}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-muted-foreground/80 text-xs md:text-sm font-light mb-6 leading-relaxed">
-                    {language === "en" ? cap.descriptionEn : cap.descriptionZh}
-                  </p>
-                </div>
-
-                {/* Keywords footer for the capability card */}
-                <div className="pt-4 border-t border-border/20">
-                  <div className="flex flex-wrap gap-x-1.5 gap-y-1 text-[11px] font-mono text-muted-foreground/50">
-                    {keywords.map((kw, idx) => (
-                      <span key={kw} className="flex items-center">
-                        <span className="group-hover:text-white/80 transition-colors uppercase tracking-wider text-[10px]">{kw}</span>
-                        {idx < keywords.length - 1 && (
-                          <span className="text-primary/30 mx-1.5">&middot;</span>
-                        )}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            );
+            return <article key={cap.id} className="lab-capability" aria-labelledby={cap.id + "-title"}>
+              <div className="lab-capability-index"><span>CAP / {cap.number}</span><Icon className="lab-capability-icon" /></div>
+              <h3 id={cap.id + "-title"}>{language === "en" ? cap.titleEn : cap.titleZh}</h3>
+              <p>{language === "en" ? cap.descriptionEn : cap.descriptionZh}</p>
+              <ul>{keywords.map(keyword => <li key={keyword}>{keyword}</li>)}</ul>
+            </article>;
           })}
         </div>
       </div>

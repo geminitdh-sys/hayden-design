@@ -1,7 +1,7 @@
-import React from "react";
 import { User, GraduationCap, Target, Wrench, FileText, ArrowRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { assetUrl } from "../lib/assetUrl";
+import "./final-sections.css";
 
 export default function AboutSection() {
   const { language } = useLanguage();
@@ -60,195 +60,44 @@ export default function AboutSection() {
   const t = language === "en" ? labels.en : labels.zh;
 
   return (
-    <section id="about" className="py-24 px-6 md:px-12 lg:px-20 bg-background relative z-20 border-t border-border/20">
-      {/* Background ambient glow matching the tech aesthetic */}
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Header section name */}
-        <div className="flex items-center gap-2 mb-4">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-          <span className="text-primary text-xs uppercase tracking-[0.2em] font-medium font-mono">{t.badge}</span>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
-          {/* Left Column: Story, Philosophy & Actions */}
-          <div className="lg:col-span-7 space-y-8">
-            <div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4 uppercase">
-                {t.title}
-              </h2>
-              <p className="text-primary text-sm md:text-base font-mono tracking-wide uppercase font-semibold mb-6">
-                {t.tagline}
-              </p>
-            </div>
-
-            <div className="space-y-6 text-muted-foreground text-sm md:text-base font-light leading-relaxed">
-              <p>{t.p1}</p>
-              <p>{t.p2}</p>
-              <p>{t.p3}</p>
-            </div>
-
-            {/* CTA Actions */}
-            <div className="flex flex-wrap gap-4 pt-6">
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 bg-primary/10 hover:bg-primary/20 border border-primary/30 hover:border-primary/50 text-white text-xs md:text-sm font-mono uppercase tracking-widest px-6 py-3.5 rounded-lg transition-all font-semibold cursor-pointer group"
-              >
-                <span>{t.more}</span>
-                <ArrowRight className="w-4 h-4 text-primary group-hover:translate-x-1 transition-transform" />
-              </a>
-              
-              <a
-                href={assetUrl("/resume-hayden.pdf")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-secondary/25 hover:bg-secondary/40 border border-border/60 hover:border-white/20 text-white/90 hover:text-white text-xs md:text-sm font-mono uppercase tracking-widest px-6 py-3.5 rounded-lg transition-all font-semibold cursor-pointer"
-              >
-                <FileText className="w-4 h-4 text-muted-foreground" />
-                <span>{language === "en" ? "Download Resume" : "下载简历"}</span>
-              </a>
+    <section id="about" className="lab-about" aria-labelledby="about-title">
+      <div className="section-width">
+        <p className="lab-section-eyebrow"><span aria-hidden="true">+</span>{t.badge}</p>
+        <div className="lab-about-layout">
+          <div className="lab-about-story">
+            <h2 id="about-title">{t.title}</h2>
+            <p className="lab-about-tagline">{t.tagline}</p>
+            <div className="lab-about-narrative"><p>{t.p1}</p><p>{t.p2}</p><p>{t.p3}</p></div>
+            <div className="lab-about-actions">
+              <a href="#contact"><span>{t.more}</span><ArrowRight size={16} aria-hidden="true" /></a>
+              <a href={assetUrl("/resume-hayden.pdf")} target="_blank" rel="noopener noreferrer"><FileText size={15} aria-hidden="true" /><span>{language === "en" ? "Download Resume" : "下载简历"}</span></a>
             </div>
           </div>
-
-          {/* Right Column: Structured Information Cards & Interactive Blueprint */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* Visual Profile Avatar Card */}
-            <div className="relative w-full border-y border-border/40 py-6 flex flex-col sm:flex-row items-center gap-6 overflow-hidden group">
-              {/* Profile photo */}
-              <div className="relative w-[6.4rem] h-[10.4rem] md:w-[7.2rem] md:h-[10.4rem] shrink-0 bg-black/60 flex items-center justify-center overflow-hidden">
-                <img
-                  src={assetUrl("/self-photo.png")}
-                  alt={language === "en" ? "Portrait of Hayden" : "谭德海头像"}
-                  className="h-full w-full object-cover object-[center_18%] scale-[1.03] grayscale-[18%] contrast-105 saturate-90 transition-transform duration-500 group-hover:scale-[1.07]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/35 pointer-events-none" />
-                <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:10px_10px] opacity-45 mix-blend-overlay pointer-events-none" />
-                
-                {/* Active Indicator Pulse Ring */}
-                <span className="absolute top-2.5 right-2.5 flex h-2 w-2 animate-pulse">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary/80 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-                </span>
+          <aside className="lab-profile" aria-label={language === "en" ? "Profile index" : "个人档案索引"}>
+            <div className="lab-profile-identity">
+              <div className="lab-profile-portrait">
+                <img src={assetUrl("/self-photo.png")} alt={language === "en" ? "Portrait of Hayden" : "谭德海头像"} loading="lazy" decoding="async" />
+                <span aria-hidden="true" />
               </div>
-
-              {/* Text Info */}
-              <div className="space-y-3 relative z-10 text-center sm:text-left">
-                <div className="space-y-1">
-                  <div className="flex items-center justify-center sm:justify-start gap-2">
-                    <h3 className="text-2xl font-bold tracking-tight text-white uppercase font-sora">
-                      {language === "en" ? "Hayden" : "谭德海"}
-                    </h3>
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  </div>
-                  <p className="text-xs uppercase tracking-widest text-primary font-mono font-bold leading-relaxed">
-                    {t.role}
-                  </p>
-                </div>
-                <div className="space-y-1 text-xs text-muted-foreground font-mono leading-relaxed">
-                  <div className="text-white/80">{t.subTitle}</div>
-                  {language === "en" ? (
-                    <div className="text-[10px] text-muted-foreground/50 uppercase tracking-widest">{t.regIndex}</div>
-                  ) : null}
-                </div>
-              </div>
-
-              {/* Background grid accent */}
-              <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none" />
+              <div><p className="lab-profile-register">{t.regIndex}</p><h3>{language === "en" ? "Hayden" : "谭德海"}</h3><p className="lab-profile-role">{t.role}</p><p className="lab-profile-subtitle">{t.subTitle}</p></div>
             </div>
-
-            {/* Profile & Info Cards */}
-            <div className="space-y-4 font-mono">
-              
-              {/* Card 1: Profile */}
-              <div className="border-t border-border/40 py-5">
-                <div className="flex items-center gap-2.5 mb-3 text-white">
-                  <User className="w-4 h-4 text-primary" />
-                  <span className="text-xs font-bold uppercase tracking-widest">{t.profile}</span>
-                </div>
-                <div className="space-y-2 text-xs md:text-sm text-muted-foreground pl-6.5">
-                  <div className="flex justify-between items-center py-0.5 border-b border-white/5">
-                    <span>{t.pName}</span>
-                    <span className="text-white font-medium">{language === "en" ? "Hayden" : "谭德海"}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-0.5 border-b border-white/5">
-                    <span>{t.pIdent}</span>
-                    <span className="text-white font-medium">{language === "en" ? "Industrial Design Graduate Student" : "工业设计硕士研究生"}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 2: Education */}
-              <div className="border-t border-border/40 py-5">
-                <div className="flex items-center gap-2.5 mb-3 text-white">
-                  <GraduationCap className="w-4 h-4 text-primary" />
-                  <span className="text-xs font-bold uppercase tracking-widest">{t.edu}</span>
-                </div>
-                <div className="space-y-3.5 text-xs text-muted-foreground pl-6.5">
-                  <div className="space-y-1">
-                    <div className="text-white font-medium text-xs md:text-sm">{t.edu1Title}</div>
-                    <div className="font-sans font-light text-muted-foreground text-xs">
-                      {t.edu1Desc}
-                    </div>
-                  </div>
-                  <div className="space-y-1 pt-2 border-t border-white/5">
-                    <div className="text-white font-medium text-xs md:text-sm">{t.edu2Title}</div>
-                    <div className="font-sans font-light text-muted-foreground text-xs">
-                      {t.edu2Desc}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 3: Focus & Core Modules */}
-              <div className="border-t border-border/40 py-5">
-                <div className="flex items-center gap-2.5 mb-3 text-white">
-                  <Target className="w-4 h-4 text-primary" />
-                  <span className="text-xs font-bold uppercase tracking-widest">{t.focus}</span>
-                </div>
-                <div className="flex flex-wrap gap-1.5 pl-6.5">
-                  {t.focusTags.map((item) => (
-                    <span
-                      key={item}
-                      className="text-[10px] uppercase font-mono bg-primary/5 hover:bg-primary/10 border border-primary/25 text-primary tracking-wide px-2 py-0.5 rounded-sm"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Card 4: Tools Stack */}
-              <div className="border-t border-border/40 py-5">
-                <div className="flex items-center gap-2.5 mb-3 text-white">
-                  <Wrench className="w-4 h-4 text-primary" />
-                  <span className="text-xs font-bold uppercase tracking-widest">{t.tools}</span>
-                </div>
-                <div className="pl-6.5">
-                  <div className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-muted-foreground font-mono leading-relaxed">
-                    {[
-                      "Figma",
-                      "Rhino",
-                      "3D Max",
-                      "Unreal Engine",
-                      "Python",
-                      "Adobe Illustrator",
-                      "Codex"
-                    ].map((tool, idx, arr) => (
-                      <span key={tool} className="flex items-center">
-                        <span className="text-white hover:text-primary transition-colors">{tool}</span>
-                        {idx < arr.length - 1 && <span className="text-primary/30 mx-2">&middot;</span>}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
+            <div className="lab-profile-record">
+              <h4><User size={15} aria-hidden="true" />{t.profile}</h4>
+              <dl className="lab-profile-fields"><div><dt>{t.pName}</dt><dd>{language === "en" ? "Hayden" : "谭德海"}</dd></div><div><dt>{t.pIdent}</dt><dd>{language === "en" ? "Industrial Design Graduate Student" : "工业设计硕士研究生"}</dd></div></dl>
             </div>
-          </div>
-
+            <div className="lab-profile-record">
+              <h4><GraduationCap size={16} aria-hidden="true" />{t.edu}</h4>
+              <div className="lab-profile-education"><div><strong>{t.edu1Title}</strong><p>{t.edu1Desc}</p></div><div><strong>{t.edu2Title}</strong><p>{t.edu2Desc}</p></div></div>
+            </div>
+            <div className="lab-profile-record">
+              <h4><Target size={15} aria-hidden="true" />{t.focus}</h4>
+              <div className="lab-profile-tags">{t.focusTags.map(item => <span key={item}>{item}</span>)}</div>
+            </div>
+            <div className="lab-profile-record">
+              <h4><Wrench size={15} aria-hidden="true" />{t.tools}</h4>
+              <ul className="lab-profile-tools">{["Figma", "Rhino", "3D Max", "Unreal Engine", "Python", "Adobe Illustrator", "Codex"].map(tool => <li key={tool}>{tool}</li>)}</ul>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

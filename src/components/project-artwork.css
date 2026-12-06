@@ -1,0 +1,44 @@
+.project-artwork {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--art-accent, #d2e8a3);
+  background: #0b0d0f;
+}
+.project-artwork-svg { display: block; width: 100%; height: 100%; object-fit: contain; }
+.project-artwork > :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.project-artwork .art-micro-text { fill: currentColor; opacity: .43; font: 6.6px var(--lab-font-mono, monospace); letter-spacing: 1px; }
+.project-artwork .art-instrument-label { fill: currentColor; opacity: .6; font: 7px var(--lab-font-mono, monospace); }
+.art-surface-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(145deg, rgba(255,255,255,.025), transparent 45%, rgba(255,255,255,.015)); }
+.project-artwork .art-radar-sweep { transform-origin: 180px 117px; animation: art-radar-turn 12s linear infinite; }
+.project-artwork .art-pulse { transform-box: fill-box; transform-origin: center; animation: art-soft-pulse 4s ease-in-out infinite; }
+.project-artwork .art-thermal-orbit { animation: art-radar-turn 24s linear infinite; }
+.project-artwork .art-steam { animation: art-steam-rise 5s ease-in-out infinite; }
+.project-artwork .art-pet-eyes { transform-box: fill-box; transform-origin: center; animation: art-pet-blink 7s ease-in-out infinite; }
+.project-artwork .art-wave-trace { stroke-dasharray: 180; animation: art-wave-write 7s ease-in-out infinite; }
+.project-artwork .art-cell { animation: art-cell-breathe 5s ease-in-out infinite; animation-delay: calc(var(--i) * -.6s); }
+.project-artwork .art-cell-scan { animation: art-cell-sweep 7s ease-in-out infinite alternate; }
+.project-artwork .art-light-orbit { transform-origin: 180px 119px; animation: art-radar-turn 38s linear infinite; }
+.project-artwork .art-type-shift { animation: art-type-drift 7s ease-in-out infinite; }
+.project-artwork .art-type-echo { animation: art-type-echo 7s ease-in-out infinite; }
+.project-artwork .art-signal-bars rect { transform-box: fill-box; transform-origin: center; animation: art-signal-level 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.12s); }
+.project-artwork .art-network-flow { animation: art-network-flow 12s linear infinite; }
+.project-artwork .art-adaptive-main { animation: art-adaptive-glow 6s ease-in-out infinite; }
+.project-artwork[data-running="false"] * { animation-play-state: paused !important; }
+
+@keyframes art-radar-turn { to { transform: rotate(360deg); } }
+@keyframes art-soft-pulse { 0%,100% { opacity: .35; transform: scale(.9); } 50% { opacity: .8; transform: scale(1.12); } }
+@keyframes art-steam-rise { 0%,100% { transform: translateY(5px); opacity: .25; } 50% { transform: translateY(-5px); opacity: .8; } }
+@keyframes art-pet-blink { 0%,43%,47%,100% { transform: scaleY(1); } 45% { transform: scaleY(.12); } }
+@keyframes art-wave-write { 0%,100% { stroke-dashoffset: 0; opacity: .75; } 46% { stroke-dashoffset: 180; opacity: .25; } 60% { stroke-dashoffset: 180; opacity: .25; } }
+@keyframes art-cell-breathe { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes art-cell-sweep { from { transform: translateY(0); } to { transform: translateY(102px); } }
+@keyframes art-type-drift { 0%,100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+@keyframes art-type-echo { 0%,100% { transform: translate(5px, 5px); } 50% { transform: translate(-5px, -5px); } }
+@keyframes art-signal-level { 0%,100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
+@keyframes art-network-flow { to { stroke-dashoffset: -80; } }
+@keyframes art-adaptive-glow { 0%,100% { fill-opacity: .025; stroke-opacity: .3; } 50% { fill-opacity: .11; stroke-opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .project-artwork * { animation: none !important; } }

@@ -1,6 +1,10 @@
-import React from "react";
-import { ArrowRight, CornerDownRight } from "lucide-react";
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { ArrowRight, Code2, Layers3, Pause, Play, ScanSearch, SlidersHorizontal, Target, Waypoints } from "lucide-react";
+import { motion } from "motion/react";
 import { useLanguage } from "../context/LanguageContext";
+import { useShowcaseMotion } from "../hooks/useShowcaseMotion";
+import "./method-track.css";
+import { LAB_EASE } from "../lib/labMotion";
 
 interface Phase {
   number: string;
@@ -69,137 +73,162 @@ const phases: Phase[] = [
   },
 ];
 
+const trackLabels = [
+  { en: "Frame", zh: "拆解问题", icon: Target },
+  { en: "Reference", zh: "参考迁移", icon: ScanSearch },
+  { en: "Translate", zh: "转译人因", icon: SlidersHorizontal },
+  { en: "Structure", zh: "梳理系统", icon: Waypoints },
+  { en: "Evaluate", zh: "专业判断", icon: Layers3 },
+  { en: "Build", zh: "原型实现", icon: Code2 },
+];
+
 export default function MethodSection() {
   const { language } = useLanguage();
-
-  const labels = {
-    en: {
-      badge: "Design Process Framework",
-      titlePart1: "From Problem Framing",
-      titlePart2: "to Design Implementation",
-      titlePart3: "",
-      desc: "I usually begin by breaking down design problems into specific use scenarios, user tasks, environmental constraints, and evaluation criteria. I then combine human factors research, case references, design-variable modeling, and AI-assisted tools to support iterative design development. This process is mainly applied to complex HMI, UI/UX, industrial interface, and interaction prototype design.",
-      inLabel: "Input: Ambiguous Needs / Use Scenarios / User Tasks",
-      strucLabel: "Analysis: Human Factors Research / Case References / Design Variables",
-      midLabel: "Judgment: Information Hierarchy / Usability / Aesthetic Evaluation",
-      outLabel: "Output: Interface Solutions / Interaction Prototypes / Front-End Implementation / Presentation Materials"
-    },
-    zh: {
-      badge: "设计流程框架",
-      titlePart1: "从问题拆解到",
-      titlePart2: "设计实现的流程",
-      titlePart3: "",
-      desc: "我习惯先把设计问题拆解为具体的使用场景、用户任务、环境限制与评价指标，再结合人因研究、案例参考、设计变量建模与 AI 工具推进方案迭代。这个流程主要服务于复杂 HMI、UI/UX、工业产品界面与交互原型设计。",
-      inLabel: "输入端：模糊需求 / 使用场景 / 用户任务",
-      strucLabel: "分析端：人因研究 / 案例参考 / 设计变量",
-      midLabel: "判断端：信息层级 / 可用性 / 审美判断",
-      outLabel: "输出端：界面方案 / 交互原型 / 前端实现 / 展示物料"
-    }
+  const en = language === "en";
+  const { host, running, paused, reduced, togglePaused } = useShowcaseMotion<HTMLElement>();
+  const [active, setActive] = useState<number | null>(0);
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const instance = useId();
+  const markerId = `${instance}-method-marker`;
+  const selected = active === null ? "—" : phases[active].number;
+  const transition = { duration: reduced ? 0 : 0.45, ease: LAB_EASE };
+  const labels = en ? {
+    badge: "DESIGN PROCESS / SIX PHASES",
+    title: "From problem framing",
+    titleAccent: "to design implementation.",
+    description: "I usually begin by breaking down design problems into specific use scenarios, user tasks, environmental constraints, and evaluation criteria. I then combine human factors research, case references, design-variable modeling, and AI-assisted tools to support iterative design development. This process is mainly applied to complex HMI, UI/UX, industrial interface, and interaction prototype design.",
+    guide: "Explore a phase",
+    desktopHint: "HOVER OR SELECT",
+    mobileHint: "TAP TO EXPAND",
+    selected: "SELECTED PHASE",
+    pause: "Pause scan",
+    play: "Resume scan",
+    reduced: "Reduced motion enabled",
+    tools: "METHODS & TOOLS",
+    track: "Six-stage design process",
+    phase: "PHASE",
+    flow: ["Human context", "Research evidence", "Design variables", "Working prototypes"],
+  } : {
+    badge: "设计流程 / 六个阶段",
+    title: "从问题拆解到",
+    titleAccent: "设计实现的流程。",
+    description: "我习惯先把设计问题拆解为具体的使用场景、用户任务、环境限制与评价指标，再结合人因研究、案例参考、设计变量建模与 AI 工具推进方案迭代。这个流程主要服务于复杂 HMI、UI/UX、工业产品界面与交互原型设计。",
+    guide: "探索一个阶段",
+    desktopHint: "悬停或点击选择",
+    mobileHint: "轻触展开",
+    selected: "当前阶段",
+    pause: "暂停扫描",
+    play: "继续扫描",
+    reduced: "已启用减少动态效果",
+    tools: "方法与工具",
+    track: "六阶段设计流程",
+    phase: "阶段",
+    flow: ["人的使用情境", "研究证据", "设计变量", "可体验的原型"],
   };
 
-  const t = language === "en" ? labels.en : labels.zh;
+  const activateFromPointer = (index: number, event: PointerEvent<HTMLButtonElement>) => {
+    if (event.pointerType !== "mouse" || !window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches) return;
+    const focused = document.activeElement;
+    // A passing pointer must not replace the stage being explored with a keyboard.
+    if (focused !== event.currentTarget && buttons.current.some(button => button === focused) && focused?.matches(":focus-visible")) return;
+    setActive(index);
+  };
+
+  const selectFromClick = (index: number) => {
+    const mobile = window.matchMedia("(max-width: 899px)").matches;
+    setActive(current => mobile && current === index ? null : index);
+  };
+
+  const navigateTrack = (index: number, event: KeyboardEvent<HTMLButtonElement>) => {
+    let next = index;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % phases.length;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + phases.length) % phases.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = phases.length - 1;
+    else return;
+    event.preventDefault();
+    buttons.current[next]?.focus({ preventScroll: true });
+    setActive(next);
+  };
 
   return (
-    <section id="method" className="py-24 px-6 md:px-12 lg:px-20 bg-hero-bg relative z-20 border-t border-border/25">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          
-          {/* Left Column: Title & Methodology Abstract */}
-          <div className="lg:col-span-4 lg:sticky lg:top-32 h-fit">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="font-mono text-xs text-primary tracking-[0.25em] font-semibold uppercase">{t.badge}</span>
-            </div>
-            
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-6 uppercase leading-[1.1]">
-              {t.titlePart1} <br />
-              <span className="text-primary font-bold">{t.titlePart2}</span>
-              {t.titlePart3 && (
-                <>
-                  <br />
-                  {t.titlePart3}
-                </>
-              )}
-            </h2>
-            
-            <p className="text-muted-foreground text-sm lg:text-base font-light mb-8 leading-relaxed">
-              {t.desc}
-            </p>
+    <section id="method" ref={host} className="method-lab" data-running={running} aria-labelledby={`${instance}-title`}>
+      <div className="section-width method-lab-inner">
+        <div className="method-lab-heading">
+          <div>
+            <p className="method-lab-eyebrow"><span aria-hidden="true">+</span> {labels.badge}</p>
+            <h2 id={`${instance}-title`}>{labels.title}<br /><em>{labels.titleAccent}</em></h2>
+          </div>
+          <p className="method-lab-description">{labels.description}</p>
+        </div>
 
-            {/* Graphic node schema pointing down/right to express progressive transformation */}
-            <div className="hidden lg:flex flex-col gap-3 font-mono text-[10px] text-muted-foreground/40 border-l border-primary/20 pl-4 py-2 mt-6">
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary/40" />
-                <span>{t.inLabel}</span>
-              </div>
-              <CornerDownRight className="w-4 h-4 ml-2 text-primary/30" />
-              <div className="flex items-center gap-2 pl-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
-                <span>{t.strucLabel}</span>
-              </div>
-              <CornerDownRight className="w-4 h-4 ml-6 text-primary/30" />
-              <div className="flex items-center gap-2 text-primary/70 font-semibold pl-8">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                <span>{t.midLabel}</span>
-              </div>
-              <CornerDownRight className="w-4 h-4 ml-10 text-primary/30" />
-              <div className="flex items-center gap-2 pl-12">
-                <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-                <span>{t.outLabel}</span>
-              </div>
-            </div>
+        <div className="method-lab-console">
+          <div className="method-track-topline">
+            <span><span className="method-track-status" aria-hidden="true" />{labels.guide}</span>
+            <span className="method-track-hint method-track-hint-desktop">{labels.desktopHint}</span>
+            <span className="method-track-hint method-track-hint-mobile">{labels.mobileHint}</span>
+            <span className="method-track-readout">{labels.selected} <b>{selected} / 06</b></span>
+            <button className="method-track-pause" type="button" onClick={togglePaused} disabled={reduced} aria-pressed={paused} aria-label={reduced ? labels.reduced : paused ? labels.play : labels.pause} title={reduced ? labels.reduced : paused ? labels.play : labels.pause}>
+              {paused || reduced ? <Play size={13} /> : <Pause size={13} />}
+            </button>
+          </div>
+          <div className="method-track-progress" aria-hidden="true">
+            <motion.span className="method-track-progress-fill" initial={false} animate={{ width: `${active === null ? 0 : (active + 1) / phases.length * 100}%` }} transition={transition} />
+            <i className="method-track-scan" />
           </div>
 
-          {/* Right Column: 3x2 Grid of Phases */}
-          <div className="lg:col-span-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {phases.map((phase) => {
-                const keywords = language === "en" ? phase.keywordsEn : phase.keywordsZh;
-                return (
-                  <div
-                    key={phase.number}
-                    className="relative group border-t border-border hover:border-primary/60 py-6 md:py-8 transition-colors duration-300 flex flex-col justify-between"
-                  >
-                    <div>
-                      {/* Index Number & Connecting Line Style */}
-                      <div className="flex justify-between items-center mb-4">
-                        <span className="font-mono text-sm font-bold text-primary/60 group-hover:text-primary transition-colors">
-                          [ {language === "en" ? `PHASE ${phase.number}` : `阶段 ${phase.number}`} ]
-                        </span>
-                        
-                        {/* Flow feedback symbol */}
-                        <span className="text-[10px] font-mono text-muted-foreground/40 group-hover:text-primary/50 transition-colors font-medium">
-                          {phase.number} / 06
-                        </span>
+          <ol className="method-track" aria-label={labels.track}>
+            {phases.map((phase, index) => {
+              const isActive = active === index;
+              const Icon = trackLabels[index].icon;
+              const title = en ? phase.titleEn : phase.titleZh;
+              const triggerId = `${instance}-phase-${phase.number}`;
+              const panelId = `${instance}-panel-${phase.number}`;
+              return (
+                <li key={phase.number} className="method-phase" data-active={isActive}>
+                  <h3 className="method-phase-heading">
+                    <button
+                      ref={button => { buttons.current[index] = button; }}
+                      id={triggerId}
+                      type="button"
+                      className="method-phase-trigger"
+                      aria-expanded={isActive}
+                      aria-controls={panelId}
+                      onPointerEnter={event => activateFromPointer(index, event)}
+                      onClick={() => selectFromClick(index)}
+                      onKeyDown={event => navigateTrack(index, event)}
+                    >
+                      {isActive && <motion.span className="method-phase-marker" layoutId={markerId} transition={transition} aria-hidden="true" />}
+                      <span className="method-phase-number"><span lang="en">PHASE {phase.number}</span><Icon size={16} aria-hidden="true" /></span>
+                      <span className="method-phase-short-title">{en ? trackLabels[index].en : trackLabels[index].zh}</span>
+                      <span className="method-phase-toggle" aria-hidden="true">{isActive ? "−" : "+"}</span>
+                    </button>
+                  </h3>
+                  <div id={panelId} className="method-phase-panel" role="region" aria-labelledby={triggerId} hidden={!isActive}>
+                    <motion.div className="method-phase-content" initial={false} animate={{ opacity: isActive ? 1 : 0, y: isActive || reduced ? 0 : 8 }} transition={{ duration: reduced ? 0 : .3, ease: LAB_EASE }}>
+                      <div className="method-phase-coordinate" aria-hidden="true">
+                        <span>{labels.phase} / 06</span>
+                        <strong>{phase.number}</strong>
+                        <div><i /><i /><i /><i /><i /><i /></div>
+                        <span>{en ? trackLabels[index].en.toUpperCase() : trackLabels[index].zh}</span>
                       </div>
-
-                      {/* Phase Title */}
-                      <h3 className="text-base md:text-lg font-bold text-white mb-3 group-hover:text-primary transition-colors duration-300">
-                        {language === "en" ? phase.titleEn : phase.titleZh}
-                      </h3>
-
-                      {/* Description */}
-                      <p className="text-muted-foreground text-xs md:text-sm font-light mb-6 leading-relaxed">
-                        {language === "en" ? phase.descriptionEn : phase.descriptionZh}
-                      </p>
-                    </div>
-
-                    {/* Keywords Tags Footer */}
-                    <div className="pt-4 border-t border-white/5 flex flex-wrap gap-x-2 gap-y-1">
-                      {keywords.map((kw, kwIdx) => (
-                        <span key={kw} className="text-[10px] font-mono text-muted-foreground/50 flex items-center tracking-wider">
-                          <span className="group-hover:text-white/75 transition-colors">{kw}</span>
-                          {kwIdx < keywords.length - 1 && (
-                            <span className="w-1 h-1 rounded-full bg-border/80 mx-1.5" />
-                          )}
-                        </span>
-                      ))}
-                    </div>
+                      <div className="method-phase-copy">
+                        <h4>{title}</h4>
+                        <p>{en ? phase.descriptionEn : phase.descriptionZh}</p>
+                        <div className="method-phase-tools">
+                          <span>{labels.tools}</span>
+                          <ul>{(en ? phase.keywordsEn : phase.keywordsZh).map(keyword => <li key={keyword}>{keyword}</li>)}</ul>
+                        </div>
+                      </div>
+                    </motion.div>
                   </div>
-                );
-              })}
-            </div>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="method-lab-flow" aria-label={en ? "From context to prototype" : "从情境到原型"}>
+            {labels.flow.map((label, index) => <span key={label}><b>{label}</b>{index < labels.flow.length - 1 && <ArrowRight size={13} aria-hidden="true" />}</span>)}
           </div>
-
         </div>
       </div>
     </section>

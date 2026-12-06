@@ -4,6 +4,7 @@
  */
 
 import { useLayoutEffect } from "react";
+import { MotionConfig } from "motion/react";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import ResearchSection from "./components/ResearchSection";
@@ -12,6 +13,11 @@ import CapabilitiesSection from "./components/CapabilitiesSection";
 import MethodSection from "./components/MethodSection";
 import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
+import SystemFooter from "./components/SystemFooter";
+import SectionDivider from "./components/SectionDivider";
+import { LAB_EASE } from "./lib/labMotion";
+import AmbientCursorSpotlight from "./components/AmbientCursorSpotlight";
+import TelemetryHud from "./components/TelemetryHud";
 import { LanguageProvider } from "./context/LanguageContext";
 import ProjectDetail from "./pages/ProjectDetail";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
@@ -48,15 +54,27 @@ function ScrollToRoute() {
 
 function HomePage() {
   return (
-    <div id="sentinel-landing-wrapper" className="bg-hero-bg min-h-screen relative font-sora selection:bg-primary/30 selection:text-white">
+    <div id="sentinel-landing-wrapper" className="lab-home bg-hero-bg min-h-screen relative font-sora selection:bg-primary/30 selection:text-white">
+      <AmbientCursorSpotlight />
+      <TelemetryHud />
       <Navbar />
       <HeroSection />
-      <ResearchSection />
-      <ProjectsSection />
-      <CapabilitiesSection />
-      <MethodSection />
-      <AboutSection />
-      <ContactSection />
+      <MotionConfig reducedMotion="user" transition={{ duration: 0.6, ease: LAB_EASE }}>
+        <SectionDivider />
+        <ResearchSection />
+        <SectionDivider />
+        <ProjectsSection />
+        <SectionDivider />
+        <CapabilitiesSection />
+        <SectionDivider />
+        <MethodSection />
+        <SectionDivider />
+        <AboutSection />
+        <SectionDivider />
+        <ContactSection />
+        <SectionDivider />
+        <SystemFooter />
+      </MotionConfig>
     </div>
   );
 }
