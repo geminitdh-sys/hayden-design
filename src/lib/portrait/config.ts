@@ -9,6 +9,5 @@ export const CONFIG = {
   visorClearance: 0.028,
 };
 
-export const MODEL_URL = "./assets/model/model.glb";
 export const MODEL_HEIGHT = 1.9;
 export default CONFIG;

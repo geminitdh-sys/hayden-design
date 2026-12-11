@@ -19,7 +19,7 @@ function seededRandom() {
   };
 }
 
-/** The slow surface sampling and local depth estimates run entirely in a Worker. */
+/** The offline bake samples the original surface and estimates local depth. */
 export function buildPortraitCloud(mesh: PortraitMesh): PortraitCloud {
   if (mesh.positions.length < 9 || mesh.positions.length % 3 !== 0) {
     throw new Error("The portrait mesh has no usable surface.");

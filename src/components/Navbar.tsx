@@ -9,14 +9,13 @@ export default function Navbar({ page = "home", onProjectsClick }: { page?: "hom
   const navLinks = [
     { nameEn: "Projects", nameZh: "项目", slugEn: "Projects" },
     { nameEn: "Capabilities", nameZh: "能力", slugEn: "Capabilities" },
-    { nameEn: "Process", nameZh: "流程", slugEn: "Process" },
     { nameEn: "About", nameZh: "关于", slugEn: "About" },
     { nameEn: "Contact", nameZh: "联系", slugEn: "Contact" },
   ];
 
   const getSlug = (slugEn: string) => {
     if (slugEn === "Projects") return page === "projects" ? assetUrl("projects.html") : "#projects";
-    const hash = slugEn === "Capabilities" ? "#capabilities" : slugEn === "Process" ? "#method" : `#${slugEn.toLowerCase().replace(/\s+/g, "-")}`;
+    const hash = slugEn === "Capabilities" ? "#capabilities" : `#${slugEn.toLowerCase().replace(/\s+/g, "-")}`;
     return page === "projects" ? assetUrl(hash) : hash;
   };
 
@@ -41,7 +40,21 @@ export default function Navbar({ page = "home", onProjectsClick }: { page?: "hom
               key={link.slugEn}
               href={getSlug(link.slugEn)}
               aria-current={page === "projects" && link.slugEn === "Projects" ? "page" : undefined}
-              onClick={page === "projects" && link.slugEn === "Projects" && onProjectsClick ? event => { event.preventDefault(); onProjectsClick(); } : undefined}
+              onClick={event => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                if (page === "projects") {
+                  if (link.slugEn === "Projects" && onProjectsClick) { event.preventDefault(); onProjectsClick(); }
+                  return;
+                }
+                const hash = event.currentTarget.hash;
+                const target = document.getElementById(hash.slice(1));
+                if (!target) return;
+                event.preventDefault();
+                if (location.hash !== hash) history.pushState(history.state, "", hash);
+                const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+                window.scrollTo({top: scrollY + target.getBoundingClientRect().top - margin,
+                  behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+              }}
             >
               {language === "en" ? link.nameEn : link.nameZh}
             </a>

@@ -2,13 +2,17 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import * as THREE from "three";
 import { SHELVES, type CatalogItem, type Language, type ShelfId } from "./data";
 import { CorridorWorld, type ScreenRect } from "./CorridorWorld";
+import { RunwayWalls } from "./RunwayWalls";
+import { clamp, dampProgress, lensBlend, nextStop, runwayPose, WORK_END } from "./runwayMath";
+import { sanctuaryFov } from "./sanctuaryPath";
 import {
-  GLIDE_SECONDS, INNER_SLOTS, OUTER_SLOTS, SMALL_SCREEN_QUERY, WALK_STEP, cameraNearPlane, dampAngle, focusPose, galleryFov,
+  GLIDE_SECONDS, INNER_SLOTS, OUTER_SLOTS, SMALL_SCREEN_QUERY, cameraNearPlane, dampAngle, focusPose, galleryFov,
   interpolatePose, nearestAngle, nextWalkAngle, shelfAtAngle, shelfStart,
   walkOffset, walkPose, type Pose,
 } from "./corridorMath";
 
 export type CorridorHandle = {
+  refresh: () => void;
   gotoShelf: (id: ShelfId) => void;
   step: (direction: 1 | -1) => void;
   exitFocus: () => void;
@@ -16,6 +20,12 @@ export type CorridorHandle = {
   getItemRect: (id: string) => ScreenRect | null;
 };
 export type CorridorSceneProps = {
+  runway?: {
+    walls: HTMLElement[];
+    target: () => number;
+    scroll: (progress: number, smooth: boolean) => void;
+    onFrame: (progress: number) => void;
+  };
   embedded?: boolean;
   language: Language;
   reducedMotion: boolean;
@@ -29,7 +39,7 @@ export type CorridorSceneProps = {
 };
 type Glide = { from: Pose; to: Pose; elapsed: number; duration: number; intro?: boolean };
 const noop = () => {};
-const emptyHandle: CorridorHandle = { gotoShelf: noop, step: noop, exitFocus: noop, focusItem: noop, getItemRect: () => null };
+const emptyHandle: CorridorHandle = { refresh: noop, gotoShelf: noop, step: noop, exitFocus: noop, focusItem: noop, getItemRect: () => null };
 
 /** The room stays still. One demand-driven loop moves only the visitor's camera. */
 export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorScene(props, ref) {
@@ -39,6 +49,7 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
   const invalidate = useRef(noop);
   current.current = props;
   useImperativeHandle(ref, () => ({
+    refresh: () => invalidate.current(),
     gotoShelf: id => controls.current.gotoShelf(id),
     step: direction => controls.current.step(direction),
     exitFocus: () => controls.current.exitFocus(),
@@ -62,10 +73,15 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NoToneMapping;
     host.appendChild(renderer.domElement);
+    renderer.domElement.setAttribute("aria-hidden", "true");
+    const runway = current.current.runway;
+    let progress = runway?.target() ?? 0;
+    let lastTarget = progress;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#F4F1EA");
     scene.fog = new THREE.Fog("#F4F1EA", 14, 54);
     const camera = new THREE.PerspectiveCamera(56, 1, .05, 100);
+    let workFov = 56, readingFov = 56;
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     const look = new THREE.Vector3();
@@ -79,6 +95,7 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
     let hoveredId: string | null = null;
     let currentShelf: ShelfId | null = null;
     let glide: Glide | null = null;
+    let returning: { from: Pose; elapsed: number } | null = null;
     let frame = 0;
     let renderCount = 0;
     let lastFrame = 0;
@@ -94,7 +111,7 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
     let drag: { id: number; x: number; y: number; angle: number; moved: boolean; blocked: boolean; touch: boolean } | null = null;
     let world: CorridorWorld;
     try {
-      world = new CorridorWorld(renderer, language, () => invalidate.current());
+      world = new CorridorWorld(renderer, language, () => invalidate.current(), !!runway);
     } catch {
       renderer.dispose();
       renderer.domElement.remove();
@@ -103,6 +120,7 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
       return;
     }
     scene.add(world.group);
+    const walls = runway ? new RunwayWalls(host, runway.walls) : null;
     host.dataset.projectCount = String(world.exhibits.length);
     host.dataset.outerSlots = String(OUTER_SLOTS);
     host.dataset.innerSlots = String(INNER_SLOTS);
@@ -125,8 +143,10 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
       current.current.onError();
     };
     const applyPose = () => {
-      const near = cameraNearPlane(pose.r);
-      if (Math.abs(camera.near - near) > .00001) {
+      const near = runway && progress >= WORK_END ? .05 : cameraNearPlane(pose.r);
+      const fov = runway ? workFov + (readingFov-workFov)*lensBlend(progress) : workFov;
+      if (Math.abs(camera.near-near) > .00001 || Math.abs(camera.fov-fov) > .000001) {
+        camera.fov = fov;
         camera.near = near;
         camera.updateProjectionMatrix();
       }
@@ -156,21 +176,30 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
     const exitFocus = () => {
       if (!focusedId) return;
       setFocus(null);
-      startGlide(walkPose(pose.th + offset, portrait));
+      startGlide(runway ? runwayPose(progress) : walkPose(pose.th + offset, portrait));
     };
     const focusItem = (id: string) => {
       const exhibit = world.find(id);
       if (!exhibit) return;
+      returning = null;
       setFocus(id);
       startGlide(focusPose(nearestAngle(exhibit.angle, pose.th), exhibit.side, portrait));
     };
     const step = (direction: 1 | -1) => {
+      if (runway) {
+        if (focusedId) returning = { from: { ...pose }, elapsed: 0 };
+        setFocus(null);
+        glide = null;
+        runway.scroll(nextStop(runway.target(), direction), true);
+        return;
+      }
       if (focusedId) { exitFocus(); return; }
       glide = null;
       targetAngle = nextWalkAngle(targetAngle, offset, direction);
       wake();
     };
     controls.current = {
+      refresh: wake,
       gotoShelf(id) {
         setFocus(null);
         startGlide(walkPose(nearestAngle(shelfStart(id, offset), pose.th), portrait));
@@ -179,7 +208,7 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
     };
 
     const pick = () => {
-      if (!pointerInside || Math.abs(pointer.x) > 1 || Math.abs(pointer.y) > 1) return undefined;
+      if (!pointerInside || (runway && progress >= WORK_END) || Math.abs(pointer.x) > 1 || Math.abs(pointer.y) > 1) return undefined;
       raycaster.setFromCamera(pointer, camera);
       raycaster.near = camera.near;
       return world.pick(raycaster);
@@ -213,18 +242,41 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
         world.setLanguage(language);
       }
       let moving = false;
+      if (runway) {
+        const target = runway.target();
+        if (Math.abs(target - lastTarget) > .00001) {
+          if (focusedId || glide) returning = { from: { ...pose }, elapsed: 0 };
+          setFocus(null);
+          glide = null;
+        }
+        lastTarget = target;
+        progress = reduced ? target : dampProgress(progress, target, dt);
+        moving = Math.abs(target-progress) > 1e-7;
+        if (!moving) progress = target;
+        runway.onFrame(progress);
+      }
       if (glide) {
         glide.elapsed += dt;
         const progress = reduced ? 1 : Math.min(1, glide.elapsed / glide.duration);
         pose = interpolatePose(glide.from, glide.to, progress, glide.intro);
         if (progress >= 1) glide = null;
         else moving = true;
+      } else if (runway && !focusedId) {
+        pose = runwayPose(progress);
+        if (returning) {
+          returning.elapsed += dt;
+          const t = reduced ? 1 : Math.min(1, returning.elapsed / .38);
+          pose = interpolatePose(returning.from, pose, t);
+          if (t === 1) returning = null;
+          else moving = true;
+        }
       } else if (!focusedId) {
         const angle = reduced ? targetAngle : dampAngle(pose.th, targetAngle, dt);
         pose = walkPose(Math.abs(targetAngle - angle) < .00005 ? targetAngle : angle, portrait);
         moving = pose.th !== targetAngle;
       }
       applyPose();
+      walls?.render(progress, camera, !moving);
       updateHover();
       moving = world.updateHighlights(hoveredId, focusedId, dt, reduced) || moving;
       const shelf = focusedId ? world.find(focusedId)!.item.shelf : glide?.intro ? "uiux" : shelfAtAngle(pose.th, offset);
@@ -249,7 +301,6 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
       }
       if (!started) return;
       if (!frame) {
-        lastFrame = 0;
         frame = requestAnimationFrame(render);
       }
     }
@@ -265,8 +316,11 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(bounds.width, bounds.height);
       camera.aspect = bounds.width / bounds.height;
-      camera.fov = galleryFov(camera.aspect, Math.max(...SHELVES.map(shelf => shelf.width)));
+      workFov = galleryFov(camera.aspect, Math.max(...SHELVES.map(shelf => shelf.width)));
+      readingFov = sanctuaryFov(camera.aspect,workFov);
+      camera.fov = workFov;
       camera.updateProjectionMatrix();
+      walls?.resize(bounds.width, bounds.height, readingFov);
       if (wasPortrait !== portrait || !started) {
         if (focusedId) {
           const exhibit = world.find(focusedId)!;
@@ -296,9 +350,10 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
     };
     const onPointerDown = (event: PointerEvent) => {
       if (!current.current.active || !started || event.button !== 0 || !event.isPrimary) return;
+      if (runway && event.target instanceof Element && event.target.closest("a, button, summary, input, textarea, [tabindex='0'], .runway-wall :is(p,h2,h3,li,dt,dd)")) return;
       updatePointer(event);
-      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, angle: targetAngle, moved: false, blocked: false, touch: event.pointerType !== "mouse" };
-      host.setPointerCapture(event.pointerId);
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, angle: runway ? runway.target() : targetAngle, moved: false, blocked: false, touch: event.pointerType !== "mouse" };
+      if (!runway || !(event.target instanceof Element && event.target.closest(".runway-wall"))) host.setPointerCapture(event.pointerId);
     };
     const onPointerMove = (event: PointerEvent) => {
       if (!current.current.active || !started) return;
@@ -313,7 +368,8 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
         }
         if (drag.moved && !drag.blocked) {
           glide = null;
-          targetAngle = drag.angle + (current.current.embedded || Math.abs(dx) > Math.abs(dy) ? dx : dy) * (small ? .0042 : .0022);
+          if (runway) runway.scroll(clamp(drag.angle - dx / Math.max(2600, host.clientWidth * 3)), false);
+          else targetAngle = drag.angle + (current.current.embedded || Math.abs(dx) > Math.abs(dy) ? dx : dy) * (small ? .0042 : .0022);
         }
       }
       wake();
@@ -324,9 +380,7 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
       const gesture = drag;
       drag = null;
       if (host.hasPointerCapture(event.pointerId)) host.releasePointerCapture(event.pointerId);
-      if (gesture.moved) {
-        if (gesture.touch && !gesture.blocked) targetAngle = Math.round((targetAngle - offset) / WALK_STEP) * WALK_STEP + offset;
-      } else {
+      if (!gesture.moved) {
         const exhibit = pick();
         if (exhibit) {
           if (exhibit.item.id === focusedId) {
@@ -374,7 +428,7 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
     host.addEventListener("pointerup", onPointerUp);
     host.addEventListener("pointerleave", onPointerLeave);
     host.addEventListener("pointercancel", onPointerCancel);
-    host.addEventListener("wheel", onWheel, { passive: false });
+    if (!runway) host.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("keydown", onKeyDown);
     resize();
 
@@ -384,12 +438,17 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
       window.clearTimeout(fontTimer);
       current.current.onReady();
       const destination = walkPose(offset, portrait);
-      if (!current.current.reducedMotion) {
+      if (runway) {
+        progress = runway.target();
+        pose = runwayPose(progress);
+        wake();
+      } else if (!current.current.reducedMotion) {
         pose = { ...destination, th: destination.th + .16, r: destination.r - .35 };
         startGlide(destination, 1.4, true);
       } else { pose = destination; targetAngle = offset; wake(); }
     };
     fontTimer = window.setTimeout(begin, 4000);
+    if (runway) begin();
     void document.fonts.ready.then(() => {
       if (disposed || failed) return;
       world.setLanguage(current.current.language, true);
@@ -415,10 +474,11 @@ export default forwardRef<CorridorHandle, CorridorSceneProps>(function CorridorS
       host.removeEventListener("pointercancel", onPointerCancel);
       host.removeEventListener("wheel", onWheel);
       world.dispose();
+      walls?.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
   }, []);
 
-  return <div ref={hostRef} className="catalog-stage" data-state="loading" aria-hidden="true" />;
+  return <div ref={hostRef} className="catalog-stage" data-state="loading" aria-hidden={props.runway ? undefined : true} />;
 });

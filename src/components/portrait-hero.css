@@ -65,8 +65,8 @@
   background: linear-gradient(180deg, transparent, #050607);
   pointer-events: none;
 }
-.portrait-hero .portrait-loader { position: absolute; inset: var(--portrait-nav-space) 0 0; z-index: 3; pointer-events: none; opacity: 1; transition: opacity .5s .15s; }
-.portrait-hero[data-phase="ready"] .portrait-loader { opacity: 0; visibility: hidden; transition: opacity .5s .15s, visibility 0s .65s; }
+.portrait-hero .portrait-loader { position: absolute; inset: var(--portrait-nav-space) 0 0; z-index: 3; pointer-events: none; opacity: 1; transition: opacity .15s; }
+.portrait-hero[data-phase="ready"] .portrait-loader { opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
 .portrait-hero .portrait-progress { position: absolute; inset: 0; }
 .portrait-hero .portrait-ring { position: absolute; width: 220px; height: 220px; top: 50%; left: 50%; translate: -50% -50%; overflow: visible; }
 .portrait-hero .portrait-ring circle { fill: color-mix(in srgb, var(--portrait-paper) 18%, transparent); transition: fill .25s, r .25s; }
@@ -84,10 +84,10 @@
 .lab-home .portrait-hero h1.portrait-name span { color: inherit; margin-left: .3em; }
 .portrait-hero .portrait-tagline { right: clamp(20px, 4vw, 64px); max-width: 26%; color: var(--portrait-muted); transition-delay: .12s; }
 .portrait-hero .portrait-hint { bottom: 23px; left: 50%; translate: -50% 10px; font: 11px/1.5 var(--portrait-mono); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; transition-delay: .5s; pointer-events: none; }
-.portrait-hero[data-phase="ready"] .portrait-signature, .portrait-hero[data-phase="error"] .portrait-signature { opacity: .9; }
-.portrait-hero:is([data-phase="ready"], [data-phase="error"]) :is(.portrait-name, .portrait-tagline) { opacity: 1; translate: 0 -50%; }
+.portrait-hero .portrait-signature { opacity: .9; }
+.portrait-hero[data-phase] :is(.portrait-name, .portrait-tagline) { opacity: 1; translate: 0 -50%; }
 .portrait-hero[data-phase="ready"] .portrait-hint { opacity: .45; translate: -50% 0; }
-.portrait-hero .portrait-work-link { position: absolute; bottom: 20px; left: 20px; z-index: 7; display: inline-flex; align-items: center; gap: 15px; min-height: 38px; padding: 8px 12px; border-radius: 6px; background: var(--lab-accent); color: #111; font: 12px/1.5 var(--portrait-mono); letter-spacing: .04em; text-decoration: none; box-shadow: 0 0 0 1px #1111111a, 0 10px 24px -12px #0006; animation: portrait-pill-in .6s 4s var(--lab-ease) both; }
+.portrait-hero .portrait-work-link { position: absolute; bottom: 20px; left: 20px; z-index: 7; display: inline-flex; align-items: center; gap: 15px; min-height: 38px; padding: 8px 12px; border-radius: 6px; background: var(--lab-accent); color: #111; font: 12px/1.5 var(--portrait-mono); letter-spacing: .04em; text-decoration: none; box-shadow: 0 0 0 1px #1111111a, 0 10px 24px -12px #0006; animation: portrait-pill-in .4s .1s var(--lab-ease) both; }
 .portrait-hero .portrait-work-link:hover { background: #e0f0bd; }
 .portrait-hero .portrait-work-link:focus-visible { opacity: 1; animation: none; }
 .portrait-hero .portrait-tools { position: absolute; bottom: 20px; right: clamp(20px, 4vw, 64px); z-index: 7; display: flex; gap: 7px; }
@@ -111,7 +111,7 @@
   .portrait-hero .portrait-signature { top: calc(var(--portrait-nav-space) + 15px); }
   .lab-home .portrait-hero h1.portrait-name, .portrait-hero .portrait-tagline { top: calc(var(--portrait-nav-space) + 64px); translate: 0 10px; font-size: 16px; }
   .portrait-hero .portrait-tagline { max-width: 46%; text-align: right; font-size: 14px; }
-  .portrait-hero:is([data-phase="ready"], [data-phase="error"]) :is(h1.portrait-name, .portrait-tagline) { translate: 0 0; }
+  .portrait-hero[data-phase] :is(h1.portrait-name, .portrait-tagline) { translate: 0 0; }
   .portrait-hero .portrait-hint { bottom: 68px; }
   .portrait-hero .portrait-tools { right: auto; left: 20px; bottom: 12px; }
   .portrait-hero .portrait-work-link { left: auto; right: 12px; bottom: 12px; padding: 6px 9px; font-size: 11px; }

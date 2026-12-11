@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
 import { useLanguage } from "../context/LanguageContext";
 
-const chapters = ["home", "projects", "capabilities", "method", "about", "contact"] as const;
+const chapters = ["home", "projects", "capabilities", "about", "contact"] as const;
 
 /** Local page state only: no eye tracking, persistence, or network telemetry. */
 export default function TelemetryHud() {
@@ -26,7 +26,7 @@ export default function TelemetryHud() {
       let pointerInside = false;
       let x = 0;
       let y = 0;
-      const sections = chapters.map(id => ({ id, element: document.getElementById(id) }));
+
       const setText = (element: HTMLElement | null, value: string) => {
         if (element && element.textContent !== value) element.textContent = value;
       };
@@ -39,8 +39,9 @@ export default function TelemetryHud() {
           setText(scrollRef.current, percent(maxScroll ? window.scrollY / maxScroll * 100 : 0));
           const readingLine = Math.min(window.innerHeight * 0.3, 240);
           let current: typeof chapters[number] = "home";
-          for (const section of sections) {
-            if (section.element && section.element.getBoundingClientRect().top <= readingLine) current = section.id;
+          for (const id of chapters) {
+            const element = document.getElementById(id);
+            if (element && element.getBoundingClientRect().top <= readingLine) current = id;
           }
           setText(chapterRef.current, `#${current}`);
           geometryDirty = false;

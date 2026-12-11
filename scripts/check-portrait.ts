@@ -8,6 +8,8 @@ import { buildPortraitCloud } from "../src/lib/portrait/buildPortraitCloud";
 import { refinePortraitDetails } from "../src/lib/portrait/refinePortraitDetails";
 import CONFIG, { MODEL_HEIGHT } from "../src/lib/portrait/config";
 import { PORTRAIT_COUNT } from "../src/lib/portrait/types";
+import { FIRST_DRAW, HEADER, PACKED_BYTES, readHeader, STRIDE } from "../src/lib/portrait/packedPortrait";
+import { packedGeometry } from "../src/lib/portrait/streamPortrait";
 
 const started = performance.now();
 const close = (actual: number, expected: number, message: string, tolerance = 2e-6) => {
@@ -205,6 +207,35 @@ for (let i = 0; i < PORTRAIT_COUNT; i++) {
   assert.ok(cloud.shade[i * 2 + 1] >= 0 && cloud.shade[i * 2 + 1] <= 1);
 }
 assert.deepEqual(counts, { 1: 62_890, 3: 1_610, 4: 1_500 });
+// Exercise the shipped bytes through the renderer's real normalized attributes.
+const packedFile = await readFile(new URL("../public/hero-particles.bin", import.meta.url));
+assert.equal(packedFile.byteLength, PACKED_BYTES);
+const buffer = Uint8Array.from(packedFile).buffer;
+const {center, extent, glint} = readHeader(buffer);
+close(glint[0], cloud.glintMin, "Baked visor sweep minimum");
+close(glint[1], cloud.glintMax, "Baked visor sweep maximum");
+const {geometry} = packedGeometry(buffer, PORTRAIT_COUNT);
+assert.equal(geometry.drawRange.count, FIRST_DRAW);
+const prefixBox = new Box3();
+let firstVisor = 0;
+const bakedCounts: Record<string, number> = {};
+for (let i = 0; i < PORTRAIT_COUNT; i++) {
+  const part = geometry.getAttribute("aPart").getX(i);
+  assert.equal(part, packedFile[HEADER + i * STRIDE + 9]);
+  bakedCounts[part] = (bakedCounts[part] ?? 0) + 1;
+  if (i >= FIRST_DRAW) continue;
+  if (part !== 1) firstVisor++;
+  modelPoint.fromBufferAttribute(geometry.getAttribute("position"), i);
+  modelPoint.set(modelPoint.x * extent[0] + center[0], modelPoint.y * extent[1] + center[1], modelPoint.z * extent[2] + center[2]);
+  prefixBox.expandByPoint(modelPoint);
+}
+assert.deepEqual(bakedCounts, counts);
+assert.ok(firstVisor / FIRST_DRAW > (counts[3] + counts[4]) / PORTRAIT_COUNT);
+for (const axis of ["x", "y", "z"] as const) {
+  close(prefixBox.min[axis], bodyBox.min[axis], "First-frame silhouette minimum", .06);
+  close(prefixBox.max[axis], bodyBox.max[axis], "First-frame silhouette maximum", .06);
+}
+geometry.dispose();
 close(cloud.glintMin, visorMin, "Glint starts at visor-only minimum", 1e-7);
 close(cloud.glintMax, visorMax, "Glint ends at visor-only maximum", 1e-7);
 const expectedWorldBox = new Box3(

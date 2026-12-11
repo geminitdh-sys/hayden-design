@@ -3,7 +3,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { assetUrl } from "../lib/assetUrl";
 import "./final-sections.css";
 
-export default function AboutSection() {
+export default function AboutSection({ exhibit = false }: { exhibit?: boolean }) {
   const { language } = useLanguage();
 
   const labels = {
@@ -60,16 +60,18 @@ export default function AboutSection() {
   const t = language === "en" ? labels.en : labels.zh;
 
   return (
-    <section id="about" className="lab-about" aria-labelledby="about-title">
+    <section id={exhibit ? undefined : "about"} className="lab-about" aria-labelledby="about-title">
       <div className="section-width">
         <p className="lab-section-eyebrow"><span aria-hidden="true">+</span>{t.badge}</p>
         <div className="lab-about-layout">
           <div className="lab-about-story">
             <h2 id="about-title">{t.title}</h2>
             <p className="lab-about-tagline">{t.tagline}</p>
-            <div className="lab-about-narrative"><p>{t.p1}</p><p>{t.p2}</p><p>{t.p3}</p></div>
+            {exhibit && <p className="wall-about-focus">{t.focusTags.join(" · ")}</p>}
+            <div className="lab-about-narrative">{!exhibit && <p>{t.p1}</p>}<p>{t.p2}</p>{!exhibit && <p>{t.p3}</p>}</div>
+            {exhibit && <div className="wall-note" id="about-bio" popover="auto"><h3>{t.title}</h3><p>{t.p1}</p><p>{t.p2}</p><p>{t.p3}</p><button type="button" popoverTarget="about-bio" popoverTargetAction="hide">{language === "en" ? "Close" : "关闭"}</button></div>}
             <div className="lab-about-actions">
-              <a href="#contact"><span>{t.more}</span><ArrowRight size={16} aria-hidden="true" /></a>
+              {exhibit ? <button className="wall-read" type="button" popoverTarget="about-bio">{t.more} ↗</button> : <a href="#contact"><span>{t.more}</span><ArrowRight size={16} aria-hidden="true" /></a>}
               <a href={assetUrl("/resume-hayden.pdf")} target="_blank" rel="noopener noreferrer"><FileText size={15} aria-hidden="true" /><span>{language === "en" ? "Download Resume" : "下载简历"}</span></a>
             </div>
           </div>

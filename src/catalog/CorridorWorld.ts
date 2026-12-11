@@ -3,6 +3,8 @@ import { SHELVES, type CatalogItem, type Language } from "./data";
 import { createCatalogCanvas, createLabelCanvas } from "./artwork";
 import { assetUrl } from "../lib/assetUrl";
 import { ART_HEIGHT, INNER_RADIUS, RADIUS, WALL_HEIGHT, itemPlacement, type WallSide } from "./corridorMath";
+import { EXIT_ANGLE, WORK_ARC_SCALE } from "./sanctuaryPath";
+import { SanctuaryRoom } from "./SanctuaryRoom";
 
 export type ScreenRect = { left: number; top: number; width: number; height: number };
 export type Exhibit = {
@@ -49,13 +51,15 @@ export class CorridorWorld {
   private washMap: THREE.Texture;
   private readonly maxAnisotropy: number;
   private disposed = false;
+  private sanctuary?: SanctuaryRoom;
   private language: Language;
 
-  constructor(renderer: THREE.WebGLRenderer, language: Language, private readonly invalidate: () => void) {
+  constructor(renderer: THREE.WebGLRenderer, language: Language, private readonly invalidate: () => void, private readonly runway = false) {
     this.language = language;
     this.maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
     this.group.name = "human-factors-ring-gallery";
     this.buildRoom();
+    if (runway) { this.sanctuary = new SanctuaryRoom(); this.group.add(this.sanctuary); }
     this.buildSurfaceTextures();
     SHELVES.forEach((shelf, shelfIndex) => {
       shelf.items.forEach((item, index) => this.addExhibit(item, shelf.width, shelf.height, shelfIndex, index));
@@ -89,8 +93,12 @@ export class CorridorWorld {
     };
     const outerMap = wallTexture([[0, "#E6DFD3"], [.25, "#EFEAE0"], [.78, "#EBE4D8"], [1, "#DDD5C6"]]);
     const innerMap = wallTexture([[0, "#E9E2D6"], [.3, "#F2EDE4"], [.8, "#EDE6DA"], [1, "#DFD7C8"]]);
-    const outer = new THREE.Mesh(this.ownGeometry(new THREE.CylinderGeometry(RADIUS, RADIUS, WALL_HEIGHT, 160, 1, true)), this.ownMaterial(new THREE.MeshBasicMaterial({ map: outerMap, side: THREE.BackSide })));
-    const inner = new THREE.Mesh(this.ownGeometry(new THREE.CylinderGeometry(INNER_RADIUS, INNER_RADIUS, WALL_HEIGHT, 120, 1, true)), this.ownMaterial(new THREE.MeshBasicMaterial({ map: innerMap, side: THREE.FrontSide })));
+    const startAngle = .82;
+    const arc = this.runway ? startAngle - EXIT_ANGLE : Math.PI * 2;
+    const wallStart = this.runway ? Math.PI/2 - startAngle : 0;
+    const floorStart = this.runway ? -startAngle : 0;
+    const outer = new THREE.Mesh(this.ownGeometry(new THREE.CylinderGeometry(RADIUS, RADIUS, WALL_HEIGHT, 160, 1, true, wallStart, arc)), this.ownMaterial(new THREE.MeshBasicMaterial({ map: outerMap, side: THREE.BackSide })));
+    const inner = new THREE.Mesh(this.ownGeometry(new THREE.CylinderGeometry(INNER_RADIUS, INNER_RADIUS, WALL_HEIGHT, 120, 1, true, wallStart, arc)), this.ownMaterial(new THREE.MeshBasicMaterial({ map: innerMap, side: THREE.FrontSide })));
     outer.position.y = inner.position.y = WALL_HEIGHT / 2;
     this.group.add(outer, inner);
     this.rayTargets.push(outer, inner);
@@ -103,9 +111,9 @@ export class CorridorWorld {
     floorGradient.addColorStop(1, "#EAE7DF");
     floor.context.fillStyle = floorGradient;
     floor.context.fillRect(0, 0, 1024, 1024);
-    const floorMesh = new THREE.Mesh(this.ownGeometry(new THREE.CircleGeometry(RADIUS, 160)), this.ownMaterial(new THREE.MeshBasicMaterial({ map: this.texture(floor.surface) })));
+    const floorMesh = new THREE.Mesh(this.ownGeometry(new THREE.CircleGeometry(RADIUS, 160, floorStart, arc)), this.ownMaterial(new THREE.MeshBasicMaterial({ map: this.texture(floor.surface) })));
     floorMesh.rotation.x = -Math.PI / 2;
-    const ceiling = new THREE.Mesh(this.ownGeometry(new THREE.CircleGeometry(RADIUS, 160)), this.ownMaterial(new THREE.MeshBasicMaterial({ color: "#FAF9F6", side: THREE.BackSide })));
+    const ceiling = new THREE.Mesh(this.ownGeometry(new THREE.CircleGeometry(RADIUS, 160, floorStart, arc)), this.ownMaterial(new THREE.MeshBasicMaterial({ color: "#FAF9F6", side: THREE.BackSide })));
     ceiling.rotation.x = -Math.PI / 2;
     ceiling.position.y = WALL_HEIGHT;
     this.group.add(floorMesh, ceiling);
@@ -152,7 +160,9 @@ export class CorridorWorld {
   }
 
   private addExhibit(item: CatalogItem, width: number, height: number, shelfIndex: number, index: number) {
-    const { angle, side } = itemPlacement(shelfIndex, index);
+    const placement = itemPlacement(shelfIndex, index);
+    const { side } = placement;
+    const angle = placement.angle * (this.runway ? WORK_ARC_SCALE : 1);
     const radius = side === "outer" ? RADIUS - .06 : INNER_RADIUS + .04;
     const group = new THREE.Group();
     group.name = `exhibit-${item.id}`;
@@ -317,6 +327,7 @@ export class CorridorWorld {
     this.materials.forEach(material => material.dispose());
     this.textures.forEach(texture => texture.dispose());
     this.textures.clear();
+    this.sanctuary?.dispose();
     this.group.clear();
     this.group.removeFromParent();
   }

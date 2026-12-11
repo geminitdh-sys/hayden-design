@@ -62,7 +62,7 @@ const capabilities: Capability[] = [
   },
 ];
 
-export default function CapabilitiesSection() {
+export default function CapabilitiesSection({ exhibit = false }: { exhibit?: boolean }) {
   const { language } = useLanguage();
 
   const labels = {
@@ -81,7 +81,7 @@ export default function CapabilitiesSection() {
   const t = language === "en" ? labels.en : labels.zh;
 
   return (
-    <section id="capabilities" className="lab-capabilities" aria-labelledby="capabilities-title">
+    <section id={exhibit ? undefined : "capabilities"} className="lab-capabilities" aria-labelledby="capabilities-title">
       <div className="section-width">
         <header className="lab-capabilities-heading">
           <div><p className="lab-section-eyebrow"><span aria-hidden="true">+</span>{t.badge}</p><h2 id="capabilities-title">{t.title}</h2></div>
@@ -94,7 +94,15 @@ export default function CapabilitiesSection() {
             return <article key={cap.id} className="lab-capability" aria-labelledby={cap.id + "-title"}>
               <div className="lab-capability-index"><span>CAP / {cap.number}</span><Icon className="lab-capability-icon" /></div>
               <h3 id={cap.id + "-title"}>{language === "en" ? cap.titleEn : cap.titleZh}</h3>
-              <p>{language === "en" ? cap.descriptionEn : cap.descriptionZh}</p>
+              {exhibit ? <>
+                <button className="wall-read" type="button" popoverTarget={cap.id + "-note"}>{language === "en" ? "Read more" : "查看说明"} ↗</button>
+                <div id={cap.id + "-note"} popover="auto" className="wall-note">
+                  <h3>{language === "en" ? cap.titleEn : cap.titleZh}</h3>
+                  <p>{language === "en" ? cap.descriptionEn : cap.descriptionZh}</p>
+                  <p>{keywords.join(" · ")}</p>
+                  <button type="button" popoverTarget={cap.id + "-note"} popoverTargetAction="hide">{language === "en" ? "Close" : "关闭"}</button>
+                </div>
+              </> : <p>{language === "en" ? cap.descriptionEn : cap.descriptionZh}</p>}
               <ul>{keywords.map(keyword => <li key={keyword}>{keyword}</li>)}</ul>
             </article>;
           })}

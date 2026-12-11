@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import * as THREE from "three";
 import { ITEMS, SHELVES } from "../src/catalog/data";
 import { CorridorWorld } from "../src/catalog/CorridorWorld";
+import { chapterAt, closestStop, nextStop, runwayPose, stops, dampProgress, workProgress, WINGS } from "../src/catalog/runwayMath";
+import { EXIT_ANGLE, PANORAMA, ROOM, TRACK_LENGTH, WORK_END, roomPoint, sanctuaryFov } from "../src/catalog/sanctuaryPath";
 import {
   INNER_RADIUS, INNER_SLOTS, OUTER_SLOTS, RADIUS, SHELF_ARC, TAU, WALK_STEP, cameraNearPlane, dampAngle, focusPose, galleryFov,
   interpolatePose, itemPlacement, nearestAngle, nextWalkAngle, shelfAtAngle,
@@ -9,6 +11,51 @@ import {
 } from "../src/catalog/corridorMath";
 
 const close = (a: number, b: number, tolerance = 1e-6) => assert.ok(Math.abs(a - b) < tolerance, `${a} != ${b}`);
+assert.equal(stops.length, ITEMS.length + WINGS.length);
+assert.deepEqual([0, workProgress(1,0), workProgress(2,0), ...WINGS.map(w => w.center)].map(chapterAt),
+  ["uiux", "product", "video", "capabilities", "about", "contact"]);
+// Crossing a shelf label must use the same camera framing as the rest of the walk.
+for (const [index] of SHELVES.entries()) {
+  const boundary = workProgress(index, 0);
+  for (const offset of [-.03, -.01, 0, .01, .03]) {
+    const pose = runwayPose(Math.max(0, boundary + offset));
+    assert.deepEqual(pose, walkPose(pose.th, false), "A shelf boundary must not steer the camera toward a work");
+  }
+}
+for (let i = 1; i < stops.length; i++) {
+  assert.equal(nextStop(stops[i - 1].progress, 1), stops[i].progress);
+  assert.equal(nextStop(stops[i].progress, -1), stops[i - 1].progress);
+}
+for (const [index,wall] of WINGS.entries()) {
+  assert.equal(closestStop(wall.center).id, wall.id);
+  const pose = runwayPose(wall.center);
+  const [x,,s] = roomPoint(wall.center);
+  close(x,(index-1)*ROOM.spacing);
+  close(ROOM.boardDepth-s,ROOM.readingDistance);
+  close(pose.th+pose.yaw, EXIT_ANGLE);
+  close(pose.pitch, 0);
+}
+const position = (p: number) => {
+  const {th,r,y} = runwayPose(p);
+  return new THREE.Vector3(r*Math.cos(th),y,r*Math.sin(th));
+};
+for (let n=1; n<=4000; n++) {
+  close(position(n/4000).distanceTo(position((n-1)/4000)), TRACK_LENGTH/4000, .00018);
+}
+for (const join of [WORK_END,PANORAMA,WINGS[0].center,WINGS[1].center]) {
+  const incoming = position(join).sub(position(join-.00001)).normalize();
+  const outgoing = position(join+.00001).sub(position(join)).normalize();
+  assert.ok(incoming.dot(outgoing)>.9999,"An architectural joint must preserve camera direction");
+}
+for (const hz of [30,60,120,144]) {
+  let value=0;
+  for(let i=0;i<hz;i++) value=dampProgress(value,1,1/hz);
+  close(value,1-Math.exp(-9));
+}
+for (const aspect of [.5,.85,1,1.6,2.4,3.5]) {
+  const height=2*ROOM.readingDistance*Math.tan(sanctuaryFov(aspect,56)*Math.PI/360);
+  assert.ok(ROOM.boardWidth/(height*aspect)<=.64 && ROOM.boardHeight/height<=.68);
+}
 assert.equal(new Set(ITEMS.map(item => item.id)).size, 15);
 assert.equal(OUTER_SLOTS, 15);
 assert.equal(INNER_SLOTS, 10);

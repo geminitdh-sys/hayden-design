@@ -2,11 +2,11 @@
 
 ## Current homepage asset / 当前首页素材
 
-The homepage loads the owner-provided `assets/model/model.glb`, served at `./assets/model/model.glb`. Its author and license were not supplied with this file; this repository does not assign either. The local file is 70,581,332 bytes.
+The offline bake reads the owner-provided `assets/model/model.glb`. Run `npm run bake:portrait` after editing the model, alignment, or sampling rules. The homepage streams `hero-particles.bin` and then loads `hero-mask.bin` for the card wall. Its author and license were not supplied with this file; this repository does not assign either. The local file is 70,581,332 bytes.
 
-The loader applies each mesh's world transform and samples all meshes from the model's scene. Only orientation, bounding-box normalization and display placement are adjusted. The current pipeline does **not** generate or replace a person, hair strands, clothing, eyelids or eyeballs. The original model supplies those forms. The only additional geometry is the particle visor: 1,610 frame points and 1,500 lens points, alongside 62,890 model-surface points, for exactly 66,000 portrait points. The green filament and eye-position glow are shader effects on the lens, not generated eye geometry.
+The offline sampler applies each mesh's world transform and samples all meshes from the model's scene. Only orientation, bounding-box normalization and display placement are adjusted. The current pipeline does **not** generate or replace a person, hair strands, clothing, eyelids or eyeballs. The original model supplies those forms. The only additional geometry is the particle visor: 1,610 frame points and 1,500 lens points, alongside 62,890 model-surface points, for exactly 66,000 portrait points. The green filament and eye-position glow are shader effects on the lens, not generated eye geometry.
 
-当前首屏使用网站所有者提供的 `assets/model/model.glb`。作者与许可信息未随该文件提供，此处不为其虚构署名或指定许可。程序直接采样原模型场景中的全部网格，只做朝向、包围盒归一化及显示位置调整；不生成或替换人物、发丝、服装、眼睑或眼球。另加 1,610 个镜框粒子与 1,500 个镜片粒子，与 62,890 个主体粒子合计 66,000 点。镜片上的绿光丝与眼位光斑完全由着色器实现。
+离线处理使用网站所有者提供的 `assets/model/model.glb`。更改模型、对齐参数或采样规则后运行 `npm run bake:portrait`。首页先流式读取 `hero-particles.bin`，再为后方卡墙加载 `hero-mask.bin`。作者与许可信息未随该文件提供，此处不为其虚构署名或指定许可。程序直接采样原模型场景中的全部网格，只做朝向、包围盒归一化及显示位置调整；不生成或替换人物、发丝、服装、眼睑或眼球。另加 1,610 个镜框粒子与 1,500 个镜片粒子，与 62,890 个主体粒子合计 66,000 点。镜片上的绿光丝与眼位光斑完全由着色器实现。
 
 Alignment defaults and validation steps are recorded in [`../../docs/superpowers/plans/2026-12-06-local-model-pipeline.md`](../../docs/superpowers/plans/2026-12-06-local-model-pipeline.md). Visitor-facing source notes are in [`../model-credits.html`](../model-credits.html).
 

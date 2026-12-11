@@ -1,11 +1,26 @@
-import { Component, lazy, Suspense, useCallback, useState, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { ArrowDown, ArrowUpRight, Pause, Play, RotateCw } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { useLanguage } from "../context/LanguageContext";
 import { PROJECTS } from "../lib/portrait/projectGalleryConfig";
+import type { PortraitSceneProps } from "./PortraitScene";
 import "./portrait-hero.css";
 
-const PortraitScene = lazy(() => import("./PortraitScene"));
+// Keep the loader and text painted while the renderer downloads. Mount the
+// scene immediately on resolution, without a Suspense fallback reveal delay.
+function StreamingPortrait(props: PortraitSceneProps) {
+  const [Scene, setScene] = useState<ComponentType<PortraitSceneProps> | null>(null);
+  const { onError } = props;
+  useEffect(() => {
+    let active = true;
+    import("./PortraitScene").then(
+      module => { if (active) setScene(() => module.default); },
+      () => { if (active) onError(); },
+    );
+    return () => { active = false; };
+  }, [onError]);
+  return Scene ? <Scene {...props} /> : null;
+}
 const ringDots = Array.from({ length: 96 }, (_, index) => {
   const angle = index / 96 * Math.PI * 2 - Math.PI / 2;
   return { x: (92 * Math.cos(angle)).toFixed(2), y: (92 * Math.sin(angle)).toFixed(2) };
@@ -42,9 +57,7 @@ export default function HeroSection() {
   return (
     <section id="home" className="attention-hero portrait-hero" data-phase={phase} data-paused={paused} data-reduced-motion={reducedMotion} aria-labelledby="hero-title">
       <SceneBoundary key={attempt} onError={onError}>
-        <Suspense fallback={null}>
-          <PortraitScene paused={paused} reducedMotion={reducedMotion} language={language} onProgress={onProgress} onReady={onReady} onError={onError} />
-        </Suspense>
+        <StreamingPortrait paused={paused} reducedMotion={reducedMotion} language={language} onProgress={onProgress} onReady={onReady} onError={onError} />
       </SceneBoundary>
       <div className="portrait-grain" aria-hidden="true" />
       <div className="portrait-loader" aria-hidden={phase === "ready"}>

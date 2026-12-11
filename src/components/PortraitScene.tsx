@@ -1,13 +1,15 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import CONFIG, { MODEL_URL } from "../lib/portrait/config";
-import { preparePortraitGeometry } from "../lib/portrait/preparePortraitGeometry";
-import { createBustOccluder } from "../lib/portrait/createBustOccluder";
-import { ProjectCardWall } from "../lib/portrait/ProjectCardWall";
-import { PortraitHitMask } from "../lib/portrait/PortraitHitMask";
+import CONFIG from "../lib/portrait/config";
+import { assetUrl } from "../lib/assetUrl";
+import { occluderMesh } from "../lib/portrait/createBustOccluder";
+import type { ProjectCardWall } from "../lib/portrait/ProjectCardWall";
+import { packedGeometry, portraitBudget, streamPortrait } from "../lib/portrait/streamPortrait";
+import { FIRST_DRAW, readHeader } from "../lib/portrait/packedPortrait";
+import { decodeBackdrop, createPickMask } from "../lib/portrait/packedBackdrop";
+import type { PortraitHitMask } from "../lib/portrait/PortraitHitMask";
 import { PROJECTS, type GalleryProject } from "../lib/portrait/projectGalleryConfig";
-import { PORTRAIT_COUNT, type PortraitCloud, type PortraitMesh, type PortraitWorkerResult } from "../lib/portrait/types";
+import { PORTRAIT_COUNT } from "../lib/portrait/types";
 import {
   dustFragmentShader, dustVertexShader, lightFragmentShader, lightVertexShader,
   portraitFragmentShader, portraitVertexShader,
@@ -23,7 +25,7 @@ export type PortraitSceneProps = {
   onError: () => void;
 };
 
-/** Three point sets sampled from the complete local GLB; sampling runs in a Worker. */
+/** Draw the first complete silhouette as soon as its packed prefix arrives. */
 export default function PortraitScene(props: PortraitSceneProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const current = useRef(props);
@@ -70,7 +72,7 @@ export default function PortraitScene(props: PortraitSceneProps) {
       uSize: { value: 15 * renderer.getPixelRatio() },
       uGlint: { value: -9 }, uShine: { value: 99 },
       uHead: { value: new THREE.Vector2() }, uLight: { value: smoothLight },
-      uRingCenter: { value: cameraTarget.clone() }, uRingRadius: { value: 1 },
+      uCenter: { value: new THREE.Vector3() }, uExtent: { value: new THREE.Vector3() },
       uInk: { value: ink }, uBlue: { value: new THREE.Color("#2dff7a") },
       uCream: { value: new THREE.Color("#f2f5f3") },
       uModelScale: { value: CONFIG.modelScale }, uModelYOffset: { value: CONFIG.modelYOffset },
@@ -83,12 +85,19 @@ export default function PortraitScene(props: PortraitSceneProps) {
     const lightUniforms = { uDpr: { value: renderer.getPixelRatio() }, uOn: { value: 0 }, uFocus: { value: 1 } };
     const geometries: THREE.BufferGeometry[] = [];
     const materials: THREE.ShaderMaterial[] = [];
-    let worker: Worker | undefined;
+    const targetCount = portraitBudget(renderer.getContext());
+    host.dataset.targetCount = String(targetCount);
+    let packed: ReturnType<typeof packedGeometry> | undefined;
+    let particleBuffer: ArrayBuffer;
+    let available = 0;
+    let firstSubmit = 0;
+    let backdropStart = 0;
+    let drawCount = 0;
+    let completed = false;
     let disposed = false;
     let failed = false;
     let ready = false;
     let loaded = false;
-    let assembled = false;
     let visible = false;
     let pointerActive = false;
     let pointerEligible = false;
@@ -98,23 +107,21 @@ export default function PortraitScene(props: PortraitSceneProps) {
     let elapsed = 0;
     let lastFrame = 0;
     let frame = 0;
-    let holdTimer = 0;
     let touchTimer = 0;
     let glintMin = -1;
     let glintMax = 1;
     let cursorLight: THREE.Points | undefined;
     let hitMask: PortraitHitMask | undefined;
-    let bustOccluder: ReturnType<typeof createBustOccluder> | undefined;
+    let bustOccluder: ReturnType<typeof occluderMesh> | undefined;
     let galleryLanguage = current.current.language ?? "zh";
-    const gallery = new ProjectCardWall(renderer, smoothLight, galleryLanguage, () => wakeRef.current());
-    layers.add(gallery.group);
+    let gallery: ProjectCardWall | undefined;
     host.dataset.galleryCount = String(PROJECTS.length);
     host.dataset.renderLayers = "cards:1,occluder:2,portrait:3,dust-light:4";
 
     const pickProject = () => {
       if (!pointerActive || !pointerEligible || bustUniforms.uAssemble.value < .95) return null;
       raycaster.setFromCamera(pointer, camera);
-      const hit = gallery.pick(raycaster);
+      const hit = gallery?.pick(raycaster);
       return hit && !hitMask?.contains(pointer, camera, bustUniforms.uHead.value) ? hit : null;
     };
 
@@ -131,11 +138,13 @@ export default function PortraitScene(props: PortraitSceneProps) {
       return cloud;
     };
 
-    const announceReady = () => {
-      if (ready) return;
-      ready = true;
-      current.current.onReady();
-    };
+    function markFrame(name: string, now: number) {
+      if (import.meta.env.DEV && new URLSearchParams(location.search).has("heroPerf")) {
+        // Measured from navigation start to submission of this WebGL frame.
+        const measure = performance.measure("hero:" + name, { start: 0, end: now });
+        console.info(measure.name, measure.duration.toFixed(1) + " ms", drawCount + " points");
+      }
+    }
     const stop = () => {
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
@@ -145,8 +154,6 @@ export default function PortraitScene(props: PortraitSceneProps) {
       if (disposed || failed) return;
       failed = true;
       abort.abort();
-      worker?.terminate();
-      window.clearTimeout(holdTimer);
       window.clearTimeout(touchTimer);
       stop();
       host.dataset.renderState = "error";
@@ -162,11 +169,14 @@ export default function PortraitScene(props: PortraitSceneProps) {
       lastFrame = stamp;
       if (!frozen) elapsed += dt;
       const time = reducedMotion ? 0 : elapsed;
-      if (frozen || elapsed >= 2.6) assembled = true;
-      const assemble = assembled ? 1 : Math.min(1, elapsed / 2.6);
-      bustUniforms.uAssemble.value = assemble;
-      if (bustOccluder) bustOccluder.visible = assemble > .45;
-      if (assemble > .55) announceReady();
+      const progress = !ready ? 0 : frozen ? 1 : Math.min(1, (performance.now() - firstSubmit) / 420);
+      const eased = 1 - (1 - progress) ** 2;
+      drawCount = Math.min(available, FIRST_DRAW + Math.round((targetCount - FIRST_DRAW) * eased));
+      packed!.geometry.setDrawRange(0, drawCount);
+      bustUniforms.uSize.value = 15 * renderer.getPixelRatio() * (PORTRAIT_COUNT / drawCount) ** .38;
+      const assemble = frozen ? 1 : eased;
+      const backdropReveal = gallery ? frozen ? 1 : Math.min(1, (elapsed - backdropStart) / .32) : 0;
+      bustUniforms.uAssemble.value = backdropReveal;
 
       if (!paused || reducedMotion) {
         const active = pointerActive && (pointerType !== "touch" || stamp - lastTouch < 1500);
@@ -207,21 +217,39 @@ export default function PortraitScene(props: PortraitSceneProps) {
       const language = current.current.language ?? "zh";
       if (language !== galleryLanguage) {
         galleryLanguage = language;
-        gallery.setLanguage(language);
+        gallery?.setLanguage(language);
         updateTextExclusions();
       }
-      gallery.update(dt, assemble, frozen);
+      gallery?.update(dt, backdropReveal, frozen);
       const hit = pickProject();
-      gallery.setHovered(hit?.project.id ?? null);
+      gallery?.setHovered(hit?.project.id ?? null);
       // A reduced-motion or paused scene redraws only in response to an event.
-      if (frozen) gallery.update(0, assemble, true);
+      if (frozen) gallery?.update(0, backdropReveal, true);
       const focus = hit ? .72 : 1;
       lightUniforms.uFocus.value = frozen ? focus : THREE.MathUtils.lerp(lightUniforms.uFocus.value, focus, 1 - Math.exp(-dt * 7));
       host.dataset.galleryHovered = hit?.project.id ?? "";
       host.dataset.galleryMotion = frozen ? "static" : hit ? "slowed" : "drifting";
       host.dataset.renderState = reducedMotion ? "reduced" : paused ? "paused" : "running";
       try { renderer.render(scene, camera); } catch { fail(); return; }
-      if (!frozen && !frame) frame = requestAnimationFrame(render);
+      if (!ready) {
+        ready = true;
+        firstSubmit = performance.now();
+        host.dataset.firstFrameMs = firstSubmit.toFixed(1);
+        host.dataset.firstDrawCount = String(drawCount);
+        markFrame("first-frame", firstSubmit);
+        current.current.onReady();
+      }
+      if (!completed) {
+        host.dataset.drawCount = String(drawCount);
+        if (drawCount === targetCount) {
+          completed = true;
+          const now = performance.now();
+          host.dataset.fullFrameMs = now.toFixed(1);
+          markFrame("target-frame", now);
+          void loadBackdrop().catch(() => { if (!disposed) host.dataset.backdropState = "unavailable"; });
+        }
+      }
+      if ((!frozen || drawCount < available) && !frame) frame = requestAnimationFrame(render);
     };
 
     const wake = () => {
@@ -250,7 +278,7 @@ export default function PortraitScene(props: PortraitSceneProps) {
           (rect.height + 32) / bounds.height,
         );
       });
-      gallery.setTextExclusions(regions);
+      gallery?.setTextExclusions(regions);
     };
 
     const resize = () => {
@@ -266,20 +294,19 @@ export default function PortraitScene(props: PortraitSceneProps) {
       camera.lookAt(cameraTarget);
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
-      bustUniforms.uRingRadius.value = 92 * 2 * distance * tangent / height;
       bustUniforms.uSize.value = 15 * dpr;
       lightUniforms.uDpr.value = dpr;
       dustUniforms.uDpr.value = dpr;
-      gallery.resize(camera.aspect);
+      gallery?.resize(camera.aspect);
       updateTextExclusions();
       wake();
     };
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(host);
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      visible = entry.isIntersecting && entry.intersectionRect.height > 0;
       wake();
-    }, { threshold: 0 });
+    }, { threshold: [0, .001] });
     observer.observe(host);
     const onPointer = (event: PointerEvent) => {
       const bounds = host.getBoundingClientRect();
@@ -340,19 +367,13 @@ export default function PortraitScene(props: PortraitSceneProps) {
     resize();
     void document.fonts?.ready.then(() => { if (!disposed) { updateTextExclusions(); wake(); } });
 
-    const installCloud = (cloud: PortraitCloud) => {
-      if (cloud.positions.length !== PORTRAIT_COUNT * 3) throw new Error("Invalid portrait point count");
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute("position", new THREE.BufferAttribute(cloud.positions, 3));
-      geometry.setAttribute("normal", new THREE.BufferAttribute(cloud.normals, 3));
-      geometry.setAttribute("aPart", new THREE.BufferAttribute(cloud.parts, 1));
-      geometry.setAttribute("aRand", new THREE.BufferAttribute(cloud.random, 1));
-      geometry.setAttribute("aShade", new THREE.BufferAttribute(cloud.shade, 2));
-      geometry.setAttribute("aFrameAccent", new THREE.BufferAttribute(cloud.frameAccent, 1));
-      points(geometry, bustUniforms, portraitVertexShader, portraitFragmentShader).renderOrder = 3;
-      hitMask = new PortraitHitMask(cloud);
-      glintMin = cloud.glintMin;
-      glintMax = cloud.glintMax;
+    const installCloud = (buffer: ArrayBuffer) => {
+      const bounds = readHeader(buffer);
+      bustUniforms.uCenter.value.fromArray(bounds.center);
+      bustUniforms.uExtent.value.fromArray(bounds.extent);
+      [glintMin, glintMax] = bounds.glint;
+      packed = packedGeometry(buffer, targetCount);
+      points(packed.geometry, bustUniforms, portraitVertexShader, portraitFragmentShader).renderOrder = 3;
       const lightGeometry = new THREE.BufferGeometry();
       lightGeometry.setAttribute("position", new THREE.Float32BufferAttribute([0, 0, 0], 3));
       cursorLight = points(lightGeometry, lightUniforms, lightVertexShader, lightFragmentShader);
@@ -370,114 +391,48 @@ export default function PortraitScene(props: PortraitSceneProps) {
       dustGeometry.setAttribute("aRand", new THREE.BufferAttribute(dustRandom, 1));
       points(dustGeometry, dustUniforms, dustVertexShader, dustFragmentShader).renderOrder = 4;
       host.dataset.pointCount = String(PORTRAIT_COUNT);
-      current.current.onProgress(1);
-      const begin = () => { loaded = true; wake(); };
-      if (current.current.reducedMotion) begin();
-      else holdTimer = window.setTimeout(begin, 380);
+      loaded = true;
     };
 
-    const buildCloud = (mesh: PortraitMesh) => new Promise<PortraitCloud>((resolve, reject) => {
-      worker = new Worker(new URL("../lib/portrait/portrait.worker.ts", import.meta.url), { type: "module" });
-      const cancelled = () => reject(new DOMException("Aborted", "AbortError"));
-      abort.signal.addEventListener("abort", cancelled, { once: true });
-      worker.onmessage = (event: MessageEvent<PortraitWorkerResult>) => {
-        abort.signal.removeEventListener("abort", cancelled);
-        worker?.terminate();
-        worker = undefined;
-        if (event.data.type === "error") reject(new Error(event.data.message));
-        else resolve(event.data.cloud);
-      };
-      worker.onerror = (event: ErrorEvent) => {
-        event.preventDefault();
-        abort.signal.removeEventListener("abort", cancelled);
-        reject(new Error("Portrait sampling failed"));
-      };
-      const buffers: Transferable[] = [mesh.positions.buffer, mesh.normals.buffer];
-      if (mesh.indices) buffers.push(mesh.indices.buffer);
-      worker.postMessage(mesh, buffers);
-    });
+    async function loadBackdrop() {
+      const [{ ProjectCardWall }, buffer] = await Promise.all([
+        import("../lib/portrait/ProjectCardWall"),
+        fetch(assetUrl("hero-mask.bin"), { signal: abort.signal }).then(response => {
+          if (!response.ok) throw new Error("Portrait mask download failed");
+          return response.arrayBuffer();
+        }),
+      ]);
+      if (disposed || failed) return;
+      const geometry = decodeBackdrop(buffer);
+      geometries.push(geometry);
+      bustOccluder = occluderMesh(geometry, bustUniforms.uHead, bustUniforms.uAssemble);
+      materials.push(bustOccluder.material);
+      hitMask = createPickMask(particleBuffer);
+      galleryLanguage = current.current.language ?? "zh";
+      gallery = new ProjectCardWall(renderer, smoothLight, galleryLanguage, wake);
+      backdropStart = elapsed;
+      layers.add(bustOccluder, gallery.group);
+      host!.dataset.occluderVertices = String(geometry.getAttribute("position").count);
+      host!.dataset.backdropState = "ready";
+      resize();
+    }
 
-    const load = async () => {
-      host.dataset.renderState = "loading";
-      current.current.onProgress(0);
-      const response = await fetch(MODEL_URL, { signal: abort.signal });
-      if (!response.ok) throw new Error(`Portrait download failed: ${response.status}`);
-      const reader = response.body?.getReader();
-      const length = Number(response.headers.get("content-length")) || 0;
-      let buffer: ArrayBuffer;
-      if (reader) {
-        const chunks: Uint8Array[] = [];
-        let bytes = 0;
-        try {
-          while (true) {
-            const next = await reader.read();
-            if (next.done) break;
-            chunks.push(next.value);
-            bytes += next.value.byteLength;
-            current.current.onProgress(length ? Math.min(.99, bytes / length) : Math.min(.95, bytes / 1_500_000));
-          }
-        } finally { reader.releaseLock(); }
-        const joined = new Uint8Array(bytes);
-        let offset = 0;
-        for (const chunk of chunks) { joined.set(chunk, offset); offset += chunk.byteLength; }
-        buffer = joined.buffer;
-      } else {
-        buffer = await response.arrayBuffer();
-        current.current.onProgress(.99);
-      }
-      if (disposed || abort.signal.aborted) return;
-      const modelDirectory = new URL(".", new URL(MODEL_URL, window.location.href)).href;
-      const gltf = await new GLTFLoader().parseAsync(buffer, modelDirectory);
-      let geometry: THREE.BufferGeometry | undefined;
-      let mesh: PortraitMesh;
-      try {
-        geometry = preparePortraitGeometry(gltf.scene);
-        if (!disposed) {
-          bustOccluder = createBustOccluder(geometry, bustUniforms.uHead, bustUniforms.uAssemble);
-          geometries.push(bustOccluder.geometry);
-          materials.push(bustOccluder.material);
-          layers.add(bustOccluder);
-          host.dataset.occluderVertices = String(bustOccluder.geometry.getAttribute("position").count);
-        }
-        const sourcePosition = geometry.getAttribute("position");
-        const sourceNormal = geometry.getAttribute("normal");
-        // The prepared geometry owns tightly packed buffers: transfer them to the
-        // Worker; the silhouette owns only its position and index buffers.
-        const positions = sourcePosition.array as Float32Array;
-        const normals = sourceNormal.array as Float32Array;
-        const indices = geometry.index ? geometry.index.array as Uint32Array | Uint16Array : null;
-        mesh = { positions, normals, indices };
-        host.dataset.sourceMeshCount = String(geometry.userData.sourceMeshCount);
-        host.dataset.modelHeight = String(geometry.boundingBox!.max.y - geometry.boundingBox!.min.y);
-      } finally {
-        geometry?.dispose();
-        gltf.scene.traverse(object => {
-          if (!(object instanceof THREE.Mesh)) return;
-          object.geometry.dispose();
-          const sourceMaterials = Array.isArray(object.material) ? object.material : [object.material];
-          for (const material of sourceMaterials) {
-            for (const value of Object.values(material)) {
-              if (!(value instanceof THREE.Texture)) continue;
-              value.dispose();
-              // Textures are not used by the point cloud. Release decoded GLB
-              // bitmaps as soon as the source mesh has been copied.
-              if (typeof ImageBitmap !== "undefined" && value.image instanceof ImageBitmap) value.image.close();
-            }
-            material.dispose();
-          }
-        });
-      }
-      if (disposed || abort.signal.aborted) return;
-      const cloud = await buildCloud(mesh);
-      if (!disposed && !abort.signal.aborted) installCloud(cloud);
-    };
-    void load().catch(error => { if (error?.name !== "AbortError") fail(); });
+    host.dataset.renderState = "loading";
+    void streamPortrait(abort.signal, targetCount, (buffer, count) => {
+      if (disposed || failed) return;
+      if (!packed) {
+        particleBuffer = buffer;
+        installCloud(buffer);
+      } else packed.update(available, count);
+      available = count;
+      wake();
+    }, fraction => {
+      if (!disposed && !ready) current.current.onProgress(fraction);
+    }).catch(() => { if (!abort.signal.aborted) fail(); });
 
     return () => {
       disposed = true;
       abort.abort();
-      worker?.terminate();
-      window.clearTimeout(holdTimer);
       window.clearTimeout(touchTimer);
       stop();
       wakeRef.current = () => {};
@@ -491,7 +446,7 @@ export default function PortraitScene(props: PortraitSceneProps) {
       window.removeEventListener("blur", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
       renderer.domElement.removeEventListener("webglcontextlost", onLost);
-      gallery.dispose();
+      gallery?.dispose();
       geometries.forEach(geometry => geometry.dispose());
       materials.forEach(material => material.dispose());
       renderer.dispose();

@@ -1,24 +1,12 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {readFileSync} from 'node:fs';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
     base: process.env.VITE_BASE_PATH ?? '/',
-    plugins: [react(), tailwindcss(), {
-      name: 'local-portrait-model',
-      // Vite serves root assets in development; explicitly retain the same
-      // relative URL in production without duplicating the source GLB.
-      generateBundle() {
-        this.emitFile({
-          type: 'asset',
-          fileName: 'assets/model/model.glb',
-          source: readFileSync(path.resolve(__dirname, 'assets/model/model.glb')),
-        });
-      },
-    }],
+    plugins: [react(), tailwindcss()],
     build: {
       rollupOptions: {
         input: {

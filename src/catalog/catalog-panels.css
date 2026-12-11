@@ -52,7 +52,7 @@
   gap: 32px;
   padding-bottom: 54px;
 }
-.catalog-list-heading h1 {
+.catalog-list-heading :is(h1,h2) {
   margin-top: 17px;
   font-size: clamp(40px, 5.3vw, 80px);
   font-weight: 400;
@@ -236,7 +236,7 @@
 @media (max-width: 819px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 500px) {
   .catalog-list-panel { padding: 126px 20px 28px; }
   .catalog-list-heading { display: block; padding-bottom: 30px; }
-  .catalog-list-heading h1 { margin-top: 14px; font-size: 44px; }
+  .catalog-list-heading :is(h1,h2) { margin-top: 14px; font-size: 44px; }
   .catalog-list-intro { margin-top: 20px !important; max-width: 450px; font-size: 13px; }
   .catalog-list-intro > span { margin-top: 9px; }
   .catalog-shelf-columns { grid-template-columns: 1fr; gap: 41px; }

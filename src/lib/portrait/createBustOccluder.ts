@@ -24,12 +24,17 @@ export function createBustOccluder(
   }
   geometry.setAttribute("position", position);
   if (source.index) geometry.setIndex(source.index.clone());
+  return occluderMesh(geometry, uHead, uAssemble, CONFIG.modelRotY);
+}
+
+export function occluderMesh(geometry: THREE.BufferGeometry, uHead: THREE.IUniform<THREE.Vector2>,
+  uAssemble: THREE.IUniform<number>, rotation = 0) {
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uHead, uAssemble,
       uModelScale: { value: CONFIG.modelScale },
       uModelYOffset: { value: CONFIG.modelYOffset },
-      uModelRotY: { value: CONFIG.modelRotY },
+      uModelRotY: { value: rotation },
       uNight: { value: new THREE.Color("#040504") },
     },
     vertexShader: /* glsl */ `

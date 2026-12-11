@@ -5,10 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HAYDEN DESIGN - Human Factors, HMI & Interaction Design</title>
     <meta name="description" content="Hayden's design portfolio: human factors research, eye tracking, HMI and intelligent interaction." />
+    <link id="portrait-preload" rel="preload" href="%BASE_URL%hero-particles.bin" as="fetch" crossorigin="anonymous" fetchpriority="high" media="not all">
+    <script>
+      if (location.pathname.replace(/\/index\.html$|\/$/, '') === new URL('%BASE_URL%', location.origin).pathname.replace(/\/$/, '')) {
+        document.getElementById('portrait-preload').media = 'all';
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght=300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   </head>
   <body>
     <div id="root"></div>

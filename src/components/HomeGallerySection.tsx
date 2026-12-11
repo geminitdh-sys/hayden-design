@@ -15,8 +15,8 @@ export default function HomeGallerySection() {
     const element = section.current;
     if (!element) return;
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setMounted(true); observer.disconnect(); }
-    }, { rootMargin: "300px 0px" });
+      if (entry.intersectionRatio > 0) { setMounted(true); observer.disconnect(); }
+    }, { threshold: [0, .001] });
     observer.observe(element);
     return () => observer.disconnect();
   }, []);

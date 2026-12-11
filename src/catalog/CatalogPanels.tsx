@@ -50,15 +50,16 @@ function CatalogCard({ item, language, onSelect }: { key?: string; item: Catalog
   );
 }
 
-export function CatalogList({ language, onSelect }: { language: Language; onSelect: SelectCase }) {
+export function CatalogList({ language, onSelect, inRunway = false }: { language: Language; onSelect: SelectCase; inRunway?: boolean }) {
   const en = language === "en";
   const count = SHELVES.reduce((total, shelf) => total + shelf.items.length, 0);
+  const Heading = inRunway ? "h2" : "h1";
   return (
     <section id="list" className="catalog-panel catalog-list-panel" tabIndex={-1} aria-labelledby="catalog-list-title">
       <header className="catalog-list-heading">
         <div>
           <p className="catalog-eyebrow">HAYDEN / {en ? "WORK ARCHIVE" : "作品档案"}</p>
-          <h1 id="catalog-list-title" tabIndex={-1}>{en ? "Work index." : "作品索引。"}</h1>
+          <Heading id="catalog-list-title" tabIndex={-1}>{en ? "Work index." : "作品索引。"}</Heading>
         </div>
         <p className="catalog-list-intro">{en ? "Three ways of seeing. One considered practice." : "从界面、实体到动态影像，探索设计的不同尺度。"}
           <span>{String(count).padStart(2, "0")} {en ? "ENTRIES / 03 SHELVES" : "条目 / 03 个展架"}</span>
@@ -79,7 +80,7 @@ export function CatalogList({ language, onSelect }: { language: Language; onSele
           </section>
         ))}
       </div>
-      <footer className="catalog-index-footer"><span>HAYDEN + DESIGN</span><span>{en ? "END OF INDEX / KEEP EXPLORING" : "索引结束 / 探索继续"}</span></footer>
+      {!inRunway && <footer className="catalog-index-footer"><span>HAYDEN + DESIGN</span><span>{en ? "END OF INDEX / KEEP EXPLORING" : "索引结束 / 探索继续"}</span></footer>}
     </section>
   );
 }

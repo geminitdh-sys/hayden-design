@@ -85,7 +85,7 @@ const trackLabels = [
 export default function MethodSection() {
   const { language } = useLanguage();
   const en = language === "en";
-  const { host, running, paused, reduced, togglePaused } = useShowcaseMotion<HTMLElement>();
+  const { host, running, paused, reduced, togglePaused } = useShowcaseMotion<HTMLDivElement>();
   const [active, setActive] = useState<number | null>(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const instance = useId();
@@ -152,7 +152,7 @@ export default function MethodSection() {
   };
 
   return (
-    <section id="method" ref={host} className="method-lab" data-running={running} aria-labelledby={`${instance}-title`}>
+    <div ref={host} className="method-lab" data-running={running}>
       <div className="section-width method-lab-inner">
         <div className="method-lab-heading">
           <div>
@@ -231,6 +231,6 @@ export default function MethodSection() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

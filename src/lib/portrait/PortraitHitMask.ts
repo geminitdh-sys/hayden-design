@@ -1,14 +1,13 @@
 import { Matrix4, type PerspectiveCamera, type Vector2 } from "three";
 import type { PortraitCloud } from "./types";
 
-const WIDTH = 192;
-const HEIGHT = 128;
+const WIDTH = 128;
+const HEIGHT = 80;
 const HEAD_EPSILON = .01;
 
 /**
  * A conservative pointer-only silhouette derived from the actual body samples.
- * Rendering still uses the complete source mesh; this cache avoids raycasting
- * its two million triangles whenever a background card passes under the mouse.
+ * Avoids raycasting the animated silhouette when a card passes under the mouse.
  */
 export class PortraitHitMask {
   private readonly samples: Float32Array;
@@ -19,7 +18,7 @@ export class PortraitHitMask {
   private cachedHeadX = Number.NaN;
   private cachedHeadY = Number.NaN;
 
-  constructor(cloud: PortraitCloud) {
+  constructor(cloud: Pick<PortraitCloud, "positions" | "parts">) {
     let count = 0;
     for (const part of cloud.parts) if (part === 1) count++;
     this.samples = new Float32Array(count * 4);

@@ -14,19 +14,18 @@ export const headRotation = /* glsl */ `
 `;
 
 export const portraitVertexShader = /* glsl */ `
-  attribute float aRand;
+  attribute float aSeed;
   attribute float aPart;
   attribute vec2 aShade;
   attribute float aFrameAccent;
   uniform float uTime;
-  uniform float uAssemble;
   uniform float uSize;
   uniform float uGlint;
   uniform float uShine;
   uniform vec2 uHead;
   uniform vec3 uLight;
-  uniform vec3 uRingCenter;
-  uniform float uRingRadius;
+  uniform vec3 uCenter;
+  uniform vec3 uExtent;
   uniform float uModelScale;
   uniform float uModelYOffset;
   uniform float uVisorYOffset;
@@ -42,21 +41,16 @@ export const portraitVertexShader = /* glsl */ `
 
   ${headRotation}
   void main() {
-    mat3 turn = headTurn(position, uHead);
+    vec3 source = position * uExtent + uCenter;
+    float aRand = (aSeed < 0. ? aSeed + 65536. : aSeed) / 65535.;
+    mat3 turn = headTurn(source, uHead);
     vec3 pivot = vec3(0., -1., 0.);
-    vec3 home = turn * (position - pivot) + pivot;
-    vec3 n = normalize(turn * normal);
+    vec3 home = turn * (source - pivot) + pivot;
+    vec3 n = normalize(turn * (normal * 2. - 1.));
     vec3 breathing = home + n * sin(uTime * 1.4 + aRand * 60.) * .002;
 
     float r2 = fract(sin(aRand * 91.7) * 43758.5453);
-    float t = clamp((uAssemble - aRand * .45) / .55, 0., 1.);
-    float e = t < .5 ? 4. * t * t * t : 1. - pow(-2. * t + 2., 3.) / 2.;
-    float angle = 1.57079632679 - aRand * 6.28318530718;
-    float radius = uRingRadius * (1. + (r2 - .5) * .06);
-    vec3 start = uRingCenter + vec3(cos(angle), sin(angle), 0.) * radius;
-    vec3 p = mix(start, breathing, e);
-    p += vec3(sin(aRand * 40. + uTime * .3), cos(aRand * 31.), .9 + r2 * 1.4)
-       * sin(e * 3.14159265359) * .45;
+    vec3 p = breathing;
 
     vec3 toLight = uLight - p;
     float lit = max(dot(n, normalize(toLight)), 0.) / (1. + dot(toLight, toLight) * .32);
@@ -69,7 +63,7 @@ export const portraitVertexShader = /* glsl */ `
     vFrameAccent = clamp(aFrameAccent, 0., 1.) * (1. - visor);
     float b = .11 + key * .22 + lit * 1.5 + rim * .95;
     b *= mix(.55, 1., smoothstep(-.3, .25, facing));
-    b *= 1. + aShade.x * .7;
+    b *= 1. + (aShade.x * 2. - 1.) * .7;
     b += aShade.y * (.26 + key * .3);
     b *= mix(1., .78, visor);
     b *= mix(1., .7, vLens);
@@ -77,7 +71,7 @@ export const portraitVertexShader = /* glsl */ `
 
     // The light filament and two soft eye accents live on the existing lens.
     // Calculate in unturned model space so they remain attached to the visor.
-    vec3 modelPosition = (position - vec3(0., uModelYOffset, 0.)) / max(uModelScale, .001);
+    vec3 modelPosition = (source - vec3(0., uModelYOffset, 0.)) / max(uModelScale, .001);
     float lensX = modelPosition.x / max(uVisorWidth, .001);
     float lensY = modelPosition.y - (.33 + uVisorYOffset);
     float wave = sin(lensX * 4.8 + uTime * .65) * .006
@@ -90,14 +84,14 @@ export const portraitVertexShader = /* glsl */ `
     vVisorSignal = vLens * (filament * .60 + eyeGlow * .90);
     b += vVisorSignal;
 
-    vGlint = visor * (1. - smoothstep(0., .09, abs(position.x - uGlint)));
+    vGlint = visor * (1. - smoothstep(0., .09, abs(source.x - uGlint)));
     b += vGlint * 1.2;
     float band = home.y - home.x * .5 - uShine;
     vShine = exp(-band * band * 4.);
     b += vShine * .65;
     b += .12 * vFrameAccent;
     vBrightness = b;
-    vAlpha = mix(.75, 1., e) * mix(1., .34 + vVisorSignal * .30, vLens);
+    vAlpha = mix(1., .34 + vVisorSignal * .30, vLens);
 
     vec4 view = modelViewMatrix * vec4(p, 1.);
     gl_Position = projectionMatrix * view;
