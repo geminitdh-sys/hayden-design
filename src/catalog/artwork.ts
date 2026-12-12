@@ -98,9 +98,9 @@ function screen(ctx: Context, x: number, y: number, width: number, height: numbe
   line(ctx, [[x + width - 82, y + 15], [x + width - 16, y + 15]], .24);
 }
 
-function uiDiagram(ctx: Context, variant: number, language: Language) {
+function uiDiagram(ctx: Context, id: string, language: Language) {
   const zh = language === "zh";
-  if (variant === 0) {
+  if (id === "conning-display") {
     screen(ctx, -415, -200, 830, 400);
     label(ctx, zh ? "导航状态 / 场景示意" : "NAVIGATION / SCENARIO STUDY", -388, -143, 13);
     [0, 1, 2].forEach(i => arc(ctx, -205, 14, 65 + i * 26, -Math.PI, Math.PI, .16 + i * .12));
@@ -120,7 +120,7 @@ function uiDiagram(ctx: Context, variant: number, language: Language) {
       line(ctx, [[5, y + 43], [64 + i * 24, y + 43]], .75, i === 0 ? accentOf(ctx) : inkOf(ctx), 2);
     });
     label(ctx, zh ? "演示值 / 非实测数据" : "ILLUSTRATIVE VALUES", -387, 176, 11, inkOf(ctx), .35);
-  } else if (variant === 1) {
+  } else if (id === "pawmind") {
     const phone = (x: number, y: number, emphasis: boolean) => {
       rect(ctx, x, y, 211, 369, emphasis ? .52 : .24, inkOf(ctx), 23);
       rect(ctx, x + 75, y + 12, 62, 9, .2, inkOf(ctx), 5);
@@ -142,7 +142,7 @@ function uiDiagram(ctx: Context, variant: number, language: Language) {
     label(ctx, zh ? "观察" : "OBSERVE", -365, -44, 12);
     line(ctx, [[255, 47], [294, 8], [380, 8]], .3);
     label(ctx, zh ? "理解与照护" : "INTERPRET & CARE", 275, -9, 12);
-  } else if (variant === 2) {
+  } else if (id === "attention-atlas") {
     screen(ctx, -420, -198, 840, 396);
     rect(ctx, -395, -141, 508, 281, .3);
     [0, 1, 2].forEach(i => rect(ctx, 139, -141 + i * 92, 256, 70, .22));
@@ -162,7 +162,7 @@ function uiDiagram(ctx: Context, variant: number, language: Language) {
     });
     line(ctx, [[-395, 171], [395, 171]], .23);
     [0, 1, 2, 3, 4, 5, 6].forEach(i => line(ctx, [[-395 + i * 131, 167], [-395 + i * 131, 175]], .4));
-  } else if (variant === 3) {
+  } else if (id === "mobility-console") {
     rect(ctx, -430, -179, 860, 358, .42, inkOf(ctx), 36);
     arc(ctx, -232, 26, 117, Math.PI * 1.05, Math.PI * 1.95, .5);
     arc(ctx, -232, 26, 105, Math.PI * 1.05, Math.PI * 1.62, .65, accentOf(ctx), 3);
@@ -202,14 +202,14 @@ function isoBox(ctx: Context, x: number, y: number, w: number, h: number, depth:
   line(ctx, [[x + dx, y + dy], [x + dx, y + h + dy], [x + w + dx, y + h + dy]], .12);
 }
 
-function productDiagram(ctx: Context, variant: number, language: Language) {
+function productDiagram(ctx: Context, id: string, language: Language) {
   const zh = language === "zh";
   ctx.setLineDash([4, 10]);
   line(ctx, [[-430, 179], [430, 179]], .18);
   line(ctx, [[-272, -222], [-272, 224]], .15);
   line(ctx, [[217, -222], [217, 224]], .15);
   ctx.setLineDash([]);
-  if (variant === 0) {
+  if (id === "haier") {
     isoBox(ctx, -359, -159, 135, 285, 48);
     line(ctx, [[-359, -52], [-224, -52]], .42);
     line(ctx, [[-240, -124], [-240, -75]], .6, accentOf(ctx), 2);
@@ -225,7 +225,7 @@ function productDiagram(ctx: Context, variant: number, language: Language) {
     dimension(ctx, -359, 212, 171, zh ? "冷藏 / 感知" : "STORE / SENSE");
     dimension(ctx, -110, 212, 283, zh ? "烹饪 / 参与" : "COOK / PARTICIPATE");
     label(ctx, zh ? "设备关系示意" : "APPLIANCE RELATIONSHIP", 235, 212, 12);
-  } else if (variant === 1) {
+  } else if (id === "ctc-device") {
     isoBox(ctx, -343, -158, 234, 292, 104);
     rect(ctx, -322, -130, 191, 111, .4);
     rect(ctx, -305, -113, 152, 74, .25);
@@ -241,7 +241,7 @@ function productDiagram(ctx: Context, variant: number, language: Language) {
     line(ctx, [[171, 53], [171, 143]], .2);
     label(ctx, zh ? "俯视图" : "TOP", 232, 171, 12, inkOf(ctx), .45, "center");
     dimension(ctx, -343, 211, 319, zh ? "工作区 / 维护区" : "OPERATE / MAINTAIN");
-  } else if (variant === 2) {
+  } else if (id === "tactile-dial") {
     arc(ctx, -223, -16, 133, 0, Math.PI * 2, .7);
     arc(ctx, -223, -16, 116, 0, Math.PI * 2, .24);
     arc(ctx, -223, -16, 104, Math.PI * 1.04, Math.PI * 1.73, .75, accentOf(ctx), 2);
@@ -258,7 +258,7 @@ function productDiagram(ctx: Context, variant: number, language: Language) {
     dimension(ctx, -370, 198, 293, zh ? "旋转输入" : "ROTARY INPUT");
     dimension(ctx, 109, 137, 264, zh ? "侧视图" : "SIDE ELEVATION");
     label(ctx, zh ? "按压 / 阻尼 / 反馈" : "PRESS / RESISTANCE / FEEDBACK", 109, 194, 12);
-  } else if (variant === 3) {
+  } else if (id === "modular-sensor") {
     const x = -323, width = 220, depth = 99;
     isoBox(ctx, x, -171, width, 44, depth, .65);
     isoBox(ctx, x, -53, width, 71, depth, .45);
@@ -377,14 +377,19 @@ export function createCatalogCanvas(item: CatalogItem, language: Language): HTML
   label(ctx, `${item.code} // ${shelf.kicker}`, 54, 56, 15, accentOf(ctx), .85);
   label(ctx, language === "zh" ? "展板预览 / 独立占位封面" : "STUDY PREVIEW / PLACEHOLDER", w - 54, 56, 12, inkOf(ctx), .4, "right");
 
-  const variant = Math.max(0, shelf.items.findIndex(candidate => candidate.id === item.id));
   ctx.save();
   ctx.translate(w / 2, item.shelf === "video" ? h * .445 : h * .47);
   const scale = item.shelf === "video" ? .86 : 1;
   ctx.scale(scale, scale);
-  if (item.shelf === "uiux") uiDiagram(ctx, variant, language);
-  else if (item.shelf === "product") productDiagram(ctx, variant, language);
-  else videoDiagram(ctx, variant, item, language);
+  // The subject of a drawing follows the work, even when it moves to another shelf.
+  if (item.shelf === "video") {
+    const variant = Math.max(0, shelf.items.findIndex(candidate => candidate.id === item.id));
+    videoDiagram(ctx, variant, item, language);
+  } else if (["haier", "ctc-device", "tactile-dial", "modular-sensor", "desktop-light"].includes(item.id)) {
+    productDiagram(ctx, item.id, language);
+  } else {
+    uiDiagram(ctx, item.id, language);
+  }
   ctx.restore();
 
   line(ctx, [[54, h - 119], [w - 54, h - 119]], .16, inkOf(ctx), 1);

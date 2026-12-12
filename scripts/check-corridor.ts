@@ -57,10 +57,17 @@ for (const aspect of [.5,.85,1,1.6,2.4,3.5]) {
   assert.ok(ROOM.boardWidth/(height*aspect)<=.64 && ROOM.boardHeight/height<=.68);
 }
 assert.equal(new Set(ITEMS.map(item => item.id)).size, 15);
+const kitchen = SHELVES.find(shelf => shelf.id === "uiux")?.items.find(item => item.id === "haier");
+assert.equal(kitchen?.caseHref, "/projects/haier");
+assert.ok(kitchen.cover);
 assert.equal(OUTER_SLOTS, 15);
 assert.equal(INNER_SLOTS, 10);
 for (const [index, shelf] of SHELVES.entries()) {
   assert.equal(shelf.items.length, 5);
+  shelf.items.forEach((item, i) => {
+    assert.equal(item.shelf, shelf.id);
+    assert.equal(item.code, `0${shelf.index}.0${i + 1}`);
+  });
   const positions = shelf.items.map((_, itemIndex) => itemPlacement(index, itemIndex));
   assert.equal(positions.filter(item => item.side === "outer").length, 3);
   assert.equal(positions.filter(item => item.side === "inner").length, 2);

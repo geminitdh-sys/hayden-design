@@ -76,7 +76,21 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "attention-atlas", shelf: "uiux", code: "01.03",
+        id: "haier", shelf: "uiux", code: "01.03",
+        title: text("超越屏幕", "Beyond the Screen"),
+        subtitle: text("海尔厨电的具身交互探索", "Embodied interaction for Haier appliances"),
+        year: "2026", role: text("交互设计 / 产品体验设计", "Interaction design / Product experience"),
+        tools: ["React", "TypeScript", "Canvas", "SVG"],
+        summary: text("在冰箱上擦开霜面，向油烟机挥手调节气流，沿灶台边缘滑动控制火候。试试三个交互原型，看看熟悉的动作如何变成厨房里的操作。", "Wipe away frost, wave to adjust airflow, and slide along the edge of a cooktop to control heat. Try three interactive prototypes built around familiar kitchen gestures."),
+        cover: "/catalog/beyond-the-screen.svg", videoUrl: null, duration: null, caseHref: "/projects/haier",
+        accordions: accordions(
+          text("当 AI 提升烹饪效率，产品仍需要回应人的参与、感知与情感记忆。", "As AI improves cooking efficiency, appliances still need to support participation, perception and emotional memory."),
+          text("用霜面的融凝表达信息的显隐，用挥手的方向与速度控制气流，再将烹饪模式与程度分别映射到灶台的两条边。", "Frost reveals or hides information. A wave’s direction and speed control airflow. Two edges of the cooktop separate choosing a mode from adjusting its intensity."),
+          text("三个可操作原型与 9 位同事的测试反馈。8 人理解了灶台的滑动逻辑，触控边界仍需更明确。", "Nine colleagues tested the prototypes. Eight understood the cooktop gestures. The touch boundaries still need clearer cues."),
+        ),
+      },
+      {
+        id: "attention-atlas", shelf: "uiux", code: "01.04",
         title: text("注意力图谱", "Attention Atlas"),
         subtitle: text("研究界面的概念预览", "A research interface concept"),
         year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
@@ -87,20 +101,6 @@ export const SHELVES: CatalogShelf[] = [
           text("设想研究者需要在任务时间线与注意力分布之间来回对照。", "A proposed research workflow compares task timelines with attention distributions."),
           text("以统一时间轴连接热力图、兴趣区与观察笔记；保留数据来源与解读边界的空间。", "A common timeline connects heatmaps, areas of interest and observation notes, with space for data provenance and interpretation limits."),
           text("此条目用于展示后续案例结构。计划放入研究流程、可交互原型与结果图，当前不代表已完成实验。", "This entry reserves a future case structure for research workflows, interactive prototypes and findings. It does not represent a completed experiment."),
-        ),
-      },
-      {
-        id: "mobility-console", shelf: "uiux", code: "01.04",
-        title: text("行途座舱", "Mobility Console"),
-        subtitle: text("驾驶信息界面的概念预览", "A driving information concept"),
-        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
-        tools: ["Figma", "Motion study"],
-        summary: text("概念预览：探索驾驶状态、导航提示与任务切换之间的信息层级，以克制的动态反馈表达状态变化。", "Concept preview: an information hierarchy for driving state, navigation and task changes, using restrained motion to communicate transitions."),
-        cover: null, videoUrl: null, duration: null,
-        accordions: accordions(
-          text("围绕驾驶场景中有限的注意力资源，设想更容易扫读的信息组织方式。", "The concept considers glanceable information under the limited attention available while driving."),
-          text("把持续信息、临时提示和需要操作的内容分层，探索提示出现与消退的节奏。", "Persistent information, temporary cues and actionable content occupy separate layers, with deliberate cue timing."),
-          text("此条目预留座舱布局、状态动效与原型演示；占位仪表数值不代表车辆实测数据。", "Reserved for cockpit layouts, state transitions and prototype demonstrations. Placeholder instrument values are not vehicle measurements."),
         ),
       },
       {
@@ -124,21 +124,7 @@ export const SHELVES: CatalogShelf[] = [
     accent: "#A66328", width: 2.75, height: 2.06,
     items: [
       {
-        id: "haier", shelf: "product", code: "02.01",
-        title: text("超越屏幕", "Beyond the Screen"),
-        subtitle: text("海尔厨电的具身交互探索", "Embodied interaction for Haier appliances"),
-        year: "2026", role: text("交互设计 / 产品体验设计", "Interaction design / Product experience"),
-        tools: ["Embodied interaction", "Scenario design"],
-        summary: text("从厨电的产品属性与自然行为出发，用味觉记录串联冰箱、烟机与灶台，让烹饪保持参与感与记忆。", "Flavor memory connects a refrigerator, hood and cooktop through their physical properties and natural behavior, preserving participation in cooking."),
-        cover: null, videoUrl: null, duration: null, caseHref: "/projects/haier",
-        accordions: accordions(
-          text("当 AI 提升烹饪效率，产品仍需要回应人的参与、感知与情感记忆。", "As AI improves cooking efficiency, appliances still need to support participation, perception and emotional memory."),
-          text("减少不必要的抽象，让感知、记录、对话与参与融入真实的厨房活动。", "Reduce unnecessary abstraction and embed sensing, recording, dialogue and participation within real kitchen activity."),
-          text("围绕味觉记录、具身交互与场景设计展开概念表达。完整案例展示三类厨电的交互探索。", "The concept uses flavor memory, embodied interaction and scenario design. The full case documents the three appliance experiences."),
-        ),
-      },
-      {
-        id: "ctc-device", shelf: "product", code: "02.02",
+        id: "ctc-device", shelf: "product", code: "02.01",
         title: text("CTC 检测设备", "CTC Detection Device"),
         subtitle: text("以任务为中心的医疗设备设计", "Medical equipment organized around tasks"),
         year: "2026", role: text("工业设计 / UI/UX 设计", "Industrial design / UI/UX design"),
@@ -149,6 +135,20 @@ export const SHELVES: CatalogShelf[] = [
           text("CTC 富集与染色设备需要区分高频操作与维护任务，并清晰表达流程进度及告警。", "A CTC enrichment and staining system needs to separate frequent operation from maintenance, while clearly expressing progress and alerts."),
           text("围绕人的操作路径组织产品结构，使高频触点更易到达，维护操作退出核心工作区。", "The physical structure follows operator tasks, making frequent touchpoints accessible and separating maintenance from the main working area."),
           text("案例包括设备外观、操作界面与可用性评估的设计表达，不在此占位展板中给出临床效果结论。", "The case covers enclosure design, operating interfaces and usability evaluation. This placeholder makes no claims about clinical outcomes."),
+        ),
+      },
+      {
+        id: "mobility-console", shelf: "product", code: "02.02",
+        title: text("行途座舱", "Mobility Console"),
+        subtitle: text("驾驶信息界面的概念预览", "A driving information concept"),
+        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
+        tools: ["Figma", "Motion study"],
+        summary: text("概念预览：探索驾驶状态、导航提示与任务切换之间的信息层级，以克制的动态反馈表达状态变化。", "Concept preview: an information hierarchy for driving state, navigation and task changes, using restrained motion to communicate transitions."),
+        cover: null, videoUrl: null, duration: null,
+        accordions: accordions(
+          text("围绕驾驶场景中有限的注意力资源，设想更容易扫读的信息组织方式。", "The concept considers glanceable information under the limited attention available while driving."),
+          text("把持续信息、临时提示和需要操作的内容分层，探索提示出现与消退的节奏。", "Persistent information, temporary cues and actionable content occupy separate layers, with deliberate cue timing."),
+          text("此条目预留座舱布局、状态动效与原型演示；占位仪表数值不代表车辆实测数据。", "Reserved for cockpit layouts, state transitions and prototype demonstrations. Placeholder instrument values are not vehicle measurements."),
         ),
       },
       {
