@@ -19,6 +19,8 @@ export type CatalogItem = {
   cover: string | null;
   /** A video source URL, such as ./videos/attention-study.mp4. No autoplay is used. */
   videoUrl: string | null;
+  muted?: boolean;
+  modelCredit?: { author: string; source: string; license: string; licenseUrl: string };
   /** Optional display duration. Placeholder examples are labelled as concept previews. */
   duration: string | null;
   accordions: CatalogAccordion[];
@@ -264,17 +266,25 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "quiet-machines", shelf: "video", code: "03.05",
-        title: text("安静的机器", "Quiet Machines"),
-        subtitle: text("空间叙事 / 概念预览", "Spatial narrative / Concept preview"),
-        year: "2026", role: text("影像预留 / 待补充", "Film placeholder / To be documented"),
-        tools: ["Spatial study", "Storyboarding"],
-        summary: text("影像概念预览：观察设备、空间与人的行动关系，用留白与微小变化记录技术的日常存在。当前未接入视频。", "Film concept preview: devices, spaces and human actions are observed through negative space and small changes. No video is attached."),
-        cover: null, videoUrl: null, duration: "01:12",
+        id: "ambient-cooling", shelf: "video", code: "03.05",
+        title: text("隐于空间", "Ambient Cooling"),
+        subtitle: text("冰箱门板的距离感知交互", "A proximity-sensitive refrigerator interface"),
+        year: "2026", role: text("交互设计 / 三维动效", "Interaction design / 3D motion"),
+        tools: ["Remotion", "Three.js", "React Three Fiber"],
+        summary: text("远看，冰箱门上只有一线微光。走近时，冷藏和冷冻温度浮现。指尖把冷冻温度从 −18°C 调到 −22°C，冰蓝色光波从触点扩散，透出抽屉里加速的冷流。", "From across the room, a sliver of light pulses on the door. Step closer and two temperatures appear. As a fingertip sets the freezer to −22°C from −18°C, a ripple travels across the door, revealing faster currents of cold air inside the drawer."),
+        cover: "/projects/ambient-cooling/poster.jpg",
+        videoUrl: "/projects/ambient-cooling/ambient-cooling.mp4",
+        duration: "00:22", muted: true,
+        modelCredit: {
+          author: "Jimmy Johansson",
+          source: "https://sketchfab.com/3d-models/modern-refrigerator-with-freezer-drawer-5436bb89a0d8400f80abc23992049f53",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        },
         accordions: accordions(
-          text("机器不仅完成任务，也通过体量、声音和反馈参与空间中的体验。", "Machines participate in a space through scale, sound and feedback as well as the tasks they perform."),
-          text("以固定视角、缓慢推进和局部状态变化，记录产品与环境之间的关系。", "Fixed views, slow movement and local state changes explore relationships between products and their environments."),
-          text("预留空间分镜、场景测试与完整影片；本条目目前为可替换的作品占位。", "Reserved for spatial storyboards, scene tests and a complete film. This entry is currently a replaceable portfolio placeholder."),
+          text("路过厨房、查看温度、调整冷冻设置，这三个时刻需要的信息各不相同。冰箱怎样判断何时该亮起屏幕，何时可以安静下来？", "Walking past the kitchen, checking the temperature and changing a setting each call for different information. When should the display light up, and when should it fade?"),
+          text("距离控制温度数字的显隐，触碰才展开三温区面板。确认速冻后，抽屉滑出，透视画面同时展示冷藏、变温和冷冻区的气流差异。人离开时，门板只留一线呼吸光。", "Distance controls the temperature readout. A tap opens the three-zone panel. Confirming Super Freeze slides the drawer forward and reveals how air circulates in each zone. As the viewer steps away, only the pulsing light remains."),
+          text("在原始冰箱模型上重新设计材质与门屏，用 Three.js 绘制三维冷流，再用 Remotion 逐帧同步触控反馈与抽屉动作。静音短片，1080p，30 帧/秒。", "I reworked the model’s materials and door display, built the airflow in Three.js and timed the touchscreen feedback and drawer motion in Remotion. Silent film, 1080p at 30 fps."),
         ),
       },
     ],
@@ -285,7 +295,12 @@ export const ITEMS: CatalogItem[] = SHELVES.flatMap(shelf => shelf.items);
 export function getShelf(id: ShelfId): CatalogShelf {
   return SHELVES.find(shelf => shelf.id === id)!;
 }
+const legacyIds: Record<string, string> = {
+  "material-dialogue": "bioflow-system",
+  "interface-rhythm": "pawmind-film",
+  "quiet-machines": "ambient-cooling",
+};
 export function getItem(id: string): CatalogItem | undefined {
-  const key = id === "material-dialogue" ? "bioflow-system" : id === "interface-rhythm" ? "pawmind-film" : id;
+  const key = legacyIds[id] ?? id;
   return ITEMS.find(item => item.id === key);
 }

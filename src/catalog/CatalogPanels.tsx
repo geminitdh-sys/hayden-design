@@ -120,7 +120,7 @@ export function CatalogDetail({ item, language, onSelect, onBack, onViewInRoom, 
         <div className="catalog-case-visual">
           <div className="catalog-case-media" ref={mediaRef} style={mediaStyle} data-catalog-cover="">
             {showVideo ? <video key={item.videoUrl} ref={videoRef} controls playsInline preload="none" poster={item.cover ? assetUrl(item.cover) : fallback}
-              src={assetUrl(item.videoUrl!)}
+              src={assetUrl(item.videoUrl!)} muted={item.muted}
               aria-label={`${title} · ${en ? "Video" : "视频"}`} onError={() => setFailedVideo(item.videoUrl)}>
               {en ? "Your browser does not support this video." : "当前浏览器不支持播放此视频。"}
             </video> : <CatalogArtwork item={item} language={language} />}
@@ -134,6 +134,11 @@ export function CatalogDetail({ item, language, onSelect, onBack, onViewInRoom, 
             <span>{item.code} // {en ? "PROJECT STUDY" : "项目研究"}</span>
             <button type="button" className="catalog-text-action" onClick={onViewInRoom}><Maximize2 size={13} />{en ? "View in gallery" : "在展架中查看"}</button>
           </div>
+          {item.modelCredit && <p className="catalog-model-credit">
+            {en ? "Adapted from a 3D model by " : "三维模型原作 · "}
+            <a href={item.modelCredit.source} target="_blank" rel="noopener noreferrer">{item.modelCredit.author}</a>
+            {" · "}<a href={item.modelCredit.licenseUrl} target="_blank" rel="noopener noreferrer">{item.modelCredit.license}</a>
+          </p>}
         </div>
         <article className="catalog-case-copy">
           <p className="catalog-eyebrow">{localized(shelf.title, language)} <span>/</span> {item.year}</p>
