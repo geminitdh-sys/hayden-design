@@ -7,7 +7,7 @@ import Capabilities from "../components/CapabilitiesSection";
 import About from "../components/AboutSection";
 import Contact from "../components/ContactSection";
 import { CatalogList } from "./CatalogPanels";
-import { SHELVES, localized, type CatalogItem } from "./data";
+import { SHELVES, casePath, localized, type CatalogItem } from "./data";
 import { chapterAt, clamp, closestStop, stops, WINGS, WORK_END, workProgress } from "./runwayMath";
 import type { CorridorHandle } from "./CorridorScene";
 import "./catalog.css";
@@ -142,7 +142,7 @@ export default function RunwayExhibition({root, reading, mobile, failed, setList
   }, [reading, nearestReadingStop]);
 
   const open = (item: CatalogItem) => {
-    window.location.assign(assetUrl(item.caseHref ?? ("projects.html#case/" + item.id)));
+    window.location.assign(assetUrl(casePath(item, language)));
   };
   const onHover = (item: CatalogItem | null, point: {x:number; y:number} | null) => {
     setHover(item);
@@ -197,7 +197,7 @@ export default function RunwayExhibition({root, reading, mobile, failed, setList
       {focus && <div className="catalog-focus-actions"><button type="button" aria-label={en ? "Back to the corridor" : "返回漫游"} onClick={() => corridor.current?.exitFocus()}><ArrowLeft size={16} /></button>
         <button type="button" onClick={() => open(focus)}>{en ? "View case" : "查看案例"} <ArrowUpRight size={15} /></button></div>}
       <span ref={pointerLabel} hidden={!hover || !!focus} aria-hidden="true" className="catalog-hover-pill">{en ? "VIEW CASE →" : "查看案例 →"}</span>
-      <div className="catalog-keyboard-index">{!endHall && shelf.items.map(item => <a key={item.id} href={assetUrl(item.caseHref ?? ("projects.html#case/" + item.id))}>{localized(item.title, language)}</a>)}</div>
+      <div className="catalog-keyboard-index">{!endHall && shelf.items.map(item => <a key={item.id} href={assetUrl(casePath(item, language))}>{localized(item.title, language)}</a>)}</div>
       {!ready && <div className="runway-loading" role="status">{en ? "Entering the gallery" : "正在进入作品画廊"}</div>}
       <p className="catalog-hint">{en ? "Scroll or drag sideways to explore the gallery" : "滚动滚轮或横向拖拽，漫游画廊"}</p>
     </>}

@@ -14,6 +14,7 @@ import { BrowserRouter, Link, Route, Routes, useLocation, useParams, useSearchPa
 import { routerBasename } from "./lib/assetUrl";
 
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
+const Su7Case = lazy(() => import("./pages/Su7Case"));
 const BeyondTheScreen = lazy(() => import("./app/beyond-the-screen-preview/page"));
 
 export default function App() {
@@ -39,6 +40,7 @@ function ProjectRoute() {
   const { slug } = useParams();
   const [search] = useSearchParams();
   const { language } = useLanguage();
+  if (slug === "su7") return <Su7Case />;
   if (slug !== "haier" || search.get("view") === "pages") return <ProjectDetail />;
 
   const en = language === "en";

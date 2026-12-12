@@ -36,6 +36,11 @@ export type CatalogShelf = {
 };
 
 export const localized = (value: Localized, language: Language) => value[language];
+export function casePath(item: CatalogItem, language: Language) {
+  if (!item.caseHref) return "projects.html#case/" + item.id;
+  // The SU7 case supports direct links in both languages, including across full page loads.
+  return item.caseHref === "/projects/su7" && language === "en" ? item.caseHref + "?lang=en" : item.caseHref;
+}
 const text = (zh: string, en: string): Localized => ({ zh, en });
 const accordions = (background: Localized, solution: Localized, output: Localized): CatalogAccordion[] => [
   { id: "background", title: text("设计背景", "Design context"), body: background },
@@ -141,16 +146,16 @@ export const SHELVES: CatalogShelf[] = [
       },
       {
         id: "mobility-console", shelf: "product", code: "02.02",
-        title: text("行途座舱", "Mobility Console"),
-        subtitle: text("驾驶信息界面的概念预览", "A driving information concept"),
-        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
-        tools: ["Figma", "Motion study"],
-        summary: text("概念预览：探索驾驶状态、导航提示与任务切换之间的信息层级，以克制的动态反馈表达状态变化。", "Concept preview: an information hierarchy for driving state, navigation and task changes, using restrained motion to communicate transitions."),
-        cover: null, videoUrl: null, duration: null,
+        title: text("视线之内 · SU7 座舱", "In View · SU7 HMI"),
+        subtitle: text("从驻车到接管，中控屏该留下什么？", "What belongs on screen as the drive changes?"),
+        year: "2026", role: text("座舱交互设计 / 3D 原型", "Cockpit interaction design / 3D prototyping"),
+        tools: ["React", "Three.js", "Web Audio"],
+        summary: text("以小米 SU7 为载体的独立 HMI 概念设计。跟随一段从驻车到夜间接管的行程，观察中控屏如何在车控、路况和行动提示之间切换。", "An independent cockpit concept for the Xiaomi SU7. Follow a drive from parking to a nighttime takeover and see how the display shifts between controls, road context and a request to act."),
+        cover: "/su7/cover.jpg", videoUrl: null, duration: null, caseHref: "/projects/su7",
         accordions: accordions(
-          text("围绕驾驶场景中有限的注意力资源，设想更容易扫读的信息组织方式。", "The concept considers glanceable information under the limited attention available while driving."),
-          text("把持续信息、临时提示和需要操作的内容分层，探索提示出现与消退的节奏。", "Persistent information, temporary cues and actionable content occupy separate layers, with deliberate cue timing."),
-          text("此条目预留座舱布局、状态动效与原型演示；占位仪表数值不代表车辆实测数据。", "Reserved for cockpit layouts, state transitions and prototype demonstrations. Placeholder instrument values are not vehicle measurements."),
+          text("驻车时，驾驶者要找的是一个部件。开上高速后，需要先看到车速、行驶路径和下一次转向。", "When parked, the driver needs to locate a part. On the highway, speed, path and the next turn take priority."),
+          text("点前轮只查看悬架高度，选定档位才调节。进入巡航后镜头转向道路。预警时先收起导航和娱乐，让接管指令留在前景。", "Tap the wheel to inspect suspension height, then choose a setting to change it. The camera follows the road in Drive. A takeover request clears navigation and media from view."),
+          text("可操作的 3D 原型与设计手记，记录前轮标注、夜间显示、预警反馈的取舍及待验证的问题。", "An interactive 3D prototype and design notes about wheel controls, night visibility, takeover feedback and open questions."),
         ),
       },
       {

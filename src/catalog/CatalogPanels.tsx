@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { ArrowLeft, ArrowUpRight, Maximize2, Play, Plus } from "lucide-react";
 import { assetUrl } from "../lib/assetUrl";
-import { SHELVES, getShelf, localized, type CatalogItem, type Language } from "./data";
+import { SHELVES, casePath, getShelf, localized, type CatalogItem, type Language } from "./data";
 import { getArtworkDataUrl } from "./artwork";
 import "./catalog-panels.css";
 
@@ -151,7 +151,7 @@ export function CatalogDetail({ item, language, onSelect, onBack, onViewInRoom, 
               <div className="catalog-accordion-body"><p>{localized(accordion.body, language)}</p></div>
             </details>)}
           </div>
-          {item.caseHref && <a className="catalog-complete-case" href={assetUrl(item.caseHref)}>{en ? "Read the full case study" : "阅读完整案例"}<ArrowUpRight size={17} /></a>}
+          {item.caseHref && <a className="catalog-complete-case" href={assetUrl(casePath(item, language))}>{en ? "Read the full case study" : "阅读完整案例"}<ArrowUpRight size={17} /></a>}
         </article>
       </div>
       <section className="catalog-related" aria-labelledby="catalog-related-title">

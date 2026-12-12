@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="sky" x2=".15" y2="1">
+      <stop stop-color="#0a2070"/><stop offset=".36" stop-color="#637fc6"/>
+      <stop offset=".59" stop-color="#fca888"/><stop offset="1" stop-color="#163175"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#eebaa6"/><stop offset=".22" stop-color="#586aba"/>
+      <stop offset="1" stop-color="#0a174a"/>
+    </linearGradient>
+    <filter id="noise"><feTurbulence baseFrequency=".59" numOctaves="2"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h120v120H0z"/>
+  <circle fill="#fff5d8" cx="72" cy="58" r="13"/>
+  <path fill="#797ebc" d="m0 57 21-10 11 5 13-3 9 10 13 6 11-3 8 3 19-15 15-2v35H0z"/>
+  <path fill="#273877" d="m0 45 10 1 21 12 8-1 17 10 17 3 18-7 29-18v39H0z"/>
+  <path fill="url(#lake)" d="M0 70h120v50H0z"/>
+  <path fill="#0e1948" d="m0 38 8 9 5-1 9 13 6 1 22 12 11 2-29 5L0 90zm120 9-10 7-10 11-22 8 42 11z"/>
+  <path fill="#ffc6af" opacity=".8" d="m70 70-8 3 11 2-15 2 18 1-12 2 10 2-14 4 7-1-6 5 15-7-7-2 8-3-10-1 12-1-7-2 6-2z"/>
+  <path fill="#020c2a" d="m0 79 7 8 11-1 14 7 8 10 16 4 6 13H0zm120-1-10 12-10 4-13 13-16 13h49z"/>
+  <path filter="url(#noise)" opacity=".18" d="M0 0h120v120H0z"/>
+</svg>

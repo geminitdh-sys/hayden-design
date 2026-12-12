@@ -12,6 +12,7 @@ export default defineConfig(() => {
         input: {
           main: path.resolve(__dirname, 'index.html'),
           projects: path.resolve(__dirname, 'projects.html'),
+          su7: path.resolve(__dirname, 'su7/index.html'),
         },
         output: {
           // Separate shared runtimes without pulling the lazy Three.js scene into the entry.
@@ -25,6 +26,10 @@ export default defineConfig(() => {
             }
             if (/\/node_modules\/three\/src\/(math\/|constants\.js$)/.test(modulePath)) {
               return 'three-math';
+            }
+            // Shader source is shared by the gallery and cockpit and can be cached independently.
+            if (/\/node_modules\/three\/src\/renderers\/shaders\/.*\.glsl\.js$/.test(modulePath)) {
+              return 'three-shaders';
             }
             if (/\/node_modules\/three\/src\//.test(modulePath)) {
               return 'three-vendor';
