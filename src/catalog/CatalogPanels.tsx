@@ -101,9 +101,9 @@ export function CatalogDetail({ item, language, onSelect, onBack, onViewInRoom, 
   const fallback = useMemo(() => getArtworkDataUrl(item, language), [item, language]);
   const [failedVideo, setFailedVideo] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const showVideo = item.shelf === "video" && item.videoUrl && failedVideo !== item.videoUrl;
+  const showVideo = item.videoUrl && failedVideo !== item.videoUrl;
   const related = shelf.items.filter(other => other.id !== item.id);
-  const mediaStyle: CSSProperties = { aspectRatio: `${shelf.width} / ${shelf.height}` };
+  const mediaStyle: CSSProperties = { aspectRatio: showVideo ? "16 / 9" : `${shelf.width} / ${shelf.height}` };
   useEffect(() => {
     const player = videoRef.current;
     return () => { player?.pause(); };
@@ -119,13 +119,13 @@ export function CatalogDetail({ item, language, onSelect, onBack, onViewInRoom, 
       <div className="catalog-case-layout">
         <div className="catalog-case-visual">
           <div className="catalog-case-media" ref={mediaRef} style={mediaStyle} data-catalog-cover="">
-            {showVideo ? <video key={item.videoUrl} ref={videoRef} controls playsInline preload="metadata" poster={item.cover ? assetUrl(item.cover) : fallback}
+            {showVideo ? <video key={item.videoUrl} ref={videoRef} controls playsInline preload="none" poster={item.cover ? assetUrl(item.cover) : fallback}
+              src={assetUrl(item.videoUrl!)}
               aria-label={`${title} · ${en ? "Video" : "视频"}`} onError={() => setFailedVideo(item.videoUrl)}>
-              <source src={assetUrl(item.videoUrl!)} />
               {en ? "Your browser does not support this video." : "当前浏览器不支持播放此视频。"}
             </video> : <CatalogArtwork item={item} language={language} />}
           </div>
-          {item.shelf === "video" && !showVideo && <p className="catalog-video-pending"><Play size={13} aria-hidden="true" />
+          {(item.shelf === "video" || item.videoUrl) && !showVideo && <p className="catalog-video-pending"><Play size={13} aria-hidden="true" />
             {failedVideo === item.videoUrl && item.videoUrl
               ? (en ? "Video unavailable. Preview artwork shown." : "视频暂时无法播放，当前展示预览画面。")
               : (en ? "Motion preview / video coming soon" : "动态影像预览 / 视频待补充")}

@@ -1,3 +1,5 @@
+import { bioflowFilm } from "../data/bioflow";
+
 export type Language = "zh" | "en";
 export type Localized = { zh: string; en: string };
 export type ShelfId = "uiux" | "product" | "video";
@@ -130,11 +132,11 @@ export const SHELVES: CatalogShelf[] = [
         year: "2026", role: text("工业设计 / UI/UX 设计", "Industrial design / UI/UX design"),
         tools: ["Task analysis", "Interaction design", "Usability evaluation"],
         summary: text("将外观结构与界面设计放在同一条任务流程中，重组操作触点、维护通道与状态反馈。", "Enclosure and interface design share a task flow, reorganizing operating touchpoints, maintenance access and status feedback."),
-        cover: null, videoUrl: null, duration: null, caseHref: "/projects/ctc-device",
+        cover: bioflowFilm.detail, videoUrl: bioflowFilm.videoUrl, duration: bioflowFilm.duration, caseHref: bioflowFilm.caseHref,
         accordions: accordions(
           text("CTC 富集与染色设备需要区分高频操作与维护任务，并清晰表达流程进度及告警。", "A CTC enrichment and staining system needs to separate frequent operation from maintenance, while clearly expressing progress and alerts."),
           text("围绕人的操作路径组织产品结构，使高频触点更易到达，维护操作退出核心工作区。", "The physical structure follows operator tasks, making frequent touchpoints accessible and separating maintenance from the main working area."),
-          text("案例包括设备外观、操作界面与可用性评估的设计表达，不在此占位展板中给出临床效果结论。", "The case covers enclosure design, operating interfaces and usability evaluation. This placeholder makes no claims about clinical outcomes."),
+          text("55 秒短片演示舱门开合、独立维护通道和触控界面。完整案例记录了从任务分析到可用性测试的设计过程。", "The 55-second film shows the doors, separate service access and touchscreen in use. The full case follows the design from task analysis to usability testing."),
         ),
       },
       {
@@ -228,17 +230,17 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "material-dialogue", shelf: "video", code: "03.03",
-        title: text("材质对话", "Material Dialogue"),
-        subtitle: text("产品影像 / 概念预览", "Product film / Concept preview"),
-        year: "2026", role: text("影像预留 / 待补充", "Film placeholder / To be documented"),
-        tools: ["Lighting study", "Storyboarding"],
-        summary: text("影像概念预览：以缓慢的镜头和局部光照表达金属、玻璃与织物的差异。当前未接入视频。", "Film concept preview: slow framing and local light express the differences between metal, glass and fabric. No video is attached."),
-        cover: null, videoUrl: null, duration: "00:38",
+        id: "bioflow-system", shelf: "video", code: "03.03",
+        title: text("BIOFLOW SYSTEM", "BIOFLOW SYSTEM"),
+        subtitle: text("CTC 检测设备 · 3D 产品短片", "CTC detection device · 3D product film"),
+        year: "2026", role: text("产品设计 / 三维动效", "Product design / 3D motion"),
+        tools: ["Remotion", "React Three Fiber", "Three.js"],
+        summary: text("从舱门转轴到触控屏，镜头沿着操作者的视线和动作展开，呈现 CTC 检测设备的设计细节。", "From the door hinge to the touchscreen, the camera follows the operator’s gaze and movements through the CTC detection device."),
+        cover: bioflowFilm.poster, videoUrl: bioflowFilm.videoUrl, duration: bioflowFilm.duration, caseHref: bioflowFilm.caseHref,
         accordions: accordions(
-          text("产品的触感无法直接穿过屏幕，需要通过光线、节奏与取景被间接感知。", "Tactility cannot pass directly through a screen; light, timing and framing help communicate it."),
-          text("在近景表面与整体轮廓之间切换，以有限的运动表达材料属性。", "Move between surface close-ups and overall silhouettes, using limited motion to suggest material qualities."),
-          text("预留灯光实验、镜头分解与产品短片，后续可独立替换封面和视频文件。", "Reserved for lighting experiments, shot breakdowns and a product short, with independently replaceable cover and video files."),
+          text("操作者、补给人员与维护工程师共用一台设备。不同任务如何各有入口？", "Operators, supply staff and service engineers share one device. Where does each task begin?"),
+          text("侧视镜头标出屏幕的 12° 倾角，低机位跟随废液盒滑出，俯视透视镜头揭示液路与电控仓的分隔。", "A side view shows the 12° screen tilt. A low tracking shot follows the waste tray, then an overhead cutaway reveals the separation between fluid paths and electronics."),
+          text("使用 Three.js 程序化建模，借助 Remotion 编排机构动作和界面转场。成片 55 秒，1080p，60 fps。", "Procedural models in Three.js, with motion and interface transitions timed in Remotion. 55 seconds at 1080p and 60 fps."),
         ),
       },
       {
@@ -278,5 +280,6 @@ export function getShelf(id: ShelfId): CatalogShelf {
   return SHELVES.find(shelf => shelf.id === id)!;
 }
 export function getItem(id: string): CatalogItem | undefined {
-  return ITEMS.find(item => item.id === id);
+  const key = id === "material-dialogue" ? "bioflow-system" : id;
+  return ITEMS.find(item => item.id === key);
 }

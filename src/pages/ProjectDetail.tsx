@@ -1,6 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { getProjectBySlug } from "../data/projects";
+import { bioflowFilm } from "../data/bioflow";
 import { useLanguage } from "../context/LanguageContext";
 import type { Language } from "../context/LanguageContext";
 import LanguageSwitcher from "../components/LanguageSwitcher";
@@ -144,6 +145,27 @@ export default function ProjectDetail() {
             </div>
           </div>
 
+          {slug === "ctc-device" && (
+            <figure className="mt-10 md:mt-14">
+              <figcaption className="mb-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+                <span className="flex items-center gap-3">
+                  <span className="text-primary tracking-widest">{isEnglish ? "PRODUCT FILM" : "产品短片"}</span>
+                  <span className="text-muted-foreground">BIOFLOW SYSTEM · {bioflowFilm.duration}</span>
+                </span>
+                <a href={assetUrl(bioflowFilm.videoUrl)} target="_blank" rel="noopener noreferrer"
+                  className="text-muted-foreground transition-colors hover:text-primary">
+                  {isEnglish ? "Open video" : "单独观看"} ↗
+                </a>
+              </figcaption>
+              <video
+                controls playsInline preload="none"
+                className="block aspect-video w-full rounded-lg border border-border/40 bg-black"
+                src={assetUrl(bioflowFilm.videoUrl)}
+                poster={assetUrl(bioflowFilm.poster)}
+                aria-label={isEnglish ? "BIOFLOW SYSTEM · CTC detection device product film" : "BIOFLOW SYSTEM · CTC 检测设备展示短片"}
+              />
+            </figure>
+          )}
           {cover ? (
             <div className="mt-14 bg-secondary/25 border border-border/40 rounded-lg overflow-hidden">
               <img
