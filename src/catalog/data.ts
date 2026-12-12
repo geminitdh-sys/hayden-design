@@ -1,4 +1,5 @@
 import { bioflowFilm } from "../data/bioflow";
+import { pawmindFilm } from "../data/pawmind";
 
 export type Language = "zh" | "en";
 export type Localized = { zh: string; en: string };
@@ -75,11 +76,11 @@ export const SHELVES: CatalogShelf[] = [
         year: "2026", role: text("UI/UX 设计 / 产品设计", "UI/UX design / Product design"),
         tools: ["Figma", "AI-assisted design"],
         summary: text("围绕宠物照护场景，将图像、声音和行为线索转化为可解释的情绪提示与温和的互动建议。", "A pet companion concept translating visual, audio and behavioral cues into explainable emotional insights and gentle care suggestions."),
-        cover: null, videoUrl: null, duration: null, caseHref: "/projects/pawmind",
+        cover: pawmindFilm.detail, videoUrl: pawmindFilm.videoUrl, duration: pawmindFilm.duration, caseHref: pawmindFilm.caseHref,
         accordions: accordions(
           text("宠物无法直接表达感受，照护者需要把零散的行为线索放回具体情境中理解。", "Pets cannot describe their feelings directly. Caregivers need to understand scattered behavioral cues in context."),
           text("以观察、理解和行动构建体验路径，使分析结果保持可解释性，并明确区分线索与确定结论。", "The experience follows observation, interpretation and action, keeping insights explainable and distinguishing cues from firm conclusions."),
-          text("以 Figma 与 AI 辅助设计推进界面探索。当前展板为占位封面，完整案例可查看现有 App 设计页面。", "Figma and AI-assisted design support interface exploration. This panel uses placeholder artwork; the full case presents the existing app designs."),
+          text("用 Figma 完成界面设计，再用 25 秒短片串起 Momo 的一次情绪观察、照护建议和长期记录。", "I designed the screens in Figma. The 25-second film follows Momo from a single observation to a care suggestion and an ongoing mood journal."),
         ),
       },
       {
@@ -249,17 +250,17 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "interface-rhythm", shelf: "video", code: "03.04",
-        title: text("界面节奏", "Interface Rhythm"),
-        subtitle: text("交互叙事 / 概念预览", "Interaction narrative / Concept preview"),
-        year: "2026", role: text("影像预留 / 待补充", "Film placeholder / To be documented"),
-        tools: ["Figma", "Motion study"],
-        summary: text("影像概念预览：将一次操作拆成预期、动作与反馈，探索界面运动如何表达因果。当前未接入视频。", "Film concept preview: expectation, action and response reveal how interface motion communicates cause and effect. No video is attached."),
-        cover: null, videoUrl: null, duration: "00:54",
+        id: "pawmind-film", shelf: "video", code: "03.04",
+        title: text("爪语通 · PawMind", "PawMind"),
+        subtitle: text("AI 宠物情绪洞察 · UI 动效短片", "Pet emotion insights · UI motion film"),
+        year: "2026", role: text("界面动效 / 角色动画", "UI motion / Character animation"),
+        tools: ["Remotion", "React", "SVG"],
+        summary: text("Momo 压低耳朵，短促地叫了几声。镜头跟着这些细微动作进入爪语通，看看它如何解释判断、给出照护建议。", "Momo’s ears flatten. A few short meows follow. The film follows these cues into PawMind to show how the app explains its reading and suggests a way to help."),
+        cover: pawmindFilm.poster, videoUrl: pawmindFilm.videoUrl, duration: pawmindFilm.duration, caseHref: pawmindFilm.caseHref,
         accordions: accordions(
-          text("操作反馈既有时间长度，也有信息顺序，二者共同影响对系统状态的理解。", "Feedback has both duration and information order, which together influence how system state is understood."),
-          text("以简单界面构件串联输入、过渡与结果，让每一次运动都对应状态变化。", "Simple interface elements connect input, transition and outcome, giving each movement a state-related purpose."),
-          text("预留动效曲线、交互分镜与原型录屏。示例时长用于预览排版。", "Reserved for easing studies, interaction storyboards and prototype recordings. The sample duration supports the preview layout."),
+          text("当屏幕显示「可能感到焦虑」时，主人能看到这个判断的依据吗？", "When PawMind suggests Momo might be anxious, can the owner see why?"),
+          text("取景框标出耳朵、姿态和叫声。界面显示可信度，再建议降低周围噪音。Momo 慢慢竖起耳朵，闭上眼睛。", "The viewfinder highlights ear position, posture and sound. A confidence score appears, followed by a suggestion to reduce the noise. Momo’s ears lift and eyes gently close."),
+          text("用 SVG 绘制 Momo，在 Remotion 中同步角色动作与界面反馈。成片 25 秒，1080p，30 fps。", "Momo is drawn in SVG. Remotion synchronizes each movement with the interface. 25 seconds at 1080p and 30 fps."),
         ),
       },
       {
@@ -285,6 +286,6 @@ export function getShelf(id: ShelfId): CatalogShelf {
   return SHELVES.find(shelf => shelf.id === id)!;
 }
 export function getItem(id: string): CatalogItem | undefined {
-  const key = id === "material-dialogue" ? "bioflow-system" : id;
+  const key = id === "material-dialogue" ? "bioflow-system" : id === "interface-rhythm" ? "pawmind-film" : id;
   return ITEMS.find(item => item.id === key);
 }
