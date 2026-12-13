@@ -1,0 +1,151 @@
+/* The same studio lights are visible through every translucent surface. */
+@property --shine {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 38%;
+}
+.console:not([data-mode="stopped"]) {
+  --secondary: #394c62;
+  --ink: #111a28;
+  --rule: #1d3e631f;
+  --shine: 38%;
+  transition: --shine .86s var(--ease);
+  --radius-glass: clamp(29px,2.55vw,47px);
+  background: #d9e5f1 url('./assets/studio.svg') center / 100% 100% no-repeat;
+}
+.console:not([data-mode="stopped"]) .scene { background: none }
+.console:not([data-mode="stopped"]) .scene::after { background: none }
+.console:not([data-mode="stopped"]) .portrait {
+  filter: saturate(1.24);
+  mask-image: linear-gradient(#000 75%,transparent 81%);
+}
+.console:not([data-mode="stopped"]) .portrait.feathered {
+  mask-image: radial-gradient(ellipse 49% 79% at 50% 47%, #000 56%, transparent 100%),linear-gradient(#000 75%,transparent 81%);
+  mask-composite: intersect;
+}
+.console:not([data-mode="stopped"]) .portrait img { filter: contrast(1.04) }
+.console:not([data-mode="stopped"]) .portrait::after {
+  content: ""; position: absolute; inset: 0; mix-blend-mode: screen;
+  background: linear-gradient(113deg,#97ceff28,transparent 34% 52%,#75baf51f 68%,transparent 80%);
+}
+header {
+  background: linear-gradient(112deg,#ffffff30,#ffffff4a 52%,#ffffff1a);
+  backdrop-filter: blur(21px) saturate(123%);
+  border-color: #ffffff92;
+  box-shadow: 0 1px 0 #38517110, inset 0 -2px 3px #ffffff1f;
+}
+.stage-grid svg { filter: drop-shadow(0 1px 0 white) }
+.glass,.dock,.round,.controls .physical,.diagnostic-body,.drawer {
+  --reflection: 13%;
+  position: relative;
+  background:
+    radial-gradient(ellipse 92% 65% at var(--reflection) -20%,#ffffffe0,transparent 76%),
+    linear-gradient(141deg,#ffffff42 13%,#e6f5ff1a 51%,#ffffff50);
+  backdrop-filter: blur(24px) saturate(136%);
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 1px #ffffffed, inset 1px 0 2px #ffffffc4,
+    inset -1px -1px 2px #fff9, inset 0 -4px 7px #f5fbff8c,
+    inset 0 0 19px #d4ebff5c, inset 0 0 1px 2px #84acd554,
+    0 1px 1px #39557c1a, 0 8px 16px -6px #37547726,
+    0 24px 52px -13px #2948712b;
+}
+.glass { border-radius: var(--radius-glass) }
+.glass::before,.dock::before,.round::before,.controls .physical::before,.diagnostic-body::before,.drawer::before {
+  content: ""; position: absolute; inset: -1px; pointer-events: none;
+  border-radius: inherit; padding: 1.6px;
+  background: linear-gradient(132deg, #fff 3%,#ffffffcc 17%,#e8f4ff57 29%,#fff 41%,#8fadce59 56%,#ffffff6b 65%,#fff 85%,#eefbff7a);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.glass::after,.dock::after {
+  content: ""; position: absolute; inset: 3px; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 3px 4px -3px white,inset 0 -3px 5px -3px white,0 0 1px #ffffff6e;
+  background: radial-gradient(ellipse 30% 2% at var(--shine) 0,#fff,transparent),
+    radial-gradient(ellipse 29% 2% at calc(100% - var(--shine)) 100%,#ffffffea,transparent),
+    linear-gradient(128deg, transparent calc(var(--shine) * .37 - 13%), #fff3 calc(var(--shine) * .37 + 5%), transparent calc(var(--shine) * .37 + 25%));
+}
+.glass::after {
+  box-shadow: inset 0 4px 5px -4px #fff, inset -1px -4px 7px -5px white,
+    inset -1px 1px 2px #b6d1ef38, 0 0 1px #ffffff6e;
+}
+.glass > * { position: relative; z-index: 1 }
+.vitals {
+  background-color: #ffffff29;
+  text-shadow: 0 1px 0 #fff5;
+}
+.vitals > :not(:last-child) { box-shadow: 0 1px #ffffff80 }
+.metric-label { color: #31465b }
+.number { font-weight: 470 }
+.number span,.battery { color: var(--secondary) }
+.cells i { background-color: #94a8bd8a }
+.cells i.charged { background: linear-gradient(#2780d5,#57b4ff); box-shadow: 0 0 4px #6ebdff6b }
+.curve { color: #297fd2; filter: drop-shadow(0 1px 1px #ffffff9c) }
+.perimeter { --reflection: 86%; background-color: #ebf7ff29 }
+.ok { color: #146753 }
+.ok i,.online i { background: #0bac87; box-shadow: 0 0 0 3px #46dec125,0 0 8px #54edde8c }
+.radar {
+  border-radius: 100%;
+  background: radial-gradient(circle closest-side,#cfe9ff54,#b2d6ff69 70%,#8bb7da38 82%,#ffffff59 83%,transparent 84%);
+  filter: drop-shadow(0 1px 0 #ffffff68);
+}
+.radar::before {
+  position: absolute; content: ""; inset: 8.36%; border-radius: 50%;
+  box-shadow: inset 0 7px 16px #3f6e9a38,inset 0 -4px 14px #fffc,0 -1.5px 1px #5e88ac36, 0 2px 3px #ffffffa8;
+}
+.radar::after {
+  position: absolute; content: ""; inset: 9%; border-radius: 50%;
+  background: radial-gradient(ellipse 96% 72% at 23% -8%,#ffffffc7, #ffffff2b 68%,transparent 69%),
+    linear-gradient(149deg,#ffffffa1,transparent 35%,transparent 69%,#fff6);
+}
+.radar svg { filter: saturate(1.35) }
+.sweep {
+  background: conic-gradient(from 51deg, transparent 0 286deg,#b1d7fa33 308deg,#3fa9ff77 343deg,#2395ffad 359deg,#268df4 360deg);
+}
+.round,.controls .physical {
+  background: linear-gradient(159deg,#ffffff91,#f5fbff3b 48%,#f2faff7a);
+  backdrop-filter: blur(24px) saturate(125%);
+  box-shadow: inset 0 1.5px 1px #fff, inset .5px 0 2px #fffb, inset -1px -2px 3px #ffffffab,
+    inset 0 -5px 7px #7798b337, inset 0 0 1px 2px #729dca30,
+    0 1px 2px #243c6126, 0 5px 10px #18375e12, 0 10px 22px -11px #284a7380;
+}
+.controls .physical { border-radius: 1.4em }
+.round:hover,.controls .physical:not(.e-stop):hover {
+  background-color: #ffffff66;
+  box-shadow: inset 0 1px 2px white, inset 0 -2px 5px white, 0 8px 18px #314e7526;
+}
+.controls .physical.e-stop {
+  background: radial-gradient(ellipse 85% 89% at 15% -25%, #ffede3b5,transparent 76%),
+    linear-gradient(175deg,#ff8271a6,#fa4334ba 55%,#f32720a3), #f640307e;
+  box-shadow: inset 0 2px 3px #ffc5b2b8,inset 1px 0 2px #ffe9d7a1,inset -1px 0 2px #ffe0d084,
+    inset 0 -4px 6px #ae261c66, inset 0 -2px 3px #ffb9a1aa,0 2px 3px #823b3930,0 10px 22px -5px #d7403c52;
+  text-shadow: 0 1px 2px #8f1a1788;
+}
+.controls .e-stop:hover { filter: saturate(1.15) brightness(1.06) }
+.controls .e-stop::before { background: linear-gradient(150deg,#fffb,#ffffff17 39%,#ffded45c 63%,#ffc1b2ae 78%,#af443862) }
+.controls .physical:active:not(:disabled),.round:active { box-shadow: inset 0 3px 8px #172f5a30, inset 0 -2px 5px #fff9,0 0 6px #2e3d511c }
+.show-pins,footer .guide { color: #27394c; text-shadow: 0 1px 1px #fffa }
+.switch { border: 1px solid #ffffffe0; box-sizing: content-box; box-shadow: inset 0 2px 3px #35466461, 0 1px 2px #fff8 }
+.switch:after { background: linear-gradient(#fff,#dee4eb); box-shadow: inset 0 0 1px #fffffff7,0 1px 3px #16213368 }
+[aria-checked="true"] .switch { background: linear-gradient(#151c27,#37485c) }
+.dock {
+  position: absolute;
+  background: radial-gradient(ellipse 55% 69% at 47% 0%,#ffffff9e,transparent),
+     linear-gradient(131deg,#fff9,#dceefc52 37%,#edf8ff78 73%,#ffffffa3);
+  backdrop-filter: blur(28px) saturate(150%);
+  box-shadow: inset 0 2px 3px #ffffffe0,inset 1px 0 2px white,inset 0 -2px 3px #fff,
+    inset 0 -7px 11px #f6fcff68,inset 0 0 10px #38659532, 0 4px 7px #1943730f,
+    0 15px 28px -9px #1d335644,0 20px 48px -12px #2c466e32;
+}
+.dock button { color: #223449 }
+.selection {
+  background:
+    radial-gradient(ellipse 66% 48% at 37% 0,#ffffff4d,transparent),
+    linear-gradient(160deg,#555f6c 4%,#172130 55%,#293b52);
+  box-shadow: inset 0 2px 2px #ffffff80,inset 0 -2px 4px #88a9c975,inset 0 -6px 12px #090d1880,
+    0 1px 2px #2337536e,0 5px 12px -1px #192a4652;
+}
+.drawer,.diagnostic-body {
+  background-color: #f2f8ffbd; backdrop-filter: blur(32px) saturate(118%);
+}
+.drawer { position: absolute }

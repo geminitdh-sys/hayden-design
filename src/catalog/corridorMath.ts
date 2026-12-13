@@ -83,13 +83,15 @@ export function interpolatePose(from: Pose, to: Pose, progress: number, intro = 
   return { th: mix(from.th, to.th, travel), r: mix(from.r, to.r, body), yaw: mix(from.yaw, to.yaw, turn), y: mix(from.y, to.y, body), pitch: mix(from.pitch, to.pitch, body) };
 }
 
-/** Five unique works per 120-degree shelf. Ten uniform inner slots naturally
- * allocate 3 / 4 / 3 slots to the sectors; use only their first and last slots.
- */
+// Occupied slots in walking order. Empty slots leave breathing room between works.
+const wallSlots: [WallSide, number][][] = [
+  [["outer", 0], ["inner", 0], ["inner", 1], ["outer", 2], ["inner", 2], ["outer", 4]],
+  [["outer", 5], ["inner", 4], ["outer", 8], ["inner", 6]],
+  [["outer", 10], ["inner", 8], ["outer", 14]],
+];
+
 export function itemPlacement(shelfIndex: number, itemIndex: number): { angle: number; side: WallSide } {
-  if (itemIndex < 3) return { angle: -(shelfIndex * 5 + itemIndex * 2 + .5) * TAU / OUTER_SLOTS, side: "outer" };
-  const slots = Array.from({ length: INNER_SLOTS }, (_, slot) => slot)
-    .filter(slot => Math.floor((slot + .5) * TAU / INNER_SLOTS / SHELF_ARC) === shelfIndex);
-  const slot = itemIndex === 3 ? slots[0] : slots[slots.length - 1];
-  return { angle: -(slot + .5) * TAU / INNER_SLOTS, side: "inner" };
+  const [side, slot] = wallSlots[shelfIndex][itemIndex];
+  const slots = side === "outer" ? OUTER_SLOTS : INNER_SLOTS;
+  return { side, angle: -(slot + .5) * TAU / slots };
 }

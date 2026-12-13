@@ -1,0 +1,139 @@
+/* The small bezel is seen obliquely. The light travels along a stationary
+   ellipse so its projected shape never rotates away from the housing. */
+.console {
+  --linear: cubic-bezier(.33333,.33333,.66667,.66667);
+  --led: #85ccff;
+  --glint: #effaff;
+  --bloom: #268dff;
+  --dock-ease: cubic-bezier(.23,.72,.2,1);
+}
+.console[data-mode="listening"] { --led: #ffb31e; --glint: #fff5ad; --bloom: #ff9100 }
+.console[data-mode="executing"] { --led: #29edff; --glint: #edffff; --bloom: #00bcf7 }
+.console[data-mode="instability"] { --led: #ff214a; --glint: #ffb7b3; --bloom: #ff003c }
+.console[data-mode="charging"] { --led: #bbf9ff; --glint: #fff; --bloom: #4adfff }
+.console[data-mode="paused"] { --led: #adbcca; --glint: #eef3ff; --bloom: #6a89a5 }
+.temple-led {
+  position: absolute; display: block; overflow: visible; isolation: isolate;
+  color: var(--led);
+  filter: drop-shadow(0 0 .31cqw var(--bloom)) drop-shadow(0 0 .69cqw var(--bloom));
+  transition: color .28s var(--ease), filter .3s var(--ease);
+}
+.temple-led ellipse { transition: opacity .28s var(--ease), stroke .25s var(--ease) }
+.led-track { stroke: #15253b; opacity: .44 }
+.led-base { stroke: currentColor; opacity: .57 }
+.led-beam { stroke: currentColor }
+.led-specular { stroke: var(--glint) }
+[data-mode="standby"] .temple-led { animation: ice-idle 4.25s var(--breathe) alternate infinite }
+@keyframes ice-idle { from { opacity: .8 } to { opacity: 1 } }
+[data-mode="listening"] .led-base { opacity: .14 }
+[data-mode="listening"] :is(.led-beam,.led-specular) {
+  stroke-dasharray: 28 11 16 10 7 9 10 9;
+  animation: search 1.05s var(--linear) infinite;
+}
+@keyframes search { to { stroke-dashoffset: -100 } }
+[data-mode="executing"] .led-base { opacity: .87 }
+[data-mode="executing"] :is(.led-beam,.led-specular) {
+  stroke-dasharray: 23 77; animation: search 2.4s var(--linear) infinite;
+}
+[data-mode="executing"] .led-beam { stroke: #9ffaff; stroke-width: 3.8 }
+[data-mode="instability"] .temple-led {
+  animation: amber-turn .52s var(--ease) both, alert-pulse 1.87s var(--breathe) .52s infinite;
+}
+[data-mode="instability"] :is(.led-specular,.led-beam) {
+  animation: urgent-spin .52s var(--linear) both;
+}
+@keyframes amber-turn {
+  0%,72% { color: #ffba0c; filter: drop-shadow(0 0 .33cqw #ffbe36) drop-shadow(0 0 .8cqw #f79004) }
+  100% { color: var(--led); filter: drop-shadow(0 0 .35cqw var(--bloom)) drop-shadow(0 0 .86cqw var(--bloom)) }
+}
+@keyframes urgent-spin {
+  0% { stroke-dasharray: 24 10 12 10 33 11; stroke-dashoffset: 0; stroke: #ffdf7b }
+  87% { stroke-dasharray: 24 10 12 10 33 11; stroke-dashoffset: -148; stroke: #ffb02a }
+  100% { stroke-dasharray: 32 0 24 0 44 0; stroke-dashoffset: -170 }
+}
+@keyframes alert-pulse {
+  0%, 14%, 29%, 61%, 76%, 100% { opacity: 1 }
+  8%, 25%, 53%, 70%, 93% { opacity: .54 }
+  41%, 84% { opacity: .86 }
+}
+[data-mode="charging"] .temple-led { animation: recharge-glow 4s var(--breathe) infinite alternate }
+@keyframes recharge-glow { from { opacity: .57; color: #8be9f6 } to { opacity: 1; color: #f3ffff } }
+.scene:has([data-pin="head"]:is(:hover,:focus-visible,[aria-expanded="true"])) .temple-led {
+  filter: drop-shadow(0 0 .44cqw var(--bloom)) drop-shadow(0 0 1.22cqw var(--bloom));
+}
+.status-light {
+  width: 1.03em; height: 1.03em; border: 2px solid var(--tone); background: #fff4;
+  box-shadow: inset 0 0 4px var(--led),0 0 0 3px #ffffff61,0 0 9px var(--led);
+}
+[data-mode="listening"] .status-light { border-color: #ed9800; border-style: dashed; animation: sweep 2s var(--linear) infinite }
+[data-mode="executing"] .status-light { border-color: #079fcd }
+[data-mode="charging"] .status-light { border-color: #0f90a7 }
+[data-mode="instability"] .status-light { animation: none }
+.decision,.eta,.coolant { display: grid; font-size: .85em; color: var(--secondary); text-align: right; gap: .22em }
+.decision { grid-template-columns: auto auto; align-items: center; gap: .22em .44em }
+.decision b,.eta b { font-weight: 550; font-size: 1.19em; color: #205d94; grid-column: 1 / -1 }
+.decision svg { width: 1em; height: 1em; stroke-width: 2; color: #208dec; fill: #50aeff30 }
+.eta span,.coolant span { display: flex; justify-content: flex-end; align-items: center; gap: .46em }
+.eta b,.coolant span { color: #087688 }
+.eta svg { width: 1.14em; height: 1.14em }
+.coolant { gap: .68em; width: 41% }
+.coolant i { width: .5em; height: .5em; background: #0ca897; border-radius: 50%; box-shadow: 0 0 0 3px #4cccb12b }
+.coolant meter { width: 100%; height: .42em; border: none; background: #bed7e7; border-radius: 1em; appearance: none }
+.coolant meter::-webkit-meter-bar { background: none; border: none }
+.coolant meter::-webkit-meter-optimum-value { background: linear-gradient(90deg,#19a1b7,#36d2c6); border-radius: 1em }
+.coolant meter::-moz-meter-bar { background: #0ab7b3 }
+.power-curve { width: 45%; color: #008caa; overflow: visible }
+.charging-metrics .number { font-size: 1.89em }
+.signal-key { list-style: none; padding: 0; margin: 1em 0 }
+.signal-key li { gap: .75em; color: var(--secondary); font-size: 13px; padding: .5em 0 }
+.signal-key strong { font-weight: 520; width: 6em; color: var(--ink) }
+.signal-key i { width: 1em; height: 1em; border: 2px solid #559bea; border-radius: 50%; box-shadow: 0 0 5px #72b9ff73 }
+.signal-key .listening { border: 2px dashed #ef9d0f }
+.signal-key .executing { border-color: #03b6df }
+.signal-key .instability { border-color: #dc2240 }
+.signal-key .charging { border-color: #58c9d6; background: white }
+
+/* A single local disturbance, then a stable, readable diagnosis. */
+.console[data-mode="instability"] :is(.online,.ok,.radius strong,.perimeter h2 > svg) { color: #b11735 }
+.console[data-mode="instability"] :is(.online,.ok) i { background: #f12d51; box-shadow: 0 0 0 3px #fb466024,0 0 9px #ff2a4c66 }
+.online,.ok,.online i,.ok i,.perimeter,.radar,.glass,.radius strong {
+  transition: color .42s var(--ease), background-color .54s var(--ease), box-shadow .42s var(--ease);
+}
+[data-mode="instability"] .perimeter { background-color: #ffedf145 }
+[data-mode="instability"] .radar {
+  background: radial-gradient(circle closest-side,#ffd8e24d,#ffadbe45 70%,#db79872e 82%,#fffbf9ad 83%,transparent 84%);
+}
+[data-mode="instability"] .radar::before { box-shadow: inset 0 6px 20px #bd516431,inset 0 -4px 15px white,0 2px 3px #fff9 }
+[data-mode="instability"] .radar svg { filter: none }
+[data-mode="instability"] .sweep {
+  background: conic-gradient(from 0deg, #ff344c00, #ee244d52 20deg, #d7133d91 23deg, transparent 24deg);
+  animation: none;
+}
+[data-mode="instability"] .controls .intervene { background-color: #fffe; color: #a51931 }
+[data-mode="instability"] .selection { background: linear-gradient(165deg,#873044,#471725); box-shadow: inset 0 1px 3px #fff8,0 3px 8px #80203e36 }
+[data-mode="instability"] h1 {
+  position: relative;
+  animation: separate 1.36s cubic-bezier(.66,.04,.29,.95) .07s both;
+}
+.fracture {
+  position: absolute; left: -3%; top: -7%; width: 102%; height: 120%; stroke-width: .8;
+  stroke: #df254d; opacity: 0; pointer-events: none; animation: fracture 1.4s var(--ease) both;
+}
+@keyframes separate {
+  0%,15%,26%,56%,73%,100% { text-shadow: none; transform: translateX(0) }
+  11%,30%,52% { text-shadow: 2px 0 #e83752a8,-2px 1px #44d3efb5; transform: translateX(1.1px) }
+  36%,65% { text-shadow: -1px 0 #df416575,1.5px 0 #40cef196; transform: translateX(-.85px) }
+}
+@keyframes fracture {
+  0%,28%,61%,100% { opacity: 0; stroke-dashoffset: 84; stroke-dasharray: 95 15 }
+  22%,36% { opacity: .56; stroke-dashoffset: 0 }
+  46%,76% { opacity: .24; stroke-dashoffset: -42 }
+}
+.vitals.conflict { background-color: #fff4f496; grid-template-rows: 1fr 1fr; padding-block: .12em }
+.conflict-stats { display: grid; align-content: center; gap: .62em }
+.conflict-tag { display: flex; gap: .5em; align-items: center; color: #b81c37; font-size: 1.02em; font-weight: 580 }
+.stability { display: flex; align-items: baseline; justify-content: space-between; color: #614750; font-size: .95em }
+.stability b { font-size: 1.86em; line-height: 1; font-weight: 540; color: #b81c37; letter-spacing: -.04em }
+.stability-meter { height: .68em; display: flex; gap: 1.1%; transform: skew(-16deg) }
+.stability-meter i { border-radius: 1px; flex: 1; background: #55444e21 }
+.stability-meter .lit { background: linear-gradient(#ec7587,#db4358) }

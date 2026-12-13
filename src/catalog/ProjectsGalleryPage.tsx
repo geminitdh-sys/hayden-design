@@ -4,7 +4,7 @@ import { useReducedMotion } from "motion/react";
 import Navbar from "../components/Navbar";
 import { useLanguage } from "../context/LanguageContext";
 import { assetUrl } from "../lib/assetUrl";
-import { SHELVES, getItem, getShelf, localized, type CatalogItem, type ShelfId } from "./data";
+import { ITEMS, SHELVES, getItem, getShelf, localized, type CatalogItem, type ShelfId } from "./data";
 import { getArtworkDataUrl } from "./artwork";
 import { CatalogDetail, CatalogList } from "./CatalogPanels";
 import type { CorridorHandle } from "./CorridorScene";
@@ -216,7 +216,7 @@ export default function ProjectsGalleryPage({ embedded = false }: { embedded?: b
       </main>
 
       {galleryActive && <div className="catalog-gui" data-focused={!!focused}>
-        <div className="catalog-topline"><span>HAYDEN / SELECTED WORKS</span><span>15 {en ? "STUDIES" : "项探索"} · 03 {en ? "SHELVES" : "个展架"}</span></div>
+        <div className="catalog-topline"><span>HAYDEN / SELECTED WORKS</span><span>{ITEMS.length} {en ? "STUDIES" : "项探索"} · {String(SHELVES.length).padStart(2, "0")} {en ? "SHELVES" : "个展架"}</span></div>
         <nav className="catalog-shelf-switcher" aria-label={en ? "Jump to a shelf" : "快速切换展架"}>
           {SHELVES.map(currentShelf => <button key={currentShelf.id} type="button" aria-pressed={shelfId === currentShelf.id} onClick={() => jumpShelf(currentShelf.id)}>
             <span>{String(currentShelf.index).padStart(2, "0")}</span>{localized(currentShelf.title, language)}

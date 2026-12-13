@@ -53,14 +53,29 @@ const accordions = (background: Localized, solution: Localized, output: Localize
   { id: "output", title: text("工具与产出", "Tools & outcomes"), body: output },
 ];
 
-/** Three independent shelves, five unique projects each. Replace media URLs in place. */
+/** Catalog order also determines the order of stops along the gallery walk. */
 export const SHELVES: CatalogShelf[] = [
   {
     id: "uiux", index: 1, title: text("UI/UX 设计", "UI & UX"), kicker: "UI & UX",
     accent: "#0D8A4B", width: 3.10, height: 1.94,
     items: [
       {
-        id: "conning-display", shelf: "uiux", code: "01.01",
+        id: "silicolife", shelf: "uiux", code: "01.01",
+        title: text("Silicolife SL-01", "Silicolife SL-01"),
+        subtitle: text("人形机器人交互控制台", "Humanoid robot dashboard"),
+        year: "2026", role: text("人机交互设计 / 前端开发", "Interaction design / Front-end development"),
+        tools: ["React", "SVG", "CSS"],
+        summary: text("机器人听见我了吗？为什么突然停下？切换五种模拟状态，观察 SL-01 如何用太阳穴光环、面罩波形和一句话解释自己的下一步。", "Did it hear me? Why did it stop? Explore five simulated states and see how SL-01 explains its next move through a temple light, a visor waveform and a short message."),
+        cover: "/silicolife/cover.webp", videoUrl: null, duration: null, caseHref: "/projects/silicolife/",
+        exhibitLink: text("体验机器人控制台", "Open the dashboard"),
+        accordions: accordions(
+          text("人与机器人共用一张工作台时，需要随时看出它在听、在动，还是在等人帮忙。", "When people share a workbench with a robot, they need to tell at a glance whether it is listening, moving or waiting for help."),
+          text("聆听时，琥珀色光环随面罩声波一起亮起。指令与安全距离冲突时，光环转红，控制台说明暂停原因，并提供人工介入和安全归位两种选择。", "An amber ring and a waveform signal listening. If a command conflicts with the safety distance, the ring turns red. The dashboard explains the pause and offers a choice between intervening and returning to a safe pose."),
+          text("以一张机器人照片为底图，用 SVG 与 CSS 叠加灯光、充能舱和四处诊断热区。所有读数与控制均为浏览器内模拟。", "SVG and CSS add lighting, a charging alcove and four diagnostic hotspots to a single robot photograph. All readings and controls are simulated in the browser."),
+        ),
+      },
+      {
+        id: "conning-display", shelf: "uiux", code: "01.02",
         title: text("船舶驾控台", "Conning Display"),
         subtitle: text("用视觉注意力组织航行信息", "Navigation shaped by visual attention"),
         year: "2026", role: text("HMI 设计 / 人因研究", "HMI design / Human factors research"),
@@ -74,7 +89,7 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "pawmind", shelf: "uiux", code: "01.02",
+        id: "pawmind", shelf: "uiux", code: "01.03",
         title: text("爪语通", "PawMind"),
         subtitle: text("看懂它没说的情绪", "Understand what they cannot say"),
         year: "2026", role: text("UI/UX 设计 / 产品设计", "UI/UX design / Product design"),
@@ -88,7 +103,7 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "haier", shelf: "uiux", code: "01.03",
+        id: "haier", shelf: "uiux", code: "01.04",
         title: text("超越屏幕", "Beyond the Screen"),
         subtitle: text("海尔厨电的具身交互探索", "Embodied interaction for Haier appliances"),
         year: "2026", role: text("交互设计 / 产品体验设计", "Interaction design / Product experience"),
@@ -102,7 +117,7 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "porsche", shelf: "uiux", code: "01.04",
+        id: "porsche", shelf: "uiux", code: "01.05",
         title: text("Porsche 911 GT3", "Porsche 911 GT3"),
         subtitle: text("3D 交互式选配器", "Interactive 3D configurator"),
         year: "2026", role: text("交互设计 / 三维动效", "Interaction design / 3D motion"),
@@ -123,7 +138,7 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "soma", shelf: "uiux", code: "01.05",
+        id: "soma", shelf: "uiux", code: "01.06",
         title: text("SOMA · 空间智能住宅", "SOMA · Spatial Home"),
         subtitle: text("让湖风吹进客厅", "Let the lake breeze in"),
         year: "2026", role: text("空间交互设计 / 3D 原型", "Spatial interaction design / 3D prototyping"),
@@ -173,21 +188,7 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "tactile-dial", shelf: "product", code: "02.03",
-        title: text("触觉旋钮", "Tactile Dial"),
-        subtitle: text("手边控制器的概念预览", "A physical controller concept"),
-        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
-        tools: ["Rhino", "Prototyping"],
-        summary: text("概念预览：研究旋转、按压与触觉阻尼如何形成可理解的控制关系，连接数字状态与手部动作。", "Concept preview: exploring how rotation, pressing and tactile resistance connect digital state to hand movement."),
-        cover: null, videoUrl: null, duration: null,
-        accordions: accordions(
-          text("屏幕中的连续参数需要与手部操作建立稳定、容易理解的对应关系。", "Continuous on-screen parameters need a clear and consistent relationship with physical input."),
-          text("用形态、刻度与反馈节奏提示操作方向，设想一种可在不同任务中复用的旋钮控制器。", "Form, markings and feedback rhythm suggest input direction in a dial concept that can serve different tasks."),
-          text("此条目预留形态推演、三维模型与原型测试记录。图中尺寸标线为视觉示意。", "Reserved for form exploration, 3D models and prototype-testing records. Dimension marks are illustrative."),
-        ),
-      },
-      {
-        id: "aeris", shelf: "product", code: "02.04",
+        id: "aeris", shelf: "product", code: "02.03",
         title: text("Aeris One · VR 头显", "Aeris One · VR Headset"),
         subtitle: text("用光波导呈现注意力变化", "Visualizing attention through optical waveguides"),
         year: "2026", role: text("产品设计 / 交互开发", "Product design / Creative development"),
@@ -202,7 +203,7 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "lumina", shelf: "product", code: "02.05",
+        id: "lumina", shelf: "product", code: "02.04",
         title: text("LUMINA · 光之雕塑", "LUMINA · Light Sculptures"),
         subtitle: text("三盏仿生灯具的交互展厅", "Three sculptural lamps in an interactive gallery"),
         year: "2026", role: text("灯具设计 / 交互开发", "Lighting design / Creative development"),
@@ -223,35 +224,7 @@ export const SHELVES: CatalogShelf[] = [
     accent: "#1B6B8A", width: 3.20, height: 1.80,
     items: [
       {
-        id: "attention-in-motion", shelf: "video", code: "03.01",
-        title: text("注意力的形状", "The Shape of Attention"),
-        subtitle: text("研究影像 / 概念预览", "Research film / Concept preview"),
-        year: "2026", role: text("影像预留 / 待补充", "Film placeholder / To be documented"),
-        tools: ["Motion study", "Storyboarding"],
-        summary: text("影像概念预览：用粒子、停留与路径讲述注意力如何在画面中移动。当前未接入视频，时长为版式示意。", "Film concept preview: particles, dwell and paths describe attention moving through a frame. No video is attached; the duration is illustrative."),
-        cover: null, videoUrl: null, duration: "00:42",
-        accordions: accordions(
-          text("探索如何把抽象的注意力概念转译为容易感知的时间与运动。", "Exploring how abstract attention concepts can become perceptible through time and movement."),
-          text("以停留、跳转和重组形成视觉段落，保留静默与留白的节奏。", "Dwell, jumps and reorganization form visual sequences, leaving room for silence and negative space."),
-          text("预留脚本、分镜、实验片段与成片。上传 videoUrl 后即可在案例页播放。", "Reserved for scripts, storyboards, experiments and a final film. Adding videoUrl enables playback on the case page."),
-        ),
-      },
-      {
-        id: "signal-studies", shelf: "video", code: "03.02",
-        title: text("信号练习", "Signal Studies"),
-        subtitle: text("动态图形 / 概念预览", "Motion graphics / Concept preview"),
-        year: "2026", role: text("影像预留 / 待补充", "Film placeholder / To be documented"),
-        tools: ["Motion study", "Sound sketch"],
-        summary: text("影像概念预览：以波形和节拍构建克制的视听关系，观察信息由噪声变得清晰的过程。当前未接入视频。", "Film concept preview: restrained audiovisual relationships built from waveforms and rhythm, tracing information emerging from noise. No video is attached."),
-        cover: null, videoUrl: null, duration: "01:06",
-        accordions: accordions(
-          text("把日常界面中的信号、等待与响应作为动态创作的起点。", "Signals, waiting and responses in everyday interfaces form the starting point for motion exploration."),
-          text("通过密度、频率与对齐建立连续段落，让亮点承担视觉转场的作用。", "Density, frequency and alignment create sequences, with light accents carrying transitions."),
-          text("预留动态图形测试、声音草图和输出版本；时长是占位封面的示例标记。", "Reserved for motion tests, sound sketches and exported versions. The duration is a placeholder label."),
-        ),
-      },
-      {
-        id: "bioflow-system", shelf: "video", code: "03.03",
+        id: "bioflow-system", shelf: "video", code: "03.01",
         title: text("BIOFLOW SYSTEM", "BIOFLOW SYSTEM"),
         subtitle: text("CTC 检测设备 · 3D 产品短片", "CTC detection device · 3D product film"),
         year: "2026", role: text("产品设计 / 三维动效", "Product design / 3D motion"),
@@ -265,7 +238,7 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "pawmind-film", shelf: "video", code: "03.04",
+        id: "pawmind-film", shelf: "video", code: "03.02",
         title: text("爪语通 · PawMind", "PawMind"),
         subtitle: text("AI 宠物情绪洞察 · UI 动效短片", "Pet emotion insights · UI motion film"),
         year: "2026", role: text("界面动效 / 角色动画", "UI motion / Character animation"),
@@ -279,7 +252,7 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "ambient-cooling", shelf: "video", code: "03.05",
+        id: "ambient-cooling", shelf: "video", code: "03.03",
         title: text("隐于空间", "Ambient Cooling"),
         subtitle: text("冰箱门板的距离感知交互", "A proximity-sensitive refrigerator interface"),
         year: "2026", role: text("交互设计 / 三维动效", "Interaction design / 3D motion"),

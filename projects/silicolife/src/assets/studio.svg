@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ambient" x1="0" y1="0" x2="1" y2=".85">
+      <stop stop-color="#d8e2ec"/><stop offset=".33" stop-color="#edf2f6"/>
+      <stop offset=".65" stop-color="#c7d7e9"/><stop offset="1" stop-color="#9cb7d2"/>
+    </linearGradient>
+    <radialGradient id="key" cx="46%" cy="41%" r="54%">
+      <stop stop-color="white"/><stop offset=".56" stop-color="#fbfdff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#f1f5fb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".18" y1="0" x2=".83" y2="1">
+      <stop stop-color="#ccdaee"/><stop offset=".4" stop-color="#a7bfdf"/>
+      <stop offset=".62" stop-color="#c7e0f7"/><stop offset=".85" stop-color="#ffffff" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ebf1fa" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wash" x1=".12" y1=".38" x2=".76" y2=".57">
+      <stop stop-color="#90afd0"/><stop offset=".45" stop-color="#b8cde4"/>
+      <stop offset="1" stop-color="#d9e4f2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="base" x1=".47" y1=".18" x2=".52" y2="1">
+      <stop stop-color="#eef5fc" stop-opacity="0"/><stop offset=".8" stop-color="#829fbe" stop-opacity=".68"/><stop offset="1" stop-color="#a9bfd7"/>
+    </linearGradient>
+    <linearGradient id="lens" x1=".18" y1=".4" x2="1" y2=".7">
+      <stop stop-color="#f7fcff" stop-opacity="0"/><stop offset=".6" stop-color="#b7d6f4" stop-opacity=".78"/>
+      <stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <linearGradient id="specular">
+      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".47" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="wide" x="-65%" y="-90%" width="230%" height="280%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="48"/></filter>
+    <filter id="blur" filterUnits="userSpaceOnUse" x="-90" y="-90" width="1780" height="1180" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="soft" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1680" height="1080" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5"/></filter>
+    <path id="left" d="M-105 344C170 394 398 750 814 946"/>
+    <path id="right" d="M927 1080Q1446 1000 1699 274"/>
+    <path id="top" d="M946 -171Q1120 195 1740 286"/>
+  </defs>
+  <path fill="url(#ambient)" d="M0 0H1600V1000H0Z"/>
+  <ellipse cx="1534" cy="105" rx="439" ry="382" fill="#89add3" filter="url(#wide)" opacity=".74"/>
+  <path fill="url(#rim)" d="M762-170H1712V439C1282 399 976 225 762-170" filter="url(#blur)"/>
+  <path d="M1108-143C1233 233 1498 219 1741 191" stroke="#7f9fc7" stroke-width="185" opacity=".58" fill="none" filter="url(#wide)"/>
+  <use href="#top" stroke="white" fill="none" stroke-width="89" opacity=".48" filter="url(#blur)"/>
+  <use href="#top" stroke="white" fill="none" stroke-width="17" opacity=".82" filter="url(#soft)"/>
+  <path d="M1245-165L1270 345" stroke="white" stroke-width="44" opacity=".58" filter="url(#blur)"/>
+  <path d="M1453-105L1456 397" stroke="#f9ffff" stroke-width="16" opacity=".77" filter="url(#soft)"/>
+  <ellipse cx="462" cy="340" rx="633" ry="346" fill="white" opacity=".45" filter="url(#wide)"/>
+  <path fill="url(#key)" d="M0 0H1600V1000H0Z"/>
+  <path d="M-91 350C224 404 351 716 962 1060H-91Z" fill="url(#wash)" filter="url(#blur)"/>
+  <g fill="none">
+    <use href="#left" stroke="#e9fbff" stroke-width="84" opacity=".68" filter="url(#blur)"/>
+    <use href="#left" stroke="white" stroke-width="16" opacity=".91" filter="url(#soft)"/>
+    <path d="M-50 290C171 310 250 572 692 836" stroke="url(#specular)" stroke-width="2.3" opacity=".91"/>
+    <path d="M-60 559Q199 864 754 1033" stroke="#f5feff" stroke-width="140" opacity=".55" filter="url(#wide)"/>
+    <path d="M-60 638Q165 942 716 1070" stroke="#fafcff" stroke-width="10" opacity=".56" filter="url(#soft)"/>
+    <use href="#right" stroke="#f8fdff" stroke-width="144" opacity=".7" filter="url(#wide)"/>
+    <use href="#right" stroke="#f8fdff" stroke-width="35" opacity=".88" filter="url(#blur)"/>
+    <use href="#right" stroke="white" stroke-width="5" opacity=".95" filter="url(#soft)"/>
+    <path d="M976 1094Q1481 965 1669 380" stroke="url(#specular)" stroke-width="2" opacity=".9"/>
+  </g>
+  <path d="M-70 473H1670V1080H-70Z" fill="url(#base)" opacity=".59"/>
+  <path d="M706 1094Q1194 816 1723 904V1125H706" fill="url(#lens)" filter="url(#blur)"/>
+  <path d="M-40 1026Q485 850 1126 1028" fill="none" stroke="#f8fcff" stroke-width="66" opacity=".55" filter="url(#blur)"/>
+</svg>

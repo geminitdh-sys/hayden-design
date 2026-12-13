@@ -1,0 +1,174 @@
+.compact-copy { display: none }
+@media (min-width: 821px) {
+  .rig { height: min(99.8%, 93vw) }
+  .copy p { font-size: min(clamp(16px, min(1.24vw, 2.28svh), 22px), calc(var(--side) / 16.7)) }
+}
+@media (min-width: 821px) and (max-aspect-ratio: 1) {
+  .rig { top: 50%; translate: 0 -39% }
+  .console { --module: 32vw; --gap: 22px }
+  .left-panel { gap: 30px }
+}
+@media (min-width: 821px) and (max-width: 1120px) {
+  .console { --gutter: 3.3vw; --side: min(27.7vw,270px); --pad: 1.9vw; --label: 13px }
+  .console:not([data-mode="stopped"]) { --radius-glass: 26px }
+  .controls { gap: 10px }
+  .controls .physical { gap: .4em }
+  .dock { width: min(65vw,650px) }
+  .dock button { font-size: .98em; gap: .36em }
+  .dock button svg { width: 1.22em; height: 1.22em }
+  .show-pins svg { display: none }
+  .assistance p { line-height: 1.7 }
+  .radar { width: min(calc(var(--module) * .71), 92%) }
+}
+@media (max-height: 700px) and (min-width:821px) {
+  .console { --nav: 58px; --foot: 90px; --module: 240px; min-height: 594px; --gap: 15px }
+  .left-panel { gap: 20px }
+  .dock { height: 64px }
+  .perimeter { padding-block: 16px }
+  .metric .number { font-size: 1.81em }
+  .controls { gap: 10px }
+  .controls .physical { height: 46px }
+  .controls .e-stop { height: 50px }
+}
+@media (max-width: 820px) {
+  .console {
+    --gutter: 5vw; --label: clamp(12px, 2.9vw, 15px);
+    --nav: 7.55%; --foot: 17.2%; --pad: 4vw;
+    display: block; height: 100svh; min-height: 710px;
+  }
+  .console:not([data-mode="stopped"]) { --radius-glass: clamp(22px,5vw,29px) }
+  header { height: var(--nav); padding-inline: var(--gutter) }
+  .brand { font-size: clamp(16px,4.8vw,24px); gap: .35em }
+  .separator { margin-inline: 2.6vw }
+  .model { font-size: 1em }
+  .online { font-size: .93em; margin-left: 2.8vw; white-space: nowrap }
+  .online i { height: 6px; width: 6px }
+  .tools { gap: 8px; margin-left: 0 }
+  .round { height: 2.85em; width: 2.85em }
+  .clock,.header-right .separator,.signal { display: none }
+  main,.left-panel,.right-panel { display: contents }
+  .stage-grid { display: none }
+  .rig { top: 9.2%; height: min(65%,138vw); left: 73% }
+  .console:not([data-mode="stopped"]) .portrait.clipped { --fade-at: 79% }
+  .scene .pin span { width: clamp(16px,3.8vw,22px) }
+  .pin-slot .pin { width: 42px; height: 42px; top: -21px; left: -21px }
+  .sound-rings { opacity: .8 }
+  .copy,.vitals,.perimeter,.controls { position: absolute; left: var(--gutter); pointer-events: auto }
+  .copy { top: 11.4%; width: 44% }
+  .kicker { font-size: clamp(10px,2.5vw,14px); gap: .85em }
+  .copy h1 { font-size: clamp(27px,8.25vw,47px); letter-spacing: -.048em; margin: .32em 0 .4em -.045em }
+  .copy p { font-size: clamp(13px,3.28vw,17px); width: 100%; line-height: 1.68; text-wrap: pretty }
+  .compact-copy { display: inline }
+  .standard-copy { display: none }
+  .perimeter {
+    top: 33.6%; padding: 1em; width: 39%; height: 22.8%;
+  }
+  .perimeter h2 { font-size: 1.04em; gap: .32em }
+  .perimeter h2 > svg { width: 1.2em }
+  .perimeter .ok { gap: .44em; font-size: .85em }
+  .ok i { width: 4px; height: 4px }
+  .perimeter .radar { width: auto; height: calc(100% - 3.6em); max-width: 100%; max-height: 32.7vw; flex-shrink: 0 }
+  .radius { font-size: .94em }
+  .vitals {
+    width: calc(100% - 2 * var(--gutter)); top: 60.3%; height: 13.2%; min-height: 0;
+    grid-template: 1fr / repeat(3,minmax(0,1fr)); padding: 1.35em .55em;
+  }
+  .vitals > :not(:last-child) { border: none; border-right: 1px solid var(--rule); box-shadow: 1px 0 #fff6 }
+  .metric,.job { flex-direction: column; gap: 4px; padding: 0 1.25vw; justify-content: center; text-align: center }
+  .metric-label,.number,.job h3 { justify-content: center; gap: .23em; white-space: nowrap }
+  .metric-label { font-size: .95em }
+  .number { font-size: 1.82em; margin-top: .22em; gap: .16em }
+  .battery { font-size: .85em; width: auto }
+  .cells { display: none }
+  .curve { max-height: 2.5svh; width: 64%; margin-top: 0 }
+  .job { align-items: center; gap: 6px }
+  .job h3 { flex-direction: column; gap: .18em; font-size: .98em; font-weight: 400; color: var(--secondary) }
+  .job h3 svg { display: none }
+  .job h3 strong { font-size: 1.5em; margin: auto; color: var(--ink) }
+  .job progress,.sound-bars { width: 82%; height: 5px }
+  .sound-bars { height: 1.6em }
+  .vitals.conflict { padding-block: .7em; grid-template-rows: 1fr }
+  .conflict-stats { padding-inline: .55em; gap: .4em }
+  .conflict-tag { font-size: .96em; gap: .33em; justify-self: center }
+  .stability { flex-direction: column; align-items: center; gap: .28em }
+  .stability-meter { height: .42em }
+  .decision { font-size: .78em; display: flex; align-items: baseline; gap: .15em; white-space: nowrap }
+  .decision b { font-size: 1em }
+  .decision svg { width: .83em; height: .83em }
+  .eta svg { display: none }
+  .eta { display: flex; align-items: baseline; gap: .32em; font-size: .79em }
+  .eta b { font-size: 1em }
+  .coolant { display: flex; align-items: center; width: auto; gap: .45em }
+  .coolant meter { width: 3.5em }
+  .power-curve { height: 1.55em; width: 68% }
+  .charging-metrics .number { font-size: 1.7em }
+  .assistance { grid-row: 1; grid-column: 2/4; padding: 0 2.25vw }
+  .assistance p { font-size: .95em; line-height: 1.55 }
+  .assistance h3 { font-size: 1em; margin-bottom: .2em }
+  .controls {
+    width: calc(100% - 2 * var(--gutter)); top: 75.5%; height: 6.25%;
+    grid-template-columns: 1fr 1fr 1.13fr; gap: 2.4vw;
+  }
+  .controls .physical { height: 100%; font-size: 1.06em; border-radius: 1.3em; gap: .4em }
+  .controls .e-stop { grid-column: auto }
+  .controls .e-stop span { display: none }
+  .dock { top: 0; width: calc(100% - 2 * var(--gutter)); height: 55%; padding: var(--padding); --padding: 6px }
+  .dock button { flex-direction: column; font-size: min(1em,2.96vw); font-weight: 500; gap: .26em; white-space: nowrap }
+  .dock button svg { width: 1.55em; height: 1.55em }
+  footer {
+    position: absolute; bottom: 0; width: 100%; height: 16.2%; padding: 0 calc(var(--gutter) + 1em);
+    align-items: end; padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  footer .guide,.show-pins { height: 32px }
+  .drawer { max-height: 58%; right: 4.5vw; top: calc(var(--nav) + .5em); font-size: 14px }
+  .console[data-mode="stopped"] .rig { left: 79%; top: 5%; height: 72%; mask-image: linear-gradient(black 25%, transparent 83%) }
+  .console[data-mode="stopped"] .lock-panel { width: 82%; margin-top: 17svh }
+  .lock-panel h1 { font-size: clamp(38px,9.5vw,60px) }
+  .lock-panel p { font-size: 15px; text-shadow: 0 1px 1px #101621 }
+  .lock-panel .physical { font-size: 15px }
+  .console:has(.toast) .kicker { visibility: hidden }
+  .toast {
+    font-size: clamp(10px,2.77vw,14px); top: 11.4%; left: var(--gutter); transform: none;
+    background: transparent; color: #22618f; padding: 0; gap: .25em; box-shadow: none;
+  }
+}
+@media (min-width:550px) and (max-width:820px) {
+  .clock { display: block; margin-right: 1em }
+  .perimeter { width: 36% }
+  .dock button { gap: .34em }
+  .copy { width: 43% }
+  .rig { left: 70% }
+}
+@media (max-width:365px) {
+  .brand { font-size: 16px }
+  .online { font-size: 10px }
+  .round { width: 30px; height: 30px }
+  .copy p { font-size: 12px }
+  .vitals .metric-label { font-size: .9em }
+  .vitals .metric-label svg,.perimeter .ok { display: none }
+  .perimeter { padding: .9em }
+  .radius { font-size: 10px }
+  .conflict-tag svg { display: none }
+  .decision svg { display: none }
+  .conflict-tag { font-size: .85em }
+  .assistance p { font-size: 10.5px }
+  .controls .physical { font-size: 12px }
+  .controls .physical svg { width: 1.15em; height: 1.15em }
+}
+@media (max-width: 410px) {
+  .copy h1 { font-size: 7.82vw }
+  [data-mode="instability"] .kicker { letter-spacing: .08em; font-size: 2.45vw }
+  .online { font-size: 2.6vw; margin-left: 3vw }
+  .tools { gap: 1.55vw }
+  .decision,.eta { font-size: 2.37vw }
+  .conflict-tag { font-size: 2.8vw }
+  .conflict-tag svg { width: 1.1em }
+}
+@media (max-width: 349px) {
+  .model,header > .separator { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before { animation: none !important; transition: none !important }
+  .rig { --dx: 0px !important; --dy: 0px !important }
+}
+.reduce *, .reduce *::after,.reduce *::before { animation: none !important }

@@ -100,7 +100,67 @@ function screen(ctx: Context, x: number, y: number, width: number, height: numbe
 
 function uiDiagram(ctx: Context, id: string, language: Language) {
   const zh = language === "zh";
-  if (id === "conning-display") {
+  if (id === "silicolife") {
+    const ice = "#a5e3ff";
+    const ink = inkOf(ctx);
+    screen(ctx, -418, -204, 836, 408);
+    // Trace the head, visor and shoulders in the reference photo's coordinates.
+    ctx.save();
+    ctx.translate(-288, -156);
+    ctx.scale(.9, .9);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(279, 149);
+    ctx.bezierCurveTo(180, 5, 378, -39, 376, 65);
+    ctx.bezierCurveTo(375, 103, 292, 169, 279, 149);
+    ctx.moveTo(255, 94);
+    ctx.quadraticCurveTo(284, 25, 364, 27);
+    ctx.quadraticCurveTo(340, 27, 330, 81);
+    ctx.quadraticCurveTo(313, 140, 275, 140);
+    ctx.moveTo(306, 139);
+    ctx.bezierCurveTo(324, 217, 207, 157, 219, 269);
+    ctx.quadraticCurveTo(238, 344, 219, 400);
+    ctx.moveTo(362, 97);
+    ctx.bezierCurveTo(354, 201, 473, 148, 477, 223);
+    ctx.bezierCurveTo(475, 264, 500, 332, 490, 400);
+    ctx.moveTo(289, 185);
+    ctx.bezierCurveTo(209, 210, 236, 292, 263, 400);
+    ctx.moveTo(412, 172);
+    ctx.bezierCurveTo(357, 177, 372, 247, 419, 274);
+    ctx.lineTo(456, 400);
+    ctx.moveTo(419, 274);
+    ctx.bezierCurveTo(396, 317, 309, 279, 292, 400);
+    ctx.stroke();
+    ctx.shadowColor = ice;
+    ctx.shadowBlur = 10;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.ellipse(363, 66, 11, 17, .15, 0, Math.PI * 2);
+    ctx.strokeStyle = ice;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    line(ctx, [[255, 93], [294, 81]], 1, ice, 4);
+    line(ctx, [[284, 243], [279, 270]], 1, ice, 5);
+    ctx.restore();
+
+    label(ctx, "SL-01", -379, -105, 26, ink, .95);
+    dot(ctx, -374, -77, 4, ice);
+    label(ctx, zh ? "待机巡航" : "STANDBY", -359, -72, 14, ice, .9);
+    label(ctx, zh ? "剩余电量" : "BATTERY", -379, 33, 13);
+    label(ctx, "84%", -379, 80, 36, ink, .9);
+    label(ctx, "6.2 h", -222, 80, 15, ink, .65, "right");
+    for (let i = 0; i < 25; i++) {
+      const x = -377 + i * 6.4;
+      line(ctx, [[x, 99], [x, 114]], i < 21 ? .8 : .2, ice, 3);
+    }
+    line(ctx, [[56, -96], [93, -122], [188, -122]], .55, ice);
+    label(ctx, zh ? "太阳穴状态环" : "TEMPLE LED", 200, -116, 15, ice, .85);
+    for (const radius of [34, 57, 80]) arc(ctx, 292, 33, radius, 0, Math.PI * 2, .28);
+    arc(ctx, 292, 33, 80, -Math.PI * .75, -Math.PI * .25, .85, ice, 3);
+    dot(ctx, 292, 33, 5, ice);
+    label(ctx, zh ? "安全边界  1.5 m" : "SAFETY  1.5 m", 292, 145, 14, ink, .72, "center");
+  } else if (id === "conning-display") {
     screen(ctx, -415, -200, 830, 400);
     label(ctx, zh ? "导航状态 / 场景示意" : "NAVIGATION / SCENARIO STUDY", -388, -143, 13);
     [0, 1, 2].forEach(i => arc(ctx, -205, 14, 65 + i * 26, -Math.PI, Math.PI, .16 + i * .12));
@@ -260,23 +320,6 @@ function productDiagram(ctx: Context, id: string, language: Language) {
     line(ctx, [[171, 53], [171, 143]], .2);
     label(ctx, zh ? "俯视图" : "TOP", 232, 171, 12, inkOf(ctx), .45, "center");
     dimension(ctx, -343, 211, 319, zh ? "工作区 / 维护区" : "OPERATE / MAINTAIN");
-  } else if (id === "tactile-dial") {
-    arc(ctx, -223, -16, 133, 0, Math.PI * 2, .7);
-    arc(ctx, -223, -16, 116, 0, Math.PI * 2, .24);
-    arc(ctx, -223, -16, 104, Math.PI * 1.04, Math.PI * 1.73, .75, accentOf(ctx), 2);
-    for (let i = 0; i < 36; i++) {
-      const a = i / 36 * Math.PI * 2;
-      line(ctx, [[-223 + Math.cos(a) * 137, -16 + Math.sin(a) * 137], [-223 + Math.cos(a) * 146, -16 + Math.sin(a) * 146]], .32, inkOf(ctx), 1);
-    }
-    line(ctx, [[-223, -111], [-223, -77]], .85, accentOf(ctx), 2.5);
-    cross(ctx, -223, -16, .3, 10);
-    rect(ctx, 109, -101, 264, 118, .5, inkOf(ctx), 30);
-    rect(ctx, 120, 14, 242, 27, .32, inkOf(ctx), 8);
-    line(ctx, [[109, -53], [373, -53]], .25);
-    line(ctx, [[241, -101], [241, -64]], .7, accentOf(ctx), 2);
-    dimension(ctx, -370, 198, 293, zh ? "旋转输入" : "ROTARY INPUT");
-    dimension(ctx, 109, 137, 264, zh ? "侧视图" : "SIDE ELEVATION");
-    label(ctx, zh ? "按压 / 阻尼 / 反馈" : "PRESS / RESISTANCE / FEEDBACK", 109, 194, 12);
   } else if (id === "aeris") {
     const visor: Point[] = [[-360, -92], [-315, -121], [-185, -130], [-55, -121], [-10, -92], [-13, 47], [-42, 89], [-116, 88], [-185, 35], [-254, 88], [-328, 89], [-357, 47], [-360, -92]];
     line(ctx, visor, .75);
@@ -311,7 +354,7 @@ function productDiagram(ctx: Context, id: string, language: Language) {
   }
 }
 
-function videoDiagram(ctx: Context, variant: number, item: CatalogItem, language: Language) {
+function videoDiagram(ctx: Context, item: CatalogItem, language: Language) {
   const width = 862, height = 346;
   rect(ctx, -width / 2, -188, width, height, .4, inkOf(ctx), 1);
   ctx.setLineDash([5, 9]);
@@ -319,19 +362,17 @@ function videoDiagram(ctx: Context, variant: number, item: CatalogItem, language
   line(ctx, [[-431, -15], [431, -15]], .15);
   line(ctx, [[0, -188], [0, 158]], .15);
   ctx.setLineDash([]);
-  if (variant === 0) {
-    const pts: Point[] = [[-318, 51], [-211, -65], [-90, -37], [118, 56], [286, -91]];
-    pts.forEach(([x, y], i) => { arc(ctx, x, y, 24 + i * 6, 0, Math.PI * 2, .25); dot(ctx, x, y, 2.5); });
-    ctx.setLineDash([3, 8]); line(ctx, pts, .3, accentOf(ctx)); ctx.setLineDash([]);
-  } else if (variant === 1) {
-    for (let row = 0; row < 5; row++) waveform(ctx, -340, -110 + row * 47, 680, 12, row + variant);
-  } else if (variant === 2) {
+  // Keep each film's illustration and waveform stable across shelf reordering.
+  let waveformSeed: number;
+  if (item.id === "bioflow-system") {
+    waveformSeed = 2;
     [-220, 0, 220].forEach((x, i) => {
       isoBox(ctx, x - 51, -91 + i * 19, 102, 143, 43, .26 + i * .08);
       for (let n = 0; n < 5; n++) line(ctx, [[x - 42 + n * 19, -81 + i * 19], [x - 42 + n * 19, 42 + i * 19]], .1 + i * .035);
     });
     dot(ctx, 309, -107, 3);
-  } else if (variant === 3) {
+  } else if (item.id === "pawmind-film") {
+    waveformSeed = 3;
     [-264, 0, 264].forEach((x, i) => {
       rect(ctx, x - 91, -103, 182, 176, .3);
       rect(ctx, x - 74, -83, 148, 17, .2);
@@ -341,6 +382,7 @@ function videoDiagram(ctx: Context, variant: number, item: CatalogItem, language
     line(ctx, [[-164, -15], [-103, -15]], .45, accentOf(ctx));
     line(ctx, [[103, -15], [164, -15]], .45, accentOf(ctx));
   } else {
+    waveformSeed = 4;
     [-320, -160, 160, 320].forEach((x, i) => isoBox(ctx, x - 32, -80 + i * 21, 64, 137 - i * 12, 52, .2 + i * .06));
     line(ctx, [[-380, 103], [0, -137], [380, 103]], .16);
     line(ctx, [[-380, 103], [380, 103]], .16);
@@ -355,7 +397,7 @@ function videoDiagram(ctx: Context, variant: number, item: CatalogItem, language
   line(ctx, [[-10, -33], [19, -15], [-10, 3], [-10, -33]], .95, accentOf(ctx), 2);
   label(ctx, language === "zh" ? "概念影片预览" : "CONCEPT FILM PREVIEW", -410, -166, 11, inkOf(ctx), .5);
   label(ctx, item.duration ?? "--:--", 411, -164, 14, accentOf(ctx), .85, "right");
-  waveform(ctx, -425, 204, 850, 19, variant);
+  waveform(ctx, -425, 204, 850, 19, waveformSeed);
   [0, 1, 2, 3, 4].forEach(i => label(ctx, `00:${String(i * 10).padStart(2, "0")}`, -425 + i * 212.5, 246, 10, inkOf(ctx), .36, i === 4 ? "right" : "left"));
 }
 
@@ -401,9 +443,8 @@ export function createCatalogCanvas(item: CatalogItem, language: Language): HTML
   ctx.scale(scale, scale);
   // The subject of a drawing follows the work, even when it moves to another shelf.
   if (item.shelf === "video") {
-    const variant = Math.max(0, shelf.items.findIndex(candidate => candidate.id === item.id));
-    videoDiagram(ctx, variant, item, language);
-  } else if (["haier", "ctc-device", "tactile-dial", "aeris", "lumina"].includes(item.id)) {
+    videoDiagram(ctx, item, language);
+  } else if (["haier", "ctc-device", "aeris", "lumina"].includes(item.id)) {
     productDiagram(ctx, item.id, language);
   } else {
     uiDiagram(ctx, item.id, language);

@@ -214,7 +214,7 @@
 .catalog-related-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 32px; }
 .catalog-related h2 { margin-top: 12px; font-size: clamp(25px, 3vw, 42px); font-weight: 400; letter-spacing: -.04em; }
 .catalog-related-index { color: var(--catalog-muted); font: 11px/1.5 var(--catalog-mono, monospace); }
-.catalog-related-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.catalog-related-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(170px, (100% - 96px) / 5), 1fr)); gap: 24px; }
 .catalog-related .catalog-card-name { font-size: 15px; }
 .catalog-related .catalog-card-caption { gap: 9px; flex-wrap: wrap; }
 .catalog-related .catalog-card-year { display: none; }

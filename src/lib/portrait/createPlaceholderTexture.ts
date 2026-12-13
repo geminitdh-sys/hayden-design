@@ -203,7 +203,23 @@ function designSystem(ctx: Context) {
   [0, 1, 2, 3].forEach(i => path(ctx, [[578 + i * 29, 347], [578 + i * 29, 327 - (i % 3) * 16]], i === 2 ? GREEN : SILVER, .5, 8));
 }
 
-const DIAGRAMS = [attention, automotive, conning, spatial, cognitive, appliance, designSystem];
+function silicolife(ctx: Context) {
+  circle(ctx, 515, 237, 130, .18);
+  path(ctx, [[312, 386], [343, 353], [428, 322], [432, 291], [399, 253], [379, 186], [403, 136],
+    [462, 110], [521, 119], [561, 161], [568, 209], [541, 270], [556, 310], [650, 343], [690, 386]]);
+  path(ctx, [[382, 186], [455, 159], [515, 154], [489, 223], [433, 291]], SILVER, .4);
+  path(ctx, [[390, 216], [448, 199]], GREEN, .94, 5);
+  circle(ctx, 533, 196, 24, .85, GREEN);
+  circle(ctx, 533, 196, 34, .36);
+  path(ctx, [[557, 196], [615, 152], [719, 152]], SILVER, .5);
+  point(ctx, 719, 152);
+  [6, 17, 32, 12, 42, 24, 7, 14, 5].forEach((h, i) => {
+    const x = 225 + 14 * i;
+    path(ctx, [[x, 227 - h], [x, 227 + h]], GREEN, .6, 3);
+  });
+}
+
+const DIAGRAMS = [attention, automotive, silicolife, conning, spatial, cognitive, appliance, designSystem];
 
 /** Self-contained artwork: no requests, external assets or persistent animation. */
 export function createPlaceholderTexture(project: GalleryProject, index: number, language: "zh" | "en" = "en"): THREE.CanvasTexture {

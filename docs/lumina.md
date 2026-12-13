@@ -1,6 +1,6 @@
 # LUMINA · 光之雕塑
 
-产品设计展架 02.05 使用 `lumina` 作为项目 ID。首页漫游画廊与列表共用 `src/catalog/data.ts` 里的中英文资料和封面。独立作品目录的旧链接 `projects.html#case/desktop-light` 仍然有效。
+产品设计展架 02.04 使用 `lumina` 作为项目 ID。首页漫游画廊与列表共用 `src/catalog/data.ts` 里的中英文资料和封面。独立作品目录的旧链接 `projects.html#case/desktop-light` 仍然有效。
 
 - `/projects/lumina/` 直接进入互动展厅。英文链接为 `/projects/lumina/?lang=en`。切换语言保留当前灯具、灯光与视角。
 - `/projects.html#case/lumina` 包含设计记录及展厅入口。

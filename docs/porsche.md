@@ -1,6 +1,6 @@
 # Porsche 911 GT3 · 3D 交互式选配器
 
-首页 UI/UX 展廊左侧第一幅与手机列表共用 01.04。展廊只请求 16∶10 的 `public/porsche/cover.webp`，在选择作品后才加载选配器和车辆。
+首页 UI/UX 展廊与手机列表共用 01.05。展廊只请求 16∶10 的 `public/porsche/cover.webp`，在选择作品后才加载选配器和车辆。
 
 - `/projects/porsche/` 打开中文体验，`/projects/porsche/?lang=en` 打开英文体验。页内切换语言保留镜头和配置，左上角箭头返回首页作品区。
 - `/projects.html#case/porsche` 展示设计记录、模型署名、8.6 秒演示和体验入口。原链接 `/projects.html#case/attention-atlas` 也指向这里。

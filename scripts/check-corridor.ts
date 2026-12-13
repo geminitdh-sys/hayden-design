@@ -56,7 +56,21 @@ for (const aspect of [.5,.85,1,1.6,2.4,3.5]) {
   const height=2*ROOM.readingDistance*Math.tan(sanctuaryFov(aspect,56)*Math.PI/360);
   assert.ok(ROOM.boardWidth/(height*aspect)<=.64 && ROOM.boardHeight/height<=.68);
 }
-assert.equal(new Set(ITEMS.map(item => item.id)).size, 15);
+const expectedOrder = [
+  "silicolife", "conning-display", "pawmind", "haier", "porsche", "soma",
+  "ctc-device", "mobility-console", "aeris", "lumina",
+  "bioflow-system", "pawmind-film", "ambient-cooling",
+];
+assert.deepEqual(ITEMS.map(item => item.id), expectedOrder);
+assert.deepEqual(stops.slice(0, ITEMS.length).map(stop => stop.id), expectedOrder);
+for (const retired of ["tactile-dial", "attention-in-motion", "signal-studies"]) {
+  assert.equal(getItem(retired), undefined);
+}
+const silicolife = getItem("silicolife");
+assert.equal(silicolife?.code, "01.01");
+assert.equal(silicolife.cover, "/silicolife/cover.webp");
+assert.equal(casePath(silicolife, "zh"), "/projects/silicolife/");
+assert.equal(casePath(silicolife, "en"), "/projects/silicolife/?lang=en");
 const kitchen = SHELVES.find(shelf => shelf.id === "uiux")?.items.find(item => item.id === "haier");
 assert.equal(kitchen?.caseHref, "/projects/haier");
 assert.ok(kitchen.cover);
@@ -66,16 +80,16 @@ assert.equal(cockpit.caseHref, "/projects/su7");
 assert.equal(casePath(cockpit, "en"), "/projects/su7?lang=en");
 assert.ok(cockpit.cover);
 const porsche = getItem("porsche");
-assert.equal(porsche?.code, "01.04");
-assert.equal(SHELVES[0].items[3], porsche);
-assert.equal(itemPlacement(0, 3).side, "inner");
+assert.equal(porsche?.code, "01.05");
+assert.equal(SHELVES[0].items[4], porsche);
+assert.equal(itemPlacement(0, 4).side, "inner");
 assert.equal(porsche.cover, "/porsche/cover.webp");
 assert.equal(porsche.videoUrl, "/porsche/finishes.mp4");
 assert.equal(casePath(porsche, "zh"), "/projects/porsche/");
 assert.equal(casePath(porsche, "en"), "/projects/porsche/?lang=en");
 assert.equal(getItem("attention-atlas"), porsche);
 const soma = getItem("soma");
-assert.equal(soma?.code, "01.05");
+assert.equal(soma?.code, "01.06");
 assert.equal(soma.shelf, "uiux");
 assert.equal(soma.cover, "/soma/cover.webp");
 assert.equal(soma.videoUrl, "/soma/tour.mp4");
@@ -84,7 +98,7 @@ assert.equal(casePath(soma, "zh"), "/projects/soma/");
 assert.equal(casePath(soma, "en"), "/projects/soma/?lang=en");
 assert.equal(getItem("field-notes"), soma);
 const aeris = getItem("aeris");
-assert.equal(aeris?.code, "02.04");
+assert.equal(aeris?.code, "02.03");
 assert.equal(aeris.shelf, "product");
 assert.equal(aeris.cover, "/aeris/cover.webp");
 assert.ok(aeris.exhibitLink);
@@ -92,7 +106,7 @@ assert.equal(casePath(aeris, "zh"), "/projects/aeris/");
 assert.equal(casePath(aeris, "en"), "/projects/aeris/?lang=en");
 assert.equal(getItem("modular-sensor"), aeris);
 const lumina = getItem("lumina");
-assert.equal(lumina?.code, "02.05");
+assert.equal(lumina?.code, "02.04");
 assert.equal(lumina.shelf, "product");
 assert.equal(lumina.cover, "/lumina/cover.webp");
 assert.equal(casePath(lumina, "zh"), "/projects/lumina/");
@@ -101,15 +115,15 @@ assert.equal(getItem("desktop-light"), lumina);
 assert.equal(OUTER_SLOTS, 15);
 assert.equal(INNER_SLOTS, 10);
 for (const [index, shelf] of SHELVES.entries()) {
-  assert.equal(shelf.items.length, 5);
+  assert.equal(shelf.items.length, [6, 4, 3][index]);
   shelf.items.forEach((item, i) => {
     assert.equal(item.shelf, shelf.id);
     assert.equal(chapterAt(workProgress(index, i)), shelf.id, item.id + " should be in its own gallery");
     assert.equal(item.code, `0${shelf.index}.0${i + 1}`);
   });
   const positions = shelf.items.map((_, itemIndex) => itemPlacement(index, itemIndex));
-  assert.equal(positions.filter(item => item.side === "outer").length, 3);
-  assert.equal(positions.filter(item => item.side === "inner").length, 2);
+  assert.equal(positions.filter(item => item.side === "outer").length, [3, 2, 2][index]);
+  assert.equal(positions.filter(item => item.side === "inner").length, [3, 2, 1][index]);
   close(positions[0].angle, -index * SHELF_ARC - Math.PI / 15);
   for (const placement of positions) {
     const slots = placement.side === "outer" ? OUTER_SLOTS : INNER_SLOTS;
@@ -167,8 +181,8 @@ Object.defineProperty(globalThis, "document", {
 });
 const renderer = { capabilities: { getMaxAnisotropy: () => 16 } } as THREE.WebGLRenderer;
 const world = new CorridorWorld(renderer, "en", noop);
-assert.equal(world.exhibits.length, 15);
-assert.equal(new Set(world.exhibits.map(exhibit => exhibit.item.id)).size, 15);
+assert.equal(world.exhibits.length, ITEMS.length);
+assert.equal(new Set(world.exhibits.map(exhibit => exhibit.item.id)).size, ITEMS.length);
 world.group.traverse(object => {
   if (object instanceof THREE.Mesh) {
     for (const material of [object.material].flat()) assert.notEqual(material.blending, THREE.AdditiveBlending, "museum lighting uses natural blending, not colored glow");

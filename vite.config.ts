@@ -12,6 +12,7 @@ export default defineConfig(() => {
         input: {
           main: path.resolve(__dirname, 'index.html'),
           projects: path.resolve(__dirname, 'projects.html'),
+          silicolife: path.resolve(__dirname, 'projects/silicolife/index.html'),
           porsche: path.resolve(__dirname, 'projects/porsche/index.html'),
           soma: path.resolve(__dirname, 'projects/soma/index.html'),
           aeris: path.resolve(__dirname, 'projects/aeris/index.html'),

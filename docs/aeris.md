@@ -1,6 +1,6 @@
 # Aeris One · 注意力感知 VR 头显
 
-「产品设计」展架的 02.04 使用 `aeris` 作为项目 ID。首页漫游画廊、列表和独立作品目录共用 `src/catalog/data.ts` 的中英文资料与封面。
+「产品设计」展架的 02.03 使用 `aeris` 作为项目 ID。首页漫游画廊、列表和独立作品目录共用 `src/catalog/data.ts` 的中英文资料与封面。
 
 - `/projects/aeris/` 打开中文交互原型，英文链接为 `/projects/aeris/?lang=en`。左上角返回首页作品画廊。
 - `/projects.html#case/aeris` 包含设计记录和原型入口，原占位链接 `/projects.html#case/modular-sensor` 仍可访问。
