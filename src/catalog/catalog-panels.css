@@ -184,6 +184,7 @@
 }
 .catalog-case-media > .catalog-artwork { height: 100%; }
 .catalog-case-media video { display: block; width: 100%; height: 100%; object-fit: contain; background: #040504; accent-color: var(--catalog-green); }
+[data-case="porsche"] .catalog-case-media video:not(:fullscreen) { object-fit: cover; }
 .catalog-case-panel.is-entering .catalog-case-media { opacity: 0; }
 .catalog-case-media-meta { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding-top: 10px; color: var(--catalog-muted); font: 11px/1.5 var(--catalog-mono, monospace); }
 .catalog-case-media-meta .catalog-text-action { font-size: 11px; }

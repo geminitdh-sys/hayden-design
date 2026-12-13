@@ -142,26 +142,39 @@ function uiDiagram(ctx: Context, id: string, language: Language) {
     label(ctx, zh ? "观察" : "OBSERVE", -365, -44, 12);
     line(ctx, [[255, 47], [294, 8], [380, 8]], .3);
     label(ctx, zh ? "理解与照护" : "INTERPRET & CARE", 275, -9, 12);
-  } else if (id === "attention-atlas") {
-    screen(ctx, -420, -198, 840, 396);
-    rect(ctx, -395, -141, 508, 281, .3);
-    [0, 1, 2].forEach(i => rect(ctx, 139, -141 + i * 92, 256, 70, .22));
-    const nodes: Point[] = [[-337, 35], [-237, -84], [-65, -39], [-129, 74], [43, 58]];
-    nodes.forEach(([x, y], i) => {
-      const gradient = ctx.createRadialGradient(x, y, 2, x, y, 42 + i * 6);
-      gradient.addColorStop(0, `${accentOf(ctx)}1f`); gradient.addColorStop(1, `${accentOf(ctx)}00`);
-      ctx.fillStyle = gradient; ctx.fillRect(x - 75, y - 75, 150, 150);
-      arc(ctx, x, y, 15 + i * 6, 0, Math.PI * 2, .23, accentOf(ctx));
-      dot(ctx, x, y, i === 2 ? 5 : 3);
-      label(ctx, String(i + 1).padStart(2, "0"), x + 12, y - 12, 12);
+  } else if (id === "porsche") {
+    // Keep the silhouette legible even before the studio image arrives.
+    ctx.save();
+    ctx.strokeStyle = inkOf(ctx);
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(-323, 64);
+    ctx.lineTo(-410, 57);
+    ctx.quadraticCurveTo(-424, 2, -367, -23);
+    ctx.quadraticCurveTo(-300, -53, -195, -61);
+    ctx.bezierCurveTo(-120, -105, -91, -141, 25, -141);
+    ctx.bezierCurveTo(139, -141, 194, -83, 329, -45);
+    ctx.quadraticCurveTo(405, -22, 398, 42);
+    ctx.lineTo(317, 64);
+    ctx.moveTo(-155, -61);
+    ctx.quadraticCurveTo(-61, -137, 38, -126);
+    ctx.quadraticCurveTo(136, -121, 208, -66);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+    line(ctx, [[-169, 64], [163, 64]], .9, inkOf(ctx), 3);
+    line(ctx, [[9, -125], [-5, -60]], .9, inkOf(ctx), 3);
+    line(ctx, [[290, -55], [328, -95], [397, -95], [393, -108], [265, -108]], .9, inkOf(ctx), 3);
+    [-246, 240].forEach(x => {
+      arc(ctx, x, 42, 68, 0, Math.PI * 2, .83, inkOf(ctx), 3);
+      arc(ctx, x, 42, 51);
+      dot(ctx, x, 42, 8);
+      for (let i = 0; i < 10; i++) {
+        const a = Math.PI * i / 5;
+        line(ctx, [[x, 42], [x + 51 * Math.cos(a), 42 + 51 * Math.sin(a)]]);
+      }
     });
-    ctx.setLineDash([5, 8]); line(ctx, nodes, .7, accentOf(ctx), 1.3); ctx.setLineDash([]);
-    [0, 1, 2].forEach(i => {
-      label(ctx, ["FIXATION", "SCANPATH", "AOI"][i], 156, -115 + i * 92, 13);
-      line(ctx, [[156, -96 + i * 92], [353 - i * 38, -96 + i * 92]], .37, i === 2 ? accentOf(ctx) : inkOf(ctx), 3);
-    });
-    line(ctx, [[-395, 171], [395, 171]], .23);
-    [0, 1, 2, 3, 4, 5, 6].forEach(i => line(ctx, [[-395 + i * 131, 167], [-395 + i * 131, 175]], .4));
+    ["#1674ce", "#b8babe", "#d4151c", "#d2cfc6", "#71ba35"].forEach((color, i) => dot(ctx, (i - 2) * 48, 171, 15, color));
   } else if (id === "mobility-console") {
     rect(ctx, -430, -179, 860, 358, .42, inkOf(ctx), 36);
     arc(ctx, -232, 26, 117, Math.PI * 1.05, Math.PI * 1.95, .5);

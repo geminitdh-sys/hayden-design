@@ -102,17 +102,24 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "attention-atlas", shelf: "uiux", code: "01.04",
-        title: text("注意力图谱", "Attention Atlas"),
-        subtitle: text("研究界面的概念预览", "A research interface concept"),
-        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
-        tools: ["Canvas", "SVG", "Figma"],
-        summary: text("概念预览：把注视、扫视路径与兴趣区组织为一个可探索的研究工作台。当前图形与数据均为展示示意。", "Concept preview: an exploratory workbench for fixations, scanpaths and areas of interest. Graphics and data are illustrative."),
-        cover: null, videoUrl: null, duration: null,
+        id: "porsche", shelf: "uiux", code: "01.04",
+        title: text("Porsche 911 GT3", "Porsche 911 GT3"),
+        subtitle: text("3D 交互式选配器", "Interactive 3D configurator"),
+        year: "2026", role: text("交互设计 / 三维动效", "Interaction design / 3D motion"),
+        tools: ["Three.js", "WebGL", "GLSL"],
+        summary: text("选一抹卫红，看它从车头掠过车门，铺满尾翼。点开前轮特写，细小的色粒在轮辐间聚成黄色卡钳。切到暗棚，再看看这套配色在车灯下的样子。", "Choose Guards Red and watch the paint sweep from the nose to the rear wing. Zoom in on the front wheel as yellow particles gather on the brake caliper. Switch to the dark studio to see the same finishes under a different light."),
+        cover: "/porsche/cover.webp", videoUrl: "/porsche/finishes.mp4", duration: "00:09", muted: true,
+        caseHref: "/projects/porsche/",
+        exhibitLink: text("进入 3D 选配器", "Open the 3D configurator"),
+        modelCredit: {
+          author: "kjxws",
+          source: "https://sketchfab.com/3d-models/porsche-911-gt3-rs-3fa74d902b694f64abe90e8f9ec0fb58",
+          license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        },
         accordions: accordions(
-          text("设想研究者需要在任务时间线与注意力分布之间来回对照。", "A proposed research workflow compares task timelines with attention distributions."),
-          text("以统一时间轴连接热力图、兴趣区与观察笔记；保留数据来源与解读边界的空间。", "A common timeline connects heatmaps, areas of interest and observation notes, with space for data provenance and interpretation limits."),
-          text("此条目用于展示后续案例结构。计划放入研究流程、可交互原型与结果图，当前不代表已完成实验。", "This entry reserves a future case structure for research workflows, interactive prototypes and findings. It does not represent a completed experiment."),
+          text("色板很小，车身很大。同一种蓝色落在前盖、翼子板和车门上，会随曲面与光线变化。我想让人选颜色时就能看清这些差异。", "A small swatch says little about how light falls across a car. I wanted people to see how the same blue changes across the hood, fenders and doors as they choose a finish."),
+          text("把选项收在画面下沿，给车身留出完整的观察空间。切换车漆、轮毂或卡钳时，镜头留在原位，方便在同一角度反复比较。选好后可保存配置，或导出一张不带界面的棚拍图。", "The controls sit along the lower edge, leaving the whole car in view. The camera stays in place as you compare paint, wheels and calipers. Save your choices or export a clean studio shot."),
+          text("用 Three.js 搭建明暗摄影棚，以 GLSL 控制车漆拖尾与卡钳粒子。独立概念作品，基于 911 GT3 RS 模型调整材质、灯光和轮组。性能数据对应 911 GT3，价格仅供演示。", "I built two studios in Three.js and used GLSL for the paint trail and caliper particles. This independent concept uses a 911 GT3 RS model with revised finishes, lights and wheels. Performance figures describe the 911 GT3 and prices are illustrative."),
         ),
       },
       {
@@ -302,6 +309,7 @@ export function getShelf(id: ShelfId): CatalogShelf {
   return SHELVES.find(shelf => shelf.id === id)!;
 }
 const legacyIds: Record<string, string> = {
+  "attention-atlas": "porsche",
   "field-notes": "soma",
   "modular-sensor": "aeris",
   "desktop-light": "lumina",

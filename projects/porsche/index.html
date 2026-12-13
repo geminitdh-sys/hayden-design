@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e7eaec">
+  <title>Porsche 911 GT3 · 3D 选配器 — Hayden Design</title>
+  <meta name="description" content="在明暗摄影棚中，为 Porsche 911 GT3 搭配车漆、轮毂与卡钳。可自由旋转视角、查看细节、保存配置并导出图片。">
+  <meta property="og:title" content="Porsche 911 GT3 · 3D Configurator — Hayden Design">
+  <meta property="og:image" content="https://hayden-design.netlify.app/porsche/cover.webp">
+  <link rel="icon" href="%BASE_URL%porsche/icon.svg">
+  <link rel="preload" href="%BASE_URL%porsche/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="stage" aria-label="911 GT3 三维摄影棚">
+      <img id="poster" fetchpriority="high" src="%BASE_URL%porsche/studio.webp" alt="" draggable="false">
+      <canvas id="car" tabindex="0" aria-label="3D 车辆。拖动旋转，滚轮缩放，数字键 1 至 4 切换视角"></canvas>
+      <div id="loading" role="status"><span>正在载入 3D 模型</span><div><i></i></div></div>
+      <header>
+        <h1 aria-label="911 GT3"><a class="home" href="%BASE_URL%#projects" aria-label="返回作品集">
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 155 24" fill="currentColor">
+            <g transform="translate(9 1) skewX(-22)" fill-rule="evenodd">
+              <path d="M1 22v-4h20q3.5 0 3.5-3.5H6Q0 14.5 0 9V6Q0 0 6.5 0h17Q30 0 30 6v9q0 7-8 7Zm5-15.5v2q0 2 2.5 2h16V6.4Q24.5 4 22 4H8.5Q6 4 6 6.5Z"/>
+              <path d="M34 0h11v22h-6V4h-5Zm16 0h11v22h-6V4h-5Z"/>
+              <path d="M99 0v4H79q-3 0-3 3v8q0 3 3 3h14v-5H82V9h17v13H77q-7 0-7-6.5v-9Q70 0 77 0Zm3 0h21v4h-8v18h-6V4h-7Zm24 0h13q7 0 7 5.7v1.1q0 2.8-3.6 4 3.6.9 3.6 4.2v1q0 6-7 6h-20v-4h18q3 0 3-2.4t-3-2.4h-17V9h17q3 0 3-2.5T137 4h-11Z"/>
+            </g>
+          </svg>
+        </a></h1>
+        <svg aria-label="Porsche" role="img" class="brand" viewBox="0 0 214 14" fill="currentColor" fill-rule="evenodd">
+          <path d="M0 0h24q3 0 3 3v3.2q0 3-3 3H4V14H0Zm4 3v3.2h18q1 0 1-1V4q0-1-1-1Z"/>
+          <path d="M34 0h21q3 0 3 3v8q0 3-3 3H34q-3 0-3-3V3q0-3 3-3Zm2 3q-1 0-1 1v6q0 1 1 1h17q1 0 1-1V4q0-1-1-1Z"/>
+          <path d="M62 0h24q3 0 3 3v3.2q0 2.8-2.8 3l3.6 4.8h-5.1l-3.5-4.8H66V14h-4Zm4 3v3.2h18q1 0 1-1V4q0-1-1-1Z"/>
+          <path d="M96 0h24v3H98q-1 0-1 1v.5q0 1 1 1h19q3 0 3 3V11q0 3-3 3H93v-3h22q1 0 1-1v-.5q0-1-1-1H96q-3 0-3-3V3q0-3 3-3Z"/>
+          <path d="M127 0h24v3h-22q-1 0-1 1v6q0 1 1 1h22v3h-24q-3 0-3-3V3q0-3 3-3Zm28 0h4v5.5h19V0h4v14h-4V8.5h-19V14h-4Zm31 0h28v3h-24v2.5h23v3h-23V11h24v3h-28Z"/>
+        </svg>
+        <div class="toolbar"><button id="language" class="tool" type="button" aria-label="Switch to English">EN</button></div>
+      </header>
+      <dl class="stats" aria-label="核心性能">
+        <div><dt>最大功率</dt><dd>510 <small>PS</small></dd></div>
+        <div><dt>0 – 100 km/h</dt><dd>3.4 <small>s</small></dd></div>
+        <div><dt>最高转速</dt><dd>9,000 <small>RPM</small></dd></div>
+      </dl>
+      <div id="pins"></div>
+      <aside id="details" aria-live="polite" hidden></aside>
+      <div class="lower">
+        <div id="gesture"></div>
+        <nav id="cameras" aria-label="镜头视角"></nav>
+        <div class="display-tools"></div>
+      </div>
+      <div id="toast" role="status"></div>
+    </section>
+    <section id="dock" aria-label="外观选配">
+      <div class="groups"></div>
+      <div class="checkout">
+        <button id="price" aria-label="查看预估参考价明细及车型说明"><span>预估参考价</span><strong></strong></button>
+        <div class="actions">
+          <button id="save" class="primary"></button>
+          <button id="capture" class="outline" aria-label="导出当前视图截图" data-tip="导出当前视图"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="summary" aria-labelledby="dialog-title"></dialog>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
