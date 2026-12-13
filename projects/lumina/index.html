@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#171513">
+    <link rel="icon" href="/lumina/mark.svg">
+    <link rel="preload" href="/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="description" content="LUMINA · 光之雕塑。转动三盏由代码塑造的仿生灯具，调节亮度与色温，观察光如何穿过瓷面、叶脉与珠光外壳。">
+    <meta property="og:title" content="LUMINA · Light Sculptures — Hayden Design">
+    <meta property="og:image" content="https://hayden-design.netlify.app/lumina/cover.webp">
+    <link rel="stylesheet" href="./src/gallery.css">
+    <title>LUMINA · 光之雕塑 — Hayden Design</title>
+  </head>
+  <body>
+    <main id="lumina" aria-label="Lumina 雕塑灯具展厅">
+      <canvas id="stage" aria-label="灯具三维模型，拖动旋转，滚轮或双指缩放" tabindex="0"></canvas>
+      <canvas id="still" aria-hidden="true" hidden></canvas>
+      <img id="photo" alt="" hidden>
+      <div class="status" role="status">LUMINA</div>
+
+      <header>
+        <a class="brand" href="%BASE_URL%#projects" aria-label="返回作品画廊" title="返回作品画廊">
+          <span data-icon="left"></span><img src="/lumina/mark.svg" alt="" width="44" height="44">LUMINA
+        </a>
+        <div class="tools">
+          <button id="language" aria-label="Switch to English">EN</button>
+          <div class="mode" role="group" aria-label="展厅光线">
+            <button data-icon="sun" data-tip="日间" id="day" aria-label="日间模式" aria-pressed="false"></button>
+            <button data-icon="moon" data-tip="夜间" id="night" aria-label="夜间模式" aria-pressed="true"></button>
+          </div>
+          <i class="rule"></i>
+          <button data-icon="expand" data-tip="全屏" id="fullscreen" aria-label="进入全屏"></button>
+        </div>
+      </header>
+
+      <section class="plaque" aria-label="作品信息">
+        <div class="details" aria-live="polite" aria-atomic="true">
+          <div class="index"><b id="number">01</b><i></i>03</div>
+          <h1>Vesper</h1>
+          <p id="idea"></p>
+          <ul id="materials" aria-label="材质"></ul>
+        </div>
+        <div class="arrows">
+          <button id="prev" aria-label="上一盏灯" data-icon="left"></button>
+          <button id="next" aria-label="下一盏灯" data-icon="right"></button>
+        </div>
+      </section>
+      <nav class="rail" aria-label="展品选择"></nav>
+
+      <footer>
+        <div class="gesture">
+          <span data-icon="orbit"></span>
+          <span><span id="rotate">拖动旋转</span> <em>·</em> <span id="zoom">滚轮缩放</span></span>
+        </div>
+        <section class="controls" aria-label="灯光控制">
+          <button id="power" aria-label="灯光开关" data-tip="关闭灯光" aria-pressed="true" data-icon="power"></button>
+          <i class="rule"></i>
+          <label class="dimmer">
+            <span data-icon="sun"></span>
+            <input id="brightness" type="range" aria-label="亮度" min="0" max="100" value="80" step="1">
+            <output for="brightness">80%</output>
+          </label>
+          <i class="rule"></i>
+          <div class="temps" role="group" aria-label="色温">
+            <button data-k="2400" data-tip="暖琥珀" aria-label="暖琥珀 2400 K" aria-pressed="false"><i></i>2400K</button>
+            <button data-k="3000" data-tip="暖白" aria-label="暖白 3000 K" aria-pressed="true"><i></i>3000K</button>
+            <button data-k="4500" data-tip="冷白" aria-label="冷白 4500 K" aria-pressed="false"><i></i>4500K</button>
+          </div>
+          <i class="rule"></i>
+          <button id="breathe" data-icon="pulse" aria-label="呼吸光" aria-pressed="false" data-tip="开启呼吸光"></button>
+        </section>
+        <button class="reset" id="reset" aria-label="重置视角"><span data-icon="reset"></span><span>重置视角</span></button>
+      </footer>
+      <noscript><style>.status{display:none}</style>请启用 JavaScript 以浏览三维灯具展厅。</noscript>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

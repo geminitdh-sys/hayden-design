@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import * as THREE from "three";
-import { ITEMS, SHELVES, casePath } from "../src/catalog/data";
+import { ITEMS, SHELVES, casePath, getItem } from "../src/catalog/data";
 import { CorridorWorld } from "../src/catalog/CorridorWorld";
 import { chapterAt, closestStop, nextStop, runwayPose, stops, dampProgress, workProgress, WINGS } from "../src/catalog/runwayMath";
 import { EXIT_ANGLE, PANORAMA, ROOM, TRACK_LENGTH, WORK_END, roomPoint, sanctuaryFov } from "../src/catalog/sanctuaryPath";
@@ -65,6 +65,13 @@ assert.equal(cockpit?.code, "02.02");
 assert.equal(cockpit.caseHref, "/projects/su7");
 assert.equal(casePath(cockpit, "en"), "/projects/su7?lang=en");
 assert.ok(cockpit.cover);
+const lumina = getItem("lumina");
+assert.equal(lumina?.code, "02.05");
+assert.equal(lumina.shelf, "product");
+assert.equal(lumina.cover, "/lumina/cover.webp");
+assert.equal(casePath(lumina, "zh"), "/projects/lumina/");
+assert.equal(casePath(lumina, "en"), "/projects/lumina/?lang=en");
+assert.equal(getItem("desktop-light"), lumina);
 assert.equal(OUTER_SLOTS, 15);
 assert.equal(INNER_SLOTS, 10);
 for (const [index, shelf] of SHELVES.entries()) {

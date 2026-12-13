@@ -41,8 +41,8 @@ export type CatalogShelf = {
 export const localized = (value: Localized, language: Language) => value[language];
 export function casePath(item: CatalogItem, language: Language) {
   if (!item.caseHref) return "projects.html#case/" + item.id;
-  // The SU7 case supports direct links in both languages, including across full page loads.
-  return item.caseHref === "/projects/su7" && language === "en" ? item.caseHref + "?lang=en" : item.caseHref;
+  const bilingual = item.caseHref === "/projects/su7" || item.caseHref === "/projects/lumina/";
+  return bilingual && language === "en" ? item.caseHref + "?lang=en" : item.caseHref;
 }
 const text = (zh: string, en: string): Localized => ({ zh, en });
 const accordions = (background: Localized, solution: Localized, output: Localized): CatalogAccordion[] => [
@@ -190,17 +190,17 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "desktop-light", shelf: "product", code: "02.05",
-        title: text("静域台灯", "Quiet Field Light"),
-        subtitle: text("工作空间照明的概念预览", "A workspace lighting concept"),
-        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
-        tools: ["Rhino", "Light study"],
-        summary: text("概念预览：围绕专注与休息的节奏，探索灯具姿态、触点与柔和反馈之间的关系。", "Concept preview: exploring lamp posture, touchpoints and gentle feedback around the rhythm of focus and rest."),
-        cover: null, videoUrl: null, duration: null,
+        id: "lumina", shelf: "product", code: "02.05",
+        title: text("LUMINA · 光之雕塑", "LUMINA · Light Sculptures"),
+        subtitle: text("三盏仿生灯具的交互展厅", "Three sculptural lamps in an interactive gallery"),
+        year: "2026", role: text("灯具设计 / 交互开发", "Lighting design / Creative development"),
+        tools: ["Three.js", "WebGL", "GLSL"],
+        summary: text("让光沿着瓷面铺开，穿过叶脉，从壳体的孔隙里透出来。转动三盏灯，试着改变亮度和色温，观察光怎样重新勾勒它们的轮廓。", "Light washes over ceramic, traces the veins of a leaf and slips through a shell. Turn each lamp and adjust the brightness and color temperature to see how the light redraws its silhouette."),
+        cover: "/lumina/cover.webp", videoUrl: null, duration: null, caseHref: "/projects/lumina/",
         accordions: accordions(
-          text("桌面照明是一种长期伴随人的产品，调节动作与视觉存在感需要保持克制。", "Desk lighting accompanies people over long periods; adjustment and visual presence should remain restrained."),
-          text("通过可辨识的转轴与手边触点，把光的方向、亮度与人的动作联系起来。", "Legible pivots and accessible controls connect light direction and brightness to physical actions."),
-          text("此条目预留形态、关节结构与照明场景的设计研究，尚未提供产品实图。", "Reserved for form, joint construction and lighting-scenario studies. Product photography is not yet supplied."),
+          text("关灯时，一盏灯靠什么留住目光？我从浪峰、垂叶和海螺里各取了一条曲线，先看它们在暗处的剪影，再决定让光从哪里出来。", "What catches the eye when a lamp is off? I drew a curve from a breaking wave, a drooping leaf and a seashell, then studied each silhouette before deciding where light should escape."),
+          text("Vesper 把两道灯口收进同一片瓷面。Vein 用金属细肋托起一片磨砂玻璃。Nacre 的外壳开了 36 个错列的孔，从不同角度看，露出的内芯也随之变化。", "Two openings meet in one continuous ceramic surface in Vesper. Fine metal ribs carry a leaf of frosted glass in Vein. The 36 staggered apertures in Nacre reveal different parts of its core as you move around it."),
+          text("三盏灯均用代码建模。切换作品时保留调光设置，可以在同一束暖光下比较三种材质，也可以开启呼吸光，观察光斑在展台上的变化。", "All three forms are modeled in code. The dimmer holds its setting between pieces so you can compare materials under the same light. In breathing mode, watch the pool of light on the plinth expand and recede."),
         ),
       },
     ],
@@ -296,6 +296,7 @@ export function getShelf(id: ShelfId): CatalogShelf {
   return SHELVES.find(shelf => shelf.id === id)!;
 }
 const legacyIds: Record<string, string> = {
+  "desktop-light": "lumina",
   "material-dialogue": "bioflow-system",
   "interface-rhythm": "pawmind-film",
   "quiet-machines": "ambient-cooling",

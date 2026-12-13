@@ -385,7 +385,7 @@ export function createCatalogCanvas(item: CatalogItem, language: Language): HTML
   if (item.shelf === "video") {
     const variant = Math.max(0, shelf.items.findIndex(candidate => candidate.id === item.id));
     videoDiagram(ctx, variant, item, language);
-  } else if (["haier", "ctc-device", "tactile-dial", "modular-sensor", "desktop-light"].includes(item.id)) {
+  } else if (["haier", "ctc-device", "tactile-dial", "modular-sensor", "lumina"].includes(item.id)) {
     productDiagram(ctx, item.id, language);
   } else {
     uiDiagram(ctx, item.id, language);
