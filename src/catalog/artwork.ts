@@ -175,22 +175,28 @@ function uiDiagram(ctx: Context, id: string, language: Language) {
     line(ctx, [[58, 96], [145, 96], [145, 7], [250, 7], [250, -71], [358, -71]], .75, accentOf(ctx), 3);
     dot(ctx, 58, 96, 5); dot(ctx, 358, -71, 4);
     label(ctx, zh ? "任务优先 / 场景示意" : "TASK FIRST / SCENARIO STUDY", -386, -140, 12);
-  } else {
+  } else if (id === "soma") {
+    // The frame remains recognizable while the lakeside cover is loading.
     screen(ctx, -418, -198, 836, 396);
-    line(ctx, [[-211, -167], [-211, 198]], .2);
-    label(ctx, zh ? "观察索引" : "OBSERVATIONS", -389, -130, 12);
-    [0, 1, 2, 3, 4].forEach(i => {
-      arc(ctx, -378, -89 + i * 44, 4, 0, Math.PI * 2, i === 1 ? .8 : .35, i === 1 ? accentOf(ctx) : inkOf(ctx));
-      line(ctx, [[-360, -89 + i * 44], [-257 + (i % 2) * 15, -89 + i * 44]], .3, inkOf(ctx), 2);
-    });
-    line(ctx, [[-147, -96], [-147, 123]], .25, accentOf(ctx));
-    [0, 1, 2].forEach(i => {
-      dot(ctx, -147, -92 + i * 103, 3);
-      rect(ctx, -119, -122 + i * 103, 491, 82, .25);
-      label(ctx, [`OBS / 0${i + 1}`, `NOTE / 0${i + 1}`, `LINK / 0${i + 1}`][i], -99, -96 + i * 103, 12);
-      line(ctx, [[-99, -77 + i * 103], [319 - i * 56, -77 + i * 103]], .35, inkOf(ctx), 2);
-      line(ctx, [[-99, -62 + i * 103], [217 + i * 28, -62 + i * 103]], .18, inkOf(ctx), 1);
-    });
+    for (const side of [-1, 1]) {
+      const x = (v: number) => side * v;
+      line(ctx, [[x(404), -185], [x(284), -112], [x(284), 105], [x(404), 185]], .39);
+      line(ctx, [[x(403), 44], [x(119), 44]], .25);
+      line(ctx, [[x(403), -21], [x(306), -71], [x(200), -18], [x(167), -30], [x(119), -5]], .4);
+      line(ctx, [[x(405), 105], [x(108), 105]], .27);
+      line(ctx, [[x(135), -184], [x(92), -112]], .5, accentOf(ctx));
+    }
+    rect(ctx, -84, -98, 168, 192, .78, inkOf(ctx), 76);
+    for (let j = -3; j < 4; j++) {
+      const wave: Point[] = Array.from({length: 77}, (_, i) =>
+        [2*i - 76, 15*Math.sin(i/13 + j*.2) + 5*j] as const);
+      line(ctx, wave, .8 - Math.abs(j)*.12, j ? inkOf(ctx) : accentOf(ctx));
+    }
+    ctx.save();
+    ctx.scale(1, .18);
+    arc(ctx, 0, 786, 86, 0, Math.PI*2, .67, accentOf(ctx), 3);
+    ctx.restore();
+    label(ctx, "SOMA", 0, -140, 16, inkOf(ctx), .72, "center");
   }
 }
 

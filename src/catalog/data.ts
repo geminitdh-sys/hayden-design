@@ -116,17 +116,19 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "field-notes", shelf: "uiux", code: "01.05",
-        title: text("田野笔记", "Field Notes"),
-        subtitle: text("面向观察与归纳的概念预览", "A concept for observation and synthesis"),
-        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
-        tools: ["Figma", "Information architecture"],
-        summary: text("概念预览：把现场片段、访谈线索与设计假设连接起来，帮助研究过程保留情境与证据。", "Concept preview: connecting field observations, interview cues and design hypotheses while preserving context and evidence."),
-        cover: null, videoUrl: null, duration: null,
+        id: "soma", shelf: "uiux", code: "01.05",
+        title: text("SOMA · 空间智能住宅", "SOMA · Spatial Home"),
+        subtitle: text("让湖风吹进客厅", "Let the lake breeze in"),
+        year: "2026", role: text("空间交互设计 / 3D 原型", "Spatial interaction design / 3D prototyping"),
+        tools: ["Three.js", "WebGL", "GLSL"],
+        summary: text("唤醒悬浮在客厅中央的 SOMA，打开天穹。八块顶棚沿导轨收起，阳光落在地面，橄榄树的叶片随湖风轻晃。试着切换到极夜星空，抬头看银河。", "Wake SOMA at the center of the room and open the roof. Eight panels slide back, sunlight crosses the floor and a lake breeze stirs the olive tree. Switch to night and look up at the Milky Way."),
+        cover: "/soma/cover.webp", videoUrl: "/soma/tour.mp4", duration: "00:20", muted: true,
+        caseHref: "/projects/soma/",
+        exhibitLink: text("进入 3D 住宅", "Explore the home in 3D"),
         accordions: accordions(
-          text("分散的文字、图片与录音容易脱离原始观察情境，难以回溯设计判断的来源。", "Scattered notes, images and recordings can lose the context needed to trace a design judgment."),
-          text("以事件为单位组织材料，用标签、关联与版本记录呈现从观察到判断的过程。", "Materials are organized around events, with tags, links and revision history tracing observations into interpretations."),
-          text("此条目为案例占位，预留信息架构、任务路径及研究工具原型。", "A case placeholder reserved for information architecture, task flows and a research-tool prototype."),
+          text("当家能够主动照看自己，人还需要决定什么？我把一座山湖住宅作为试验场，探索如何让居住者表达意图、感知空间的回应，也能随时收回授权。", "What decisions stay with us when a home can look after itself? This lakeside house explores how residents can express an intent, see the response and take back control."),
+          text("靠近悬浮体，光纹会跟随指尖。你可以让玻璃雾化，也可以召唤微机群。把权限调到静默观察，机器人仍会巡检，但会停止回收微粒。", "Move closer and light ripples follow your touch. Frost the glass or call the microbots. Set autonomy to Observer and the bots continue to inspect the room while particle collection stops."),
+          text("用 Three.js 构建住宅，以着色器模拟晶体折射、湖面波光与流动的云。顶棚开度同时影响室内天光、微尘与枝叶。温度、空气和巡检数据均为模拟。", "I built the room in Three.js and used shaders for refraction, moving clouds and glints on the lake. The roof opening drives daylight, drifting dust and leaf movement. Temperature, air and inspection readings are simulated."),
         ),
       },
     ],
@@ -300,6 +302,7 @@ export function getShelf(id: ShelfId): CatalogShelf {
   return SHELVES.find(shelf => shelf.id === id)!;
 }
 const legacyIds: Record<string, string> = {
+  "field-notes": "soma",
   "modular-sensor": "aeris",
   "desktop-light": "lumina",
   "material-dialogue": "bioflow-system",
