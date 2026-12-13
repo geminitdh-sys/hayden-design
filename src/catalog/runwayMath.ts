@@ -8,6 +8,9 @@ const smooth = (v: number) => { const t = clamp(v); return t*t*(3-2*t); };
 const FIRST_ANGLE = itemPlacement(0, 0).angle;
 export const workProgress = (shelf: number, item: number) =>
   (FIRST_ANGLE - itemPlacement(shelf, item).angle) * WORK_ARC_SCALE * WALK_RADIUS / TRACK_LENGTH;
+// An inside-wall work can precede the first outside-wall work in a gallery.
+export const shelfProgress = SHELVES.map((shelf, s) =>
+  Math.min(...shelf.items.map((_, i) => workProgress(s, i))));
 export const stops = [
   ...SHELVES.flatMap((shelf, s) => shelf.items.map((item, i) => ({ id: item.id, progress: workProgress(s, i) }))),
   ...WINGS.map(wing => ({ id: wing.id, progress: wing.center })),
@@ -20,7 +23,7 @@ export function nextStop(p: number, direction: number) {
     : [...stops].reverse().find(stop => stop.progress < p-.002)?.progress ?? 0;
 }
 export function chapterAt(p: number) {
-  if (p < WORK_END) return SHELVES[p+.0002 >= workProgress(2,0) ? 2 : p+.0002 >= workProgress(1,0) ? 1 : 0].id;
+  if (p < WORK_END) return SHELVES[p+.0002 >= shelfProgress[2] ? 2 : p+.0002 >= shelfProgress[1] ? 1 : 0].id;
   if (p < PANORAMA) return "threshold";
   if (p < WINGS[0].center - .015) return "panorama";
   return WINGS.reduce((a,b) => Math.abs(a.center-p) < Math.abs(b.center-p) ? a : b).id;

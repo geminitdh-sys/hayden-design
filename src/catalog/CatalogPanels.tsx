@@ -150,14 +150,14 @@ export function CatalogDetail({ item, language, onSelect, onBack, onViewInRoom, 
             {item.duration && <div><dt>{en ? "DURATION" : "时长 / DURATION"}</dt><dd>{item.duration}</dd></div>}
           </dl>
           <p className="catalog-case-summary">{localized(item.summary, language)}</p>
-          {item.id === "lumina" && <a className="catalog-complete-case" href={assetUrl(casePath(item, language))}>{en ? "Enter the 3D gallery" : "进入 3D 灯具展厅"}<ArrowUpRight size={17} /></a>}
+          {item.exhibitLink && <a className="catalog-complete-case" href={assetUrl(casePath(item, language))}>{localized(item.exhibitLink, language)}<ArrowUpRight size={17} /></a>}
           <div className="catalog-case-accordions">
             {item.accordions.map((accordion, index) => <details key={`${item.id}-${accordion.id}`} open={index === 0}>
               <summary><span className="catalog-accordion-number">{String(index + 1).padStart(2, "0")}</span><span>{localized(accordion.title, language)}</span><Plus size={15} aria-hidden="true" /></summary>
               <div className="catalog-accordion-body"><p>{localized(accordion.body, language)}</p></div>
             </details>)}
           </div>
-          {item.caseHref && item.id !== "lumina" && <a className="catalog-complete-case" href={assetUrl(casePath(item, language))}>{en ? "Read the full case study" : "阅读完整案例"}<ArrowUpRight size={17} /></a>}
+          {item.caseHref && !item.exhibitLink && <a className="catalog-complete-case" href={assetUrl(casePath(item, language))}>{en ? "Read the full case study" : "阅读完整案例"}<ArrowUpRight size={17} /></a>}
         </article>
       </div>
       <section className="catalog-related" aria-labelledby="catalog-related-title">

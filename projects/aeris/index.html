@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8fa">
+  <meta name="description" content="在三维场景中观察 Aeris One 的佩戴效果，移动焦点，调节专注度，看光如何沿透明镜罩汇聚。">
+  <meta property="og:title" content="Aeris One · Attention-Aware VR Headset — Hayden Design">
+  <meta property="og:image" content="https://hayden-design.netlify.app/aeris/cover.webp">
+  <link rel="icon" type="image/svg+xml" href="%BASE_URL%aeris/mark.svg">
+  <link rel="stylesheet" href="./src/style.css">
+  <title data-en="Aeris One · Attention-Aware VR Headset — Hayden Design">Aeris One · AI 注意力感知头显 — Hayden Design</title>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.45" stroke-width="2"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v5h5M4.5 10a8 8 0 1 1 .8 6"/></symbol>
+    <symbol id="i-iso" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="i-front" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M8 4v16" opacity=".42"/></symbol>
+    <symbol id="i-side" viewBox="0 0 24 24"><path d="M4 6h10v14H4zM14 6l6-3v14l-6 3M4 6l6-3h10"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q5.8 5.5 12 5.5T22 12Q18.2 18.5 12 18.5T2 12Z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.7"/><circle cx="12" cy="12" r="2.8"/><path d="M12 2v3.5m0 13V22M2 12h3.5m13 0H22"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3.5 8.5V6A2.5 2.5 0 0 1 6 3.5h2.5m7 0H18A2.5 2.5 0 0 1 20.5 6v2.5m0 7V18a2.5 2.5 0 0 1-2.5 2.5h-2.5m-7 0H6A2.5 2.5 0 0 1 3.5 18v-2.5M2 12h20"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M14 17c4.9-.5 8-2.3 8-5s-4.5-5.1-10-5.1S2 9.3 2 12s3.3 4.5 7.5 5m-3.8-3.8L9.5 17l-4 3"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  </svg>
+
+  <main id="viewer" class="intro" aria-label="Aeris One 三维交互展示">
+    <canvas id="stage" aria-label="拖动旋转头显，滚轮缩放，指向镜罩移动焦点"></canvas>
+    <header>
+      <a class="brand" href="%BASE_URL%#projects" aria-label="返回作品画廊" title="返回作品画廊">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        <svg viewBox="0 0 44 34" fill="currentColor" aria-hidden="true"><path d="M1 31 17.4 3.8a5.4 5.4 0 0 1 9.2 0L43 31H32.7L22 12.6 11.2 31Z"/><path d="m15.7 31 6.3-10.9L28.3 31Z"/></svg>
+        AERIS
+      </a>
+      <div class="actions">
+        <button id="language" lang="en" aria-label="Switch to English">EN</button>
+        <button id="replay" title="重播佩戴展示" aria-label="重播佩戴展示" hidden>
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.4-3.4Z" fill="currentColor" stroke-width="1.2"/></svg><span data-en="Replay intro">佩戴展示</span>
+        </button>
+        <button id="help" aria-haspopup="dialog" aria-label="交互指南" title="交互指南"><svg class="icon"><use href="#i-info"/></svg><span data-en="Guide">交互指南</span></button>
+        <i class="divider"></i>
+        <button id="fullscreen" aria-label="全屏展示" title="全屏展示"><svg class="icon"><use href="#i-expand"/></svg></button>
+      </div>
+    </header>
+    <div class="heading">
+      <h1>Aeris One</h1>
+      <p data-en="Attention-aware VR headset">AI 注意力感知头显</p>
+    </div>
+    <div id="opening" hidden>
+      <button id="pause" aria-label="暂停佩戴展示">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="22" cy="22" r="20" opacity=".18" stroke-width="1.6"/>
+          <circle id="elapsed" cx="22" cy="22" r="20" stroke-width="1.8" pathLength="1" stroke-dasharray="1" transform="rotate(-90 22 22)"/>
+          <path class="pause-icon" d="M18.7 16v12m6.6-12v12" stroke-width="3" stroke-linecap="round"/>
+          <path class="play-icon" d="M18 15v14l11-7Z" fill="currentColor" stroke-linejoin="round"/>
+        </svg>
+        <span data-en="Fit preview">佩戴展示</span>
+      </button>
+      <button id="enter"><span data-en="Explore in 3D">进入交互</span><svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div>
+    <aside class="panel" aria-label="交互控制">
+      <div class="row title">
+        <label for="focus"><svg class="icon"><use href="#i-target"/></svg><span data-en="Focus">专注度</span></label>
+        <span class="status" role="status" id="status">聚焦中</span>
+      </div>
+      <div class="readout">
+        <output for="focus" aria-live="off"><span id="level">72</span><small>%</small></output>
+        <svg id="wave" viewBox="0 0 158 46" aria-hidden="true" preserveAspectRatio="none">
+          <defs><linearGradient id="fade"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".2" stop-color="currentColor"/><stop offset=".84" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+          <g fill="none" stroke="url(#fade)" stroke-linecap="round" stroke-linejoin="round"><path opacity=".22"/><path opacity=".45"/><path stroke-width="1.65"/></g>
+        </svg>
+      </div>
+      <input type="range" min="0" max="100" value="72" id="focus">
+      <div class="options">
+        <div class="row">
+          <span><svg class="icon"><use href="#i-sun"/></svg><span data-en="Lighting">光线模式</span></span>
+          <div class="modes" role="group" aria-label="光线模式">
+            <button data-light="0" aria-pressed="true" data-en="Studio">棚拍</button>
+            <button data-light="1" aria-pressed="false" data-en="Dark">暗场</button>
+          </div>
+        </div>
+        <div class="row">
+          <span id="scan-label"><svg class="icon"><use href="#i-scan"/></svg><span data-en="Waveguide scan">光波导扫描</span></span>
+          <button role="switch" aria-checked="true" aria-labelledby="scan-label" id="scan"></button>
+        </div>
+      </div>
+    </aside>
+    <nav aria-label="相机视角">
+      <div class="presets">
+        <button data-view="0" aria-pressed="true" title="45° 透视"><svg class="icon"><use href="#i-iso"/></svg><span data-en="45°">透视</span></button>
+        <button data-view="1" aria-pressed="false"><svg class="icon"><use href="#i-front"/></svg><span data-en="Front">正面</span></button>
+        <button data-view="2" aria-pressed="false"><svg class="icon"><use href="#i-side"/></svg><span data-en="Side">侧面</span></button>
+      </div>
+      <button id="reset" aria-label="重置视角" title="重置视角"><svg class="icon"><use href="#i-reset"/></svg></button>
+    </nav>
+    <div class="hints" aria-hidden="true">
+      <span><svg class="icon"><use href="#i-rotate"/></svg><span data-en="Drag to orbit">拖动旋转</span></span>
+      <span><svg class="icon"><use href="#i-zoom"/></svg><span data-en="Scroll to zoom">滚轮缩放</span></span>
+      <span><svg class="icon"><use href="#i-eye"/></svg><span data-en="Hover to focus">悬停聚焦</span></span>
+    </div>
+    <div id="loading" role="status">正在加载光学模型</div>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="row">
+      <h2 id="guide-title" data-en="Interaction guide">交互指南</h2>
+      <button id="close" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <dl>
+      <dt><svg class="icon"><use href="#i-rotate"/></svg><span data-en="Explore the headset">观察头显</span></dt>
+      <dd data-en="Drag to rotate. Scroll or pinch to zoom. Choose a preset angle or reset the view to return to 45°.">拖动旋转，滚轮或双指缩放。选择预设视角，或按复位按钮回到初始视角。</dd>
+      <dt><svg class="icon"><use href="#i-eye"/></svg><span data-en="Shift your focus">移动焦点</span></dt>
+      <dd data-en="Hover over the visor or tap it to move the focal point. Raise the focus level to see light converge at the center of the tracking ring.">将指针移到透明镜罩上，或轻触镜罩。提高专注度后，锁定环会追随焦点，光波向环心汇聚。</dd>
+      <dt><svg class="icon"><use href="#i-scan"/></svg><span data-en="Adjust the light">调节光效</span></dt>
+      <dd data-en="At 0% focus, the visor pulses softly. Switch to dark lighting to see the light paths, or turn off the scan to pause the flow.">专注度降至 0% 时，仅保留呼吸微光。切换到暗场可看清光路，关闭扫描可暂停流光。</dd>
+    </dl>
+    <p data-en="This prototype simulates attention using a pointer and slider. It collects no eye movement or brain activity data.">本原型用指针和滑块模拟注意力，不采集眼动或脑电数据。</p>
+  </dialog>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

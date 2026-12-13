@@ -26,6 +26,8 @@ export type CatalogItem = {
   accordions: CatalogAccordion[];
   /** Existing full case-study route, when available. */
   caseHref?: string;
+  /** An interactive exhibit opens from the introduction, ahead of the design notes. */
+  exhibitLink?: Localized;
 };
 export type CatalogShelf = {
   id: ShelfId;
@@ -41,7 +43,7 @@ export type CatalogShelf = {
 export const localized = (value: Localized, language: Language) => value[language];
 export function casePath(item: CatalogItem, language: Language) {
   if (!item.caseHref) return "projects.html#case/" + item.id;
-  const bilingual = item.caseHref === "/projects/su7" || item.caseHref === "/projects/lumina/";
+  const bilingual = item.caseHref === "/projects/su7" || !!item.exhibitLink;
   return bilingual && language === "en" ? item.caseHref + "?lang=en" : item.caseHref;
 }
 const text = (zh: string, en: string): Localized => ({ zh, en });
@@ -176,17 +178,18 @@ export const SHELVES: CatalogShelf[] = [
         ),
       },
       {
-        id: "modular-sensor", shelf: "product", code: "02.04",
-        title: text("模块感知器", "Modular Sensor"),
-        subtitle: text("环境设备的概念预览", "An environmental device concept"),
-        year: "2026", role: text("概念预留 / 待补充", "Concept placeholder / To be documented"),
-        tools: ["Rhino", "CMF study"],
-        summary: text("概念预览：用模块化结构表达安装、维护与反馈，探索小型环境感知设备在空间中的存在方式。", "Concept preview: modular structure expresses installation, maintenance and feedback for a compact environmental sensing device."),
-        cover: null, videoUrl: null, duration: null,
+        id: "aeris", shelf: "product", code: "02.04",
+        title: text("Aeris One · VR 头显", "Aeris One · VR Headset"),
+        subtitle: text("用光波导呈现注意力变化", "Visualizing attention through optical waveguides"),
+        year: "2026", role: text("产品设计 / 交互开发", "Product design / Creative development"),
+        tools: ["Three.js", "WebGL", "GLSL"],
+        summary: text("移动指针，模拟视线落在镜罩上的位置。提高专注度，细小的光点沿着玻璃里的刻线向焦点汇聚。调低专注度，镜罩上只剩缓慢起伏的微光。", "Move the pointer across the visor to simulate a shifting gaze. Raise the focus level and points of light travel along the etched lines toward your target. Lower it and the glass returns to a slow pulse."),
+        cover: "/aeris/cover.webp", videoUrl: null, duration: null, caseHref: "/projects/aeris/",
+        exhibitLink: text("体验 3D 头显", "Explore the headset in 3D"),
         accordions: accordions(
-          text("在公共空间中，设备既需要被识别，也需要让安装与维护步骤容易理解。", "Devices in shared spaces need to be recognizable, with understandable installation and maintenance steps."),
-          text("通过分层壳体、状态光与可拆卸模块，让产品结构与使用逻辑相互对应。", "Layered housings, status light and removable modules connect physical structure with use."),
-          text("此条目用于后续补入工业设计草图、结构表达与 CMF 方案，目前为独立概念占位。", "An independent concept placeholder for future industrial-design sketches, construction studies and CMF proposals."),
+          text("头显怎样回应一次短暂的注视，又不打断眼前的任务？我把提示藏进透明镜罩，让焦点环随专注度的提高逐渐变得清晰。", "How can a headset acknowledge a glance without interrupting the task? I embedded the cue in the glass, letting the focus ring come into view as attention builds."),
+          text("开场用白色人台展示镜罩与鼻梁、太阳穴的贴合关系。人台淡出后，转动头显，可以看到透明镜罩怎样过渡到白色侧臂和编织头带。", "A white mannequin shows the fit at the nose and temples. As it fades, rotate the headset to follow the transition from the clear visor to the white arms and woven band."),
+          text("在棚拍与暗场间切换，比较玻璃反射和冰蓝光波导的可见度。原型通过指针或触控模拟视线，专注度由滑块控制，不采集眼动或生理信号。", "Switch between studio and dark lighting to compare reflections and the blue waveguides. Pointer or touch input simulates gaze, and a slider sets focus. The prototype collects no eye-tracking or biometric data."),
         ),
       },
       {
@@ -197,6 +200,7 @@ export const SHELVES: CatalogShelf[] = [
         tools: ["Three.js", "WebGL", "GLSL"],
         summary: text("让光沿着瓷面铺开，穿过叶脉，从壳体的孔隙里透出来。转动三盏灯，试着改变亮度和色温，观察光怎样重新勾勒它们的轮廓。", "Light washes over ceramic, traces the veins of a leaf and slips through a shell. Turn each lamp and adjust the brightness and color temperature to see how the light redraws its silhouette."),
         cover: "/lumina/cover.webp", videoUrl: null, duration: null, caseHref: "/projects/lumina/",
+        exhibitLink: text("进入 3D 灯具展厅", "Enter the 3D gallery"),
         accordions: accordions(
           text("关灯时，一盏灯靠什么留住目光？我从浪峰、垂叶和海螺里各取了一条曲线，先看它们在暗处的剪影，再决定让光从哪里出来。", "What catches the eye when a lamp is off? I drew a curve from a breaking wave, a drooping leaf and a seashell, then studied each silhouette before deciding where light should escape."),
           text("Vesper 把两道灯口收进同一片瓷面。Vein 用金属细肋托起一片磨砂玻璃。Nacre 的外壳开了 36 个错列的孔，从不同角度看，露出的内芯也随之变化。", "Two openings meet in one continuous ceramic surface in Vesper. Fine metal ribs carry a leaf of frosted glass in Vein. The 36 staggered apertures in Nacre reveal different parts of its core as you move around it."),
@@ -296,6 +300,7 @@ export function getShelf(id: ShelfId): CatalogShelf {
   return SHELVES.find(shelf => shelf.id === id)!;
 }
 const legacyIds: Record<string, string> = {
+  "modular-sensor": "aeris",
   "desktop-light": "lumina",
   "material-dialogue": "bioflow-system",
   "interface-rhythm": "pawmind-film",

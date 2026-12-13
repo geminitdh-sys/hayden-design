@@ -65,6 +65,14 @@ assert.equal(cockpit?.code, "02.02");
 assert.equal(cockpit.caseHref, "/projects/su7");
 assert.equal(casePath(cockpit, "en"), "/projects/su7?lang=en");
 assert.ok(cockpit.cover);
+const aeris = getItem("aeris");
+assert.equal(aeris?.code, "02.04");
+assert.equal(aeris.shelf, "product");
+assert.equal(aeris.cover, "/aeris/cover.webp");
+assert.ok(aeris.exhibitLink);
+assert.equal(casePath(aeris, "zh"), "/projects/aeris/");
+assert.equal(casePath(aeris, "en"), "/projects/aeris/?lang=en");
+assert.equal(getItem("modular-sensor"), aeris);
 const lumina = getItem("lumina");
 assert.equal(lumina?.code, "02.05");
 assert.equal(lumina.shelf, "product");
@@ -78,6 +86,7 @@ for (const [index, shelf] of SHELVES.entries()) {
   assert.equal(shelf.items.length, 5);
   shelf.items.forEach((item, i) => {
     assert.equal(item.shelf, shelf.id);
+    assert.equal(chapterAt(workProgress(index, i)), shelf.id, item.id + " should be in its own gallery");
     assert.equal(item.code, `0${shelf.index}.0${i + 1}`);
   });
   const positions = shelf.items.map((_, itemIndex) => itemPlacement(index, itemIndex));

@@ -8,7 +8,7 @@ import About from "../components/AboutSection";
 import Contact from "../components/ContactSection";
 import { CatalogList } from "./CatalogPanels";
 import { SHELVES, casePath, localized, type CatalogItem } from "./data";
-import { chapterAt, clamp, closestStop, stops, WINGS, WORK_END, workProgress } from "./runwayMath";
+import { chapterAt, clamp, closestStop, stops, WINGS, WORK_END, shelfProgress } from "./runwayMath";
 import type { CorridorHandle } from "./CorridorScene";
 import "./catalog.css";
 
@@ -39,11 +39,12 @@ export default function RunwayExhibition({root, reading, mobile, failed, setList
   }, [motionPreference]);
   const corridor = useRef<CorridorHandle>(null);
   const viewport = useRef<HTMLDivElement>(null);
-  const [chapter, setChapter] = useState<ReturnType<typeof chapterAt>>("uiux");
+  const [walkChapter, setChapter] = useState<ReturnType<typeof chapterAt>>("uiux");
   const [focus, setFocus] = useState<CatalogItem | null>(null);
   const [hover, setHover] = useState<CatalogItem | null>(null);
   const [ready, setReady] = useState(false);
-  const lastChapter = useRef(chapter);
+  const chapter = focus?.shelf ?? walkChapter;
+  const lastChapter = useRef(walkChapter);
   const pointerLabel = useRef<HTMLSpanElement>(null);
   const lastProgress = useRef(0);
   const runwayBounds = useRef({top:0,distance:1});
@@ -152,7 +153,7 @@ export default function RunwayExhibition({root, reading, mobile, failed, setList
       pointerLabel.current.style.top = point.y - rect.top + "px";
     }
   };
-  const selectShelf = (index: number) => scroll(workProgress(index,0), true);
+  const selectShelf = (index: number) => scroll(shelfProgress[index], true);
   const fallbackToList = () => {
     pending.current = target();
     onFailure();

@@ -258,22 +258,21 @@ function productDiagram(ctx: Context, id: string, language: Language) {
     dimension(ctx, -370, 198, 293, zh ? "旋转输入" : "ROTARY INPUT");
     dimension(ctx, 109, 137, 264, zh ? "侧视图" : "SIDE ELEVATION");
     label(ctx, zh ? "按压 / 阻尼 / 反馈" : "PRESS / RESISTANCE / FEEDBACK", 109, 194, 12);
-  } else if (id === "modular-sensor") {
-    const x = -323, width = 220, depth = 99;
-    isoBox(ctx, x, -171, width, 44, depth, .65);
-    isoBox(ctx, x, -53, width, 71, depth, .45);
-    isoBox(ctx, x, 92, width, 43, depth, .6);
-    ctx.setLineDash([4, 7]);
-    line(ctx, [[x, -124], [x, 92]], .3);
-    line(ctx, [[x + width, -124], [x + width, 92]], .3);
-    ctx.setLineDash([]);
-    dot(ctx, x + 172, -152, 4);
-    line(ctx, [[x + 92, -19], [x + 150, -19]], .75, accentOf(ctx), 2);
-    rect(ctx, 137, -170, 208, 208, .48, inkOf(ctx), 17);
-    [0, 1, 2, 3, 4].forEach(i => line(ctx, [[161, -138 + i * 20], [313, -138 + i * 20]], .19));
-    arc(ctx, 241, -3, 9, 0, Math.PI * 2, .7, accentOf(ctx));
-    rect(ctx, 137, 93, 208, 43, .37);
-    dimension(ctx, 137, 199, 208, zh ? "模块 / 可维护" : "MODULAR / SERVICEABLE");
+  } else if (id === "aeris") {
+    const visor: Point[] = [[-360, -92], [-315, -121], [-185, -130], [-55, -121], [-10, -92], [-13, 47], [-42, 89], [-116, 88], [-185, 35], [-254, 88], [-328, 89], [-357, 47], [-360, -92]];
+    line(ctx, visor, .75);
+    for (const side of [-1, 1]) {
+      const eye = -185 + side * 90;
+      for (let r = 20; r < 60; r += 16) arc(ctx, eye, -22, r, 0, Math.PI * 2, .38, accentOf(ctx));
+      for (let i = -3; i <= 3; i++) {
+        line(ctx, [[eye + side * 82, -22 + i * 16], [eye + side * 47, -22 + i * 16], [eye, -22 + i * 4]], .42);
+      }
+    }
+    arc(ctx, 211, -18, 122, 0, Math.PI * 2, .5);
+    arc(ctx, 211, -18, 109, 0, Math.PI * 2, .26);
+    arc(ctx, 211, -30, 152, Math.PI * .12, Math.PI * .88, .9, accentOf(ctx), 3);
+    dimension(ctx, -360, 194, 350, zh ? "光波导 / 正面" : "WAVEGUIDE / FRONT");
+    dimension(ctx, 89, 194, 244, zh ? "头带 / 俯视" : "HEADBAND / TOP");
   } else {
     line(ctx, [[-378, 145], [-171, 145], [-157, 157], [-392, 157], [-378, 145]], .6);
     line(ctx, [[-279, 145], [-279, 45], [-348, -73], [-337, -80], [-266, 41], [-266, 145]], .55);
@@ -385,7 +384,7 @@ export function createCatalogCanvas(item: CatalogItem, language: Language): HTML
   if (item.shelf === "video") {
     const variant = Math.max(0, shelf.items.findIndex(candidate => candidate.id === item.id));
     videoDiagram(ctx, variant, item, language);
-  } else if (["haier", "ctc-device", "tactile-dial", "modular-sensor", "lumina"].includes(item.id)) {
+  } else if (["haier", "ctc-device", "tactile-dial", "aeris", "lumina"].includes(item.id)) {
     productDiagram(ctx, item.id, language);
   } else {
     uiDiagram(ctx, item.id, language);
