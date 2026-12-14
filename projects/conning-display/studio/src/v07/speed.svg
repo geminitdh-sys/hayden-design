@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="224" viewBox="24 584 450 224" fill="none"><defs><clipPath id="clip17_46927_2005">
+<rect width="58" height="19" fill="white" transform="translate(40 596)" />
+</clipPath>
+<clipPath id="clip18_46927_2005">
+<rect width="58" height="19" fill="white" transform="translate(40 596)" />
+</clipPath>
+<clipPath id="clip19_46927_2005">
+<rect width="417" height="99" fill="white" transform="translate(40.5 653.5)" />
+</clipPath>
+<clipPath id="clip20_46927_2005">
+<rect width="108" height="39" fill="white" transform="translate(338.5 651)" />
+</clipPath>
+<clipPath id="clip21_46927_2005">
+<rect x="338.5" y="660" width="94" height="24" rx="4" fill="white" />
+</clipPath>
+<clipPath id="clip22_46927_2005">
+<rect width="108" height="39" fill="white" transform="translate(338.5 717)" />
+</clipPath>
+<clipPath id="clip23_46927_2005">
+<rect x="338.5" y="726" width="94" height="24" rx="4" fill="white" />
+</clipPath>
+</defs><g id="AOI / Speed_S1">
+<rect x="24.5" y="584.5" width="449" height="223" rx="11.5" fill="#EAEAEA" />
+<rect x="24.5" y="584.5" width="449" height="223" rx="11.5" stroke="#CBD5DB" />
+<g id="Legends">
+<g id="LineLegends" clip-path="url(#clip17_46927_2005)">
+<g id="Legend" clip-path="url(#clip18_46927_2005)">
+<text id="Speed" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0.12em"><tspan x="40" y="611.318">Speed</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2177">
+<g id="Frame 2185">
+<g id="container-output_2" clip-path="url(#clip19_46927_2005)">
+<g id="container-data">
+<g id="container-output_3">
+<g id="contianer-value_2">
+<g id="Frame 2189">
+<text id="SOG" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0.12em"><tspan x="62.0819" y="676.318">SOG</tspan></text>
+</g>
+<g id="Frame 2195">
+<g id="text-value_2">
+<g id="value-actual_6">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="193.098" y="680.682">2.2</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="193.098" y="680.682">2.2</tspan></text>
+</g>
+</g>
+<text id="kn_4" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="240.453" y="674.864">kn</tspan></text>
+</g>
+<g id="Frame 2191" clip-path="url(#clip20_46927_2005)">
+<g id="Frame 2193_3">
+<g clip-path="url(#clip21_46927_2005)">
+<rect x="338.5" y="660" width="94" height="24" rx="4" fill="#DADADA" />
+<text id="GPS 1_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="354.312" y="677.818">GPS 1</tspan></text>
+<g id="options-icon_3">
+<path id="Icon_3" d="M415.5 670L420.5 675L425.5 670H415.5Z" fill="black" fill-opacity="0.42" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 6504">
+<rect width="404" height="1" transform="translate(44.5 703)" fill="#C2C2C2" />
+</g>
+<g id="contianer-value_3">
+<g id="Frame 2189_2">
+<text id="STW" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0.12em"><tspan x="60.3006" y="742.318">STW</tspan></text>
+</g>
+<g id="Frame 2195_2">
+<g id="text-value_3">
+<g id="value-actual_7">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="196.152" y="746.682">3.1</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="196.152" y="746.682">3.1</tspan></text>
+</g>
+</g>
+<text id="kn_5" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="237.453" y="740.864">kn</tspan></text>
+</g>
+<g id="Frame 2191_2" clip-path="url(#clip22_46927_2005)">
+<g id="Frame 2193_4">
+<g clip-path="url(#clip23_46927_2005)">
+<rect x="338.5" y="726" width="94" height="24" rx="4" fill="#DADADA" />
+<text id="LOG 1" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="353.938" y="743.818">LOG 1</tspan></text>
+<g id="options-icon_4">
+<path id="Icon_4" d="M415.5 736L420.5 741L425.5 736H415.5Z" fill="black" fill-opacity="0.42" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="687" height="720" viewBox="24 88 687 720" fill="none"><defs><clipPath id="clip2_46927_799">
+<rect width="638.186" height="665.085" fill="white" transform="translate(48.4067 142.407)" />
+</clipPath>
+<clipPath id="clip3_46927_799">
+<rect x="308.008" y="477.746" width="117.458" height="36.6102" rx="6.1017" fill="white" />
+</clipPath>
+<clipPath id="clip4_46927_799">
+<rect width="110" height="74" fill="white" transform="translate(216.729 594.678)" />
+</clipPath>
+<clipPath id="clip5_46927_799">
+<rect width="110" height="74" fill="white" transform="translate(216.729 683.932)" />
+</clipPath>
+</defs><g id="AOI / Speed_M1">
+<rect x="24.7627" y="88.7627" width="685.475" height="718.475" rx="17.5424" fill="#E4EEF3" />
+<rect x="24.7627" y="88.7627" width="685.475" height="718.475" rx="17.5424" stroke="#CBD5DB" stroke-width="1.52542" />
+<g id="Frame 2299">
+<text id="Speed" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24.4068" font-weight="bold" letter-spacing="0.12em"><tspan x="54.5083" y="130.18">Speed</tspan></text>
+</g>
+<g id="Frame 2300" clip-path="url(#clip2_46927_799)">
+<g id="Speedometer M">
+<g id="Radial arrow bar M">
+<g id="radial-bar-component">
+<g id="watch-face">
+<g id="watchface">
+<g id="Secondary">
+<path id="tick-marks" d="M495.231 452.291L500.972 455.809M509.975 420.31L516.378 422.391M516.845 385.771L523.557 386.299M515.463 350.582L522.113 349.529M505.904 316.688L512.124 314.112M488.697 285.963L494.144 282.005M464.792 260.103L469.165 254.983M435.511 240.538L438.568 234.539M402.472 228.349L404.044 221.802M367.5 224.21V217.477M239.766 452.292L234.025 455.81M225.022 420.311L218.619 422.391M218.153 385.771L211.44 386.3M219.536 350.583L212.886 349.529M229.095 316.689L222.875 314.112M246.303 285.963L240.856 282.005M270.208 260.103L265.835 254.983M299.489 240.538L296.432 234.539M332.528 228.349L330.957 221.802M473.43 479.947L478.191 484.708M261.568 479.947L256.807 484.708" stroke="#707070" stroke-width="1.52542" />
+</g>
+<g id="Primary">
+<path id="tick-marks_2" d="M367.5 224.21V210.744M261.57 479.947L252.048 489.469M229.096 316.688L216.655 311.535M505.903 316.688L518.344 311.535M473.429 479.947L482.951 489.469" stroke="#333333" stroke-width="1.52542" />
+</g>
+<g id="Labels">
+<g id="100">
+<g id="LabelFrame">
+<text id="100_2" fill="#1A1A1A" style="white-space: pre" xml:space="preserve" font-family="Noto Sans" font-size="18.3051" font-weight="600" letter-spacing="0px"><tspan x="481.724" y="507.45">20</tspan></text>
+</g>
+</g>
+<g id="75">
+<g id="LabelFrame_2">
+<text id="75_2" fill="#1A1A1A" style="white-space: pre" xml:space="preserve" font-family="Noto Sans" font-size="18.3051" letter-spacing="0px"><tspan x="521.854" y="313.008">15</tspan></text>
+</g>
+</g>
+<g id="50">
+<g id="LabelFrame_3">
+<text id="50_2" fill="#1A1A1A" style="white-space: pre" xml:space="preserve" font-family="Noto Sans" font-size="18.3051" letter-spacing="0px"><tspan x="357.014" y="202.865">10</tspan></text>
+</g>
+</g>
+<g id="25">
+<g id="LabelFrame_4">
+<text id="25_2" fill="#1A1A1A" style="white-space: pre" xml:space="preserve" font-family="Noto Sans" font-size="18.3051" letter-spacing="0px"><tspan x="198.513" y="313.008">5</tspan></text>
+</g>
+</g>
+<g id="0">
+<g id="LabelFrame_5">
+<text id="0_2" fill="#1A1A1A" style="white-space: pre" xml:space="preserve" font-family="Noto Sans" font-size="18.3051" font-weight="600" letter-spacing="0px"><tspan x="237.119" y="507.45">0</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="radial-bar">
+<g id="Component">
+<g id="bar-track-frame">
+<g id="bar-track">
+<path id="track" d="M367.5 227.655C448.333 227.655 513.862 293.183 513.862 374.017C513.862 414.435 497.477 451.028 470.99 477.514C470.363 478.141 469.349 478.135 468.726 477.512L455.634 464.42C455.004 463.79 455.011 462.771 455.636 462.146C478.19 439.59 492.137 408.433 492.137 374.017C492.137 305.181 436.335 249.38 367.5 249.38C298.664 249.38 242.862 305.181 242.862 374.017C242.862 408.433 256.81 439.59 279.364 462.146C279.989 462.771 279.996 463.79 279.366 464.42L266.274 477.512C265.651 478.135 264.637 478.141 264.01 477.514C237.523 451.028 221.138 414.435 221.138 374.017C221.138 293.184 286.666 227.656 367.5 227.655Z" fill="white" stroke="#D9D9D9" stroke-width="1.52542" />
+</g>
+</g>
+<g id="alert-zones">
+<mask id="mask0_46927_799" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="220" y="226" width="295" height="253">
+<path id="track-mask" d="M367.535 227.655C448.368 227.655 513.897 293.183 513.897 374.017C513.897 414.435 497.512 451.028 471.025 477.514C470.398 478.141 469.384 478.135 468.761 477.512L455.669 464.42C455.039 463.79 455.046 462.771 455.671 462.146C478.225 439.59 492.172 408.432 492.172 374.017C492.172 305.181 436.37 249.38 367.535 249.38C298.7 249.38 242.897 305.181 242.897 374.017C242.897 408.433 256.845 439.59 279.399 462.146C280.025 462.771 280.031 463.79 279.401 464.42L266.309 477.512C265.686 478.135 264.673 478.141 264.045 477.514C237.558 451.028 221.173 414.435 221.173 374.017C221.174 293.184 286.702 227.656 367.535 227.655Z" fill="#F0F0F0" stroke="#707070" stroke-width="1.52542" />
+</mask>
+<g mask="url(#mask0_46927_799)">
+<path id="low-low" d="M264.577 479.355C255.372 470.36 247.385 460.198 240.821 449.127L367.5 374.017L264.577 479.355Z" fill="black" fill-opacity="0.08" />
+<path id="low" d="M264.577 479.355C246.087 461.288 232.677 438.673 225.697 413.781L367.5 374.017L264.577 479.355Z" fill="black" fill-opacity="0.08" />
+<path id="high-high" d="M470.199 479.574C479.423 470.599 487.432 460.453 494.019 449.396L367.5 374.017L470.199 479.574Z" fill="black" fill-opacity="0.08" />
+<path id="high" d="M470.199 479.574C488.728 461.546 502.185 438.959 509.218 414.082L367.5 374.017L470.199 479.574Z" fill="black" fill-opacity="0.08" />
+</g>
+<g id="Frame 2194">
+<g clip-path="url(#clip3_46927_799)">
+<rect x="308.008" y="477.746" width="117.458" height="36.6102" rx="6.1017" fill="#DADADA" />
+<text id="SOG" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24.4068" letter-spacing="0em"><tspan x="321.932" y="504.926">SOG</tspan></text>
+<g id="options-icon">
+<path id="Icon" d="M385.61 493L393.237 500.627L400.864 493H385.61Z" fill="black" fill-opacity="0.42" />
+</g>
+</g>
+</g>
+</g>
+<g id="current" transform="rotate(53.93450000 367.5 374.016937) ">
+<g id="Arrow">
+<g id="Arrow_2">
+<path id="Union" d="M367.458 367.306L223.623 377.487C223.154 377.52 222.794 377.917 222.808 378.387C222.823 378.857 223.205 379.232 223.675 379.237L367.863 380.718C368.033 380.729 368.204 380.732 368.376 380.726C371.721 380.625 374.342 377.53 374.23 373.814C374.117 370.097 371.315 367.166 367.97 367.267C367.797 367.272 367.627 367.285 367.458 367.306Z" fill="#2768ED" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 2200">
+<rect x="121.907" y="587.831" width="491.186" height="176.949" rx="36.6102" fill="white" />
+<g id="container-data">
+<g id="Instrument field horizontal">
+<g id="container-output">
+<g id="container-data_2">
+<g id="container-output_2">
+<g id="contianer-value" clip-path="url(#clip4_46927_799)">
+<g id="text-value">
+<g id="value-actual">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="48.8136" font-weight="600" letter-spacing="0em" data-bound-value="7.2"><tspan x="235.729" y="649.429">7.2</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="48.8136" font-weight="600" letter-spacing="0em" data-bound-value="7.2"><tspan x="235.729" y="649.429">7.2</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="container-label-unit">
+<g id="container-label">
+<text id="text-label" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24.4068" letter-spacing="0em"><tspan x="345.034" y="628.095">SOG</tspan></text>
+</g>
+<g id="container-unit">
+<text id="text-unit" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18.3051" letter-spacing="0em"><tspan x="345.034" y="651.25">kn</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<rect id="divider-source" x="433.44" y="610.322" width="1.52542" height="42.7119" rx="0.762712" fill="black" fill-opacity="0.08" />
+<g id="container-source">
+<g id="Instrument source">
+<g id="container">
+<g id="container-source_2">
+<text id="text-source" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24.4068" letter-spacing="0em"><tspan x="453.271" y="641.324">GPS 1</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 6498">
+<rect width="341.695" height="3.05085" transform="translate(196.652 674.78)" fill="#C2C2C2" />
+</g>
+<g id="container-data_3">
+<g id="Instrument field horizontal_2">
+<g id="container-output_3">
+<g id="container-data_4">
+<g id="container-output_4">
+<g id="contianer-value_2" clip-path="url(#clip5_46927_799)">
+<g id="text-value_2">
+<g id="value-actual_2">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="48.8136" font-weight="600" letter-spacing="0em" data-bound-value="6.8"><tspan x="234.229" y="731.183">6.8</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="48.8136" font-weight="600" letter-spacing="0em" data-bound-value="6.8"><tspan x="234.229" y="731.183">6.8</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="container-label-unit_2">
+<g id="container-label_2">
+<text id="text-label_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24.4068" letter-spacing="0em"><tspan x="345.034" y="717.349">STW</tspan></text>
+</g>
+<g id="container-unit_2">
+<text id="text-unit_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18.3051" letter-spacing="0em"><tspan x="345.034" y="740.504">kn</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<rect id="divider-source_2" x="433.44" y="699.576" width="1.52542" height="42.7119" rx="0.762712" fill="black" fill-opacity="0.08" />
+<g id="container-source_3">
+<g id="Instrument source_2">
+<g id="container_2">
+<g id="container-source_4">
+<text id="text-source_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24.4068" letter-spacing="0em"><tspan x="453.271" y="730.578">LOG 1</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

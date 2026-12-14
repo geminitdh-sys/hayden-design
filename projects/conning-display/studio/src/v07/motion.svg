@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="924" height="224" viewBox="498 832 924 224" fill="none"><defs /><g id="Local Motion / compact original ribbon">
+<rect x="498.5" y="832.5" width="923" height="223" rx="11.5" fill="#EAEAEA" />
+<rect x="498.5" y="832.5" width="923" height="223" rx="11.5" stroke="#CBD5DB" />
+<g id="Relationship purpose">
+<text id="LOCAL MOTION" fill="#2867E8" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em"><tspan x="523" y="874.273">LOCAL MOTION</tspan></text>
+<text id="Read each measurement point separately, then cross-check ROT" fill="#52626C" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="523" y="906.318">Read each </tspan><tspan x="523" y="925.318">measurement point </tspan><tspan x="523" y="944.318">separately, then </tspan><tspan x="523" y="963.318">cross-check ROT.</tspan></text>
+</g>
+<g id="BOW Â· transverse">
+<text id="BOW Â· transverse_2" fill="#52626C" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0em"><tspan x="705" y="870.318">BOW · transverse</tspan></text>
+<text id="1.8 kn" fill="#1C292F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="40" font-weight="600" letter-spacing="0em"><tspan x="705" y="922.545">1.8 kn</tspan></text>
+<text id="Bow measurement point" fill="#52626C" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="15" letter-spacing="0em"><tspan x="705" y="956.455">Bow measurement point</tspan></text>
+</g>
+<g id="LONG Â· longitudinal">
+<text id="LONG Â· longitudinal_2" fill="#52626C" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0em"><tspan x="941" y="870.318">LONG · longitudinal</tspan></text>
+<text id="0.6 kn" fill="#1C292F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="40" font-weight="600" letter-spacing="0em"><tspan x="941" y="922.545">0.6 kn</tspan></text>
+<text id="Longitudinal component" fill="#52626C" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="15" letter-spacing="0em"><tspan x="941" y="956.455">Longitudinal component</tspan></text>
+</g>
+<g id="STERN Â· transverse">
+<text id="STERN Â· transverse_2" fill="#52626C" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0em"><tspan x="1177" y="870.318">STERN · transverse</tspan></text>
+<text id="0.8 kn" fill="#1C292F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="40" font-weight="600" letter-spacing="0em"><tspan x="1177" y="922.545">0.8 kn</tspan></text>
+<text id="Stern measurement point" fill="#52626C" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="15" letter-spacing="0em"><tspan x="1177" y="956.455">Stern measurement point</tspan></text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="224" viewBox="1446 88 450 224" fill="none"><defs><clipPath id="clip10_46927_799">
+<rect width="77" height="19" fill="white" transform="translate(1462 100)" />
+</clipPath>
+<clipPath id="clip11_46927_799">
+<rect width="77" height="19" fill="white" transform="translate(1462 100)" />
+</clipPath>
+<clipPath id="clip12_46927_799">
+<rect width="12" height="12" fill="white" transform="translate(1570.74 180.739) rotate(49.6037)" />
+</clipPath>
+<clipPath id="clip13_46927_799">
+<rect x="1636.5" y="145.5" width="201" height="63" rx="8" fill="white" />
+</clipPath>
+<clipPath id="clip14_46927_799">
+<rect width="98" height="63" fill="white" transform="translate(1729.5 145.5)" />
+</clipPath>
+<clipPath id="clip15_46927_799">
+<rect x="1729.5" y="172.5" width="98" height="32" rx="4" fill="white" />
+</clipPath>
+<clipPath id="clip16_46927_799">
+<rect x="1640" y="218.5" width="194" height="63" rx="8" fill="white" />
+</clipPath>
+<clipPath id="clip17_46927_799">
+<rect x="1739" y="245.5" width="85" height="32" rx="4" fill="white" />
+</clipPath>
+</defs><g id="AOI / Heading_S1">
+<rect x="1446.5" y="88.5" width="449" height="223" rx="11.5" fill="#EAEAEA" />
+<rect x="1446.5" y="88.5" width="449" height="223" rx="11.5" stroke="#CBD5DB" />
+<g id="Legends">
+<g id="LineLegends" clip-path="url(#clip10_46927_799)">
+<g id="Legend" clip-path="url(#clip11_46927_799)">
+<text id="Heading" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0.12em"><tspan x="1462" y="115.318">Heading</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2177">
+<g id="container-instrument">
+<g id="Heading  M">
+<g id="Watchface">
+<g id="Watchface_2">
+<g id="frame">
+<path id="frame_2" d="M1541.5 163.5C1569.39 163.5 1592 186.11 1592 214C1592 241.89 1569.39 264.5 1541.5 264.5C1513.61 264.5 1491 241.89 1491 214C1491 186.11 1513.61 163.5 1541.5 163.5ZM1541.5 170.5C1517.48 170.5 1498 189.976 1498 214C1498 238.024 1517.48 257.5 1541.5 257.5C1565.52 257.5 1585 238.024 1585 214C1585 189.976 1565.52 170.5 1541.5 170.5Z" fill="white" stroke="#D9D9D9" />
+</g>
+<path id="center-cross" d="M1541.5 170V258M1585.5 214H1497.5" stroke="#D9D9D9" />
+<g id="secondary-tick-marks">
+<path id="tick-marks_5" d="M1586.5 214H1590.5M1573.32 245.82L1576.15 248.649M1541.5 259V263M1509.68 245.82L1506.85 248.649M1496.5 214H1492.5M1509.68 182.18L1506.85 179.352M1541.5 169V165M1573.32 182.181L1576.15 179.352" stroke="#D9D9D9" />
+</g>
+<g id="primary-tick-marks_2">
+<path id="tick-marks_6" d="M1541.5 169V164M1541.5 264V259M1586.5 214H1591.5M1491.5 214H1496.5" stroke="#D9D9D9" />
+</g>
+<g id="labels">
+<g id="90Â°">
+<g id="LabelFrame_6">
+<path id="north-arrow" d="M1549.54 162.619C1546.92 162.212 1544.24 162 1541.5 162C1538.76 162 1536.08 162.212 1533.46 162.619L1541.5 151L1549.54 162.619Z" fill="#707070" />
+<text id="N" fill="white" style="white-space: pre" xml:space="preserve" font-family="Noto Sans" font-size="12" font-weight="600" letter-spacing="0px"><tspan x="1536.66" y="161.656">N</tspan></text>
+</g>
+<g id="LabelFrame_7">
+<text id="S" fill="#707070" style="white-space: pre" xml:space="preserve" font-family="Noto Sans" font-size="12" font-weight="600" letter-spacing="0px"><tspan x="1538.7" y="274.656">S</tspan></text>
+</g>
+<g id="LabelFrame_8">
+<text id="E" fill="#707070" style="white-space: pre" xml:space="preserve" font-family="Noto Sans" font-size="12" font-weight="600" letter-spacing="0px"><tspan x="1594.64" y="218.656">E</tspan></text>
+</g>
+<g id="LabelFrame_9">
+<text id="W" fill="#707070" style="white-space: pre" xml:space="preserve" font-family="Noto Sans" font-size="12" font-weight="600" letter-spacing="0px"><tspan x="1477.72" y="218.656">W</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="HDG" transform="rotate(296.00000000 1541.5 214.0) ">
+<g id="HDG_2">
+<mask id="path-78-outside-1_46927_799" maskUnits="userSpaceOnUse" x="1515.84" y="167.422" width="49.2959" height="89.3338" fill="black">
+<rect fill="white" x="1515.84" y="167.422" width="49.2959" height="89.3338" />
+<path d="M1558 175.202L1558.33 174.471L1559.24 174.878L1557.94 177.802L1557.78 184.68C1557.76 185.119 1557.23 185.333 1556.92 185.024L1555.4 183.511L1542.74 211.936C1543.44 212.49 1543.71 213.463 1543.33 214.314C1542.95 215.165 1542.05 215.618 1541.17 215.47L1524.06 253.9L1523.15 253.493L1540.26 215.063C1539.56 214.51 1539.29 213.538 1539.67 212.687C1540.05 211.836 1540.95 211.382 1541.83 211.53L1554.64 182.758L1553.95 182.075L1549.77 181.839C1549.33 181.814 1549.14 181.277 1549.46 180.976L1553.76 176.91L1558.06 172.844L1558 175.202Z" />
+</mask>
+<path d="M1558 175.202L1558.33 174.471L1559.24 174.878L1557.94 177.802L1557.78 184.68C1557.76 185.119 1557.23 185.333 1556.92 185.024L1555.4 183.511L1542.74 211.936C1543.44 212.49 1543.71 213.463 1543.33 214.314C1542.95 215.165 1542.05 215.618 1541.17 215.47L1524.06 253.9L1523.15 253.493L1540.26 215.063C1539.56 214.51 1539.29 213.538 1539.67 212.687C1540.05 211.836 1540.95 211.382 1541.83 211.53L1554.64 182.758L1553.95 182.075L1549.77 181.839C1549.33 181.814 1549.14 181.277 1549.46 180.976L1553.76 176.91L1558.06 172.844L1558 175.202Z" fill="#325B9A" />
+<path d="M1558 175.202L1557 175.178L1558.92 175.609L1558 175.202ZM1558.33 174.471L1558.74 173.558L1557.82 173.151L1557.42 174.065L1558.33 174.471ZM1559.24 174.878L1560.16 175.285L1560.56 174.371L1559.65 173.964L1559.24 174.878ZM1557.94 177.802L1557.03 177.395L1556.95 177.577L1556.94 177.777L1557.94 177.802ZM1557.78 184.68L1558.78 184.705L1558.78 184.704L1557.78 184.68ZM1556.92 185.024L1556.22 185.734L1556.22 185.734L1556.92 185.024ZM1555.4 183.511L1556.1 182.801L1555.07 181.781L1554.49 183.104L1555.4 183.511ZM1542.74 211.936L1541.83 211.53L1541.51 212.238L1542.12 212.719L1542.74 211.936ZM1543.33 214.314L1544.24 214.721L1544.24 214.721L1543.33 214.314ZM1541.17 215.47L1541.34 214.484L1540.57 214.355L1540.26 215.063L1541.17 215.47ZM1524.06 253.9L1523.65 254.813L1524.57 255.22L1524.97 254.306L1524.06 253.9ZM1523.15 253.493L1522.23 253.086L1521.83 254L1522.74 254.406L1523.15 253.493ZM1540.26 215.063L1541.17 215.47L1541.49 214.762L1540.88 214.28L1540.26 215.063ZM1539.67 212.687L1538.76 212.28L1538.76 212.28L1539.67 212.687ZM1541.83 211.53L1541.66 212.516L1542.43 212.644L1542.74 211.936L1541.83 211.53ZM1554.64 182.758L1555.55 183.165L1555.83 182.534L1555.34 182.048L1554.64 182.758ZM1553.95 182.075L1554.65 181.365L1554.39 181.098L1554.01 181.077L1553.95 182.075ZM1549.77 181.839L1549.71 182.837L1549.71 182.837L1549.77 181.839ZM1549.46 180.976L1548.77 180.249L1548.77 180.25L1549.46 180.976ZM1553.76 176.91L1554.45 177.637L1554.45 177.637L1553.76 176.91ZM1558.06 172.844L1559.06 172.868L1559.12 170.469L1557.37 172.118L1558.06 172.844ZM1558 175.202L1558.92 175.609L1559.24 174.878L1558.33 174.471L1557.42 174.065L1557.09 174.795L1558 175.202ZM1558.33 174.471L1557.92 175.385L1558.84 175.792L1559.24 174.878L1559.65 173.964L1558.74 173.558L1558.33 174.471ZM1559.24 174.878L1558.33 174.471L1557.03 177.395L1557.94 177.802L1558.85 178.208L1560.16 175.285L1559.24 174.878ZM1557.94 177.802L1556.94 177.777L1556.78 184.656L1557.78 184.68L1558.78 184.704L1558.94 177.826L1557.94 177.802ZM1557.78 184.68L1556.78 184.656C1556.79 184.219 1557.32 184.004 1557.63 184.314L1556.92 185.024L1556.22 185.734C1557.15 186.661 1558.74 186.019 1558.78 184.705L1557.78 184.68ZM1556.92 185.024L1557.63 184.314L1556.1 182.801L1555.4 183.511L1554.69 184.221L1556.22 185.734L1556.92 185.024ZM1555.4 183.511L1554.49 183.104L1541.83 211.53L1542.74 211.936L1543.66 212.343L1556.31 183.918L1555.4 183.511ZM1542.74 211.936L1542.12 212.719C1542.47 212.998 1542.6 213.484 1542.41 213.907L1543.33 214.314L1544.24 214.721C1544.81 213.441 1544.41 211.983 1543.37 211.153L1542.74 211.936ZM1543.33 214.314L1542.41 213.907C1542.23 214.329 1541.78 214.558 1541.34 214.484L1541.17 215.47L1541 216.456C1542.32 216.677 1543.67 216.001 1544.24 214.721L1543.33 214.314ZM1541.17 215.47L1540.26 215.063L1523.15 253.493L1524.06 253.9L1524.97 254.306L1542.08 215.877L1541.17 215.47ZM1524.06 253.9L1524.47 252.986L1523.55 252.579L1523.15 253.493L1522.74 254.406L1523.65 254.813L1524.06 253.9ZM1523.15 253.493L1524.06 253.9L1541.17 215.47L1540.26 215.063L1539.34 214.657L1522.23 253.086L1523.15 253.493ZM1540.26 215.063L1540.88 214.28C1540.53 214.002 1540.4 213.516 1540.59 213.094L1539.67 212.687L1538.76 212.28C1538.19 213.56 1538.59 215.018 1539.63 215.846L1540.26 215.063ZM1539.67 212.687L1540.59 213.094C1540.77 212.671 1541.22 212.442 1541.66 212.516L1541.83 211.53L1542 210.543C1540.68 210.322 1539.33 211 1538.76 212.28L1539.67 212.687ZM1541.83 211.53L1542.74 211.936L1555.55 183.165L1554.64 182.758L1553.73 182.352L1540.92 211.123L1541.83 211.53ZM1554.64 182.758L1555.34 182.048L1554.65 181.365L1553.95 182.075L1553.25 182.785L1553.94 183.468L1554.64 182.758ZM1553.95 182.075L1554.01 181.077L1549.83 180.841L1549.77 181.839L1549.71 182.837L1553.89 183.074L1553.95 182.075ZM1549.77 181.839L1549.83 180.841C1550.27 180.866 1550.46 181.401 1550.14 181.702L1549.46 180.976L1548.77 180.25C1547.81 181.154 1548.4 182.761 1549.71 182.837L1549.77 181.839ZM1549.46 180.976L1550.14 181.703L1554.45 177.637L1553.76 176.91L1553.07 176.183L1548.77 180.249L1549.46 180.976ZM1553.76 176.91L1554.45 177.637L1558.75 173.571L1558.06 172.844L1557.37 172.118L1553.07 176.183L1553.76 176.91ZM1558.06 172.844L1557.06 172.82L1557 175.178L1558 175.202L1559 175.226L1559.06 172.868L1558.06 172.844Z" fill="#F7F7F7" mask="url(#path-78-outside-1_46927_799)" />
+</g>
+</g>
+<g id="COG" transform="rotate(268.89630540 1541.5 214.0) ">
+<g id="Arrow_3">
+<g id="12-cog" clip-path="url(#clip12_46927_799)">
+<path id="Icon_2" d="M1575.07 185.535L1569.7 196.086C1569.3 196.868 1568.16 196.795 1567.87 195.969L1566.53 192.204L1563.02 190.276C1562.26 189.852 1562.37 188.715 1563.2 188.447L1574.48 184.833L1575.62 184.467L1575.07 185.535ZM1566.02 189.643L1567.99 190.727L1568.15 190.818L1568.22 190.997L1568.97 193.111L1571.66 187.835L1566.02 189.643Z" fill="#325B9A" stroke="#F7F7F7" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 2217">
+<g id="Frame 2224">
+<g clip-path="url(#clip13_46927_799)">
+<rect x="1636.5" y="145.5" width="201" height="63" rx="8" fill="white" />
+<g id="Frame 2226">
+<g id="25.0">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-bound-value="320.0" data-layout-original-x="1651.07" data-layout-original-y="187.182" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1642.500" y="187.182">320.0</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-bound-value="320.0" data-layout-original-x="1651.07" data-layout-original-y="187.182" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1642.500" y="187.182">320.0</tspan></text>
+</g>
+<text id="Â°" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="1715.5" data-layout-original-y="181.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1725.500" y="172.182">°</tspan></text>
+</g>
+<g id="Frame 2227" clip-path="url(#clip14_46927_799)">
+<text id="HDG_3" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1791.88" y="164.818">HDG</tspan></text>
+<g id="Frame 2193">
+<g clip-path="url(#clip15_46927_799)">
+<rect x="1729.5" y="172.5" width="98" height="32" rx="4" fill="#DADADA" />
+<text id="GYRO 1" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1734.47" y="194.318">GYRO  1</tspan></text>
+<g id="options-icon_2">
+<path id="Icon_3" d="M1806.5 185.833L1811.5 192.5L1816.5 185.833H1806.5Z" fill="black" fill-opacity="0.42" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 2225">
+<g clip-path="url(#clip16_46927_799)">
+<rect x="1640" y="218.5" width="194" height="63" rx="8" fill="white" />
+<g id="Frame 2226_2">
+<g id="50.0">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-bound-value="318.5" data-layout-original-x="1654.39" data-layout-original-y="260.182" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1646.000" y="260.182">318.5</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-bound-value="318.5" data-layout-original-x="1654.39" data-layout-original-y="260.182" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1646.000" y="260.182">318.5</tspan></text>
+</g>
+<text id="Â°_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="1720" data-layout-original-y="254.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1729.000" y="245.182">°</tspan></text>
+</g>
+<g id="Frame 2227_2">
+<text id="COG_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1788.14" y="237.818">COG</tspan></text>
+<g id="Frame 2193_2">
+<g clip-path="url(#clip17_46927_799)">
+<rect x="1739" y="245.5" width="85" height="32" rx="4" fill="#DADADA" />
+<text id="GPS 1" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1743.31" y="267.318">GPS  1</tspan></text>
+<g id="options-icon_3">
+<path id="Icon_4" d="M1803 258.833L1808 265.5L1813 258.833H1803Z" fill="black" fill-opacity="0.42" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

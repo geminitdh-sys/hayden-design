@@ -1,8 +1,9 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { getProjectBySlug } from "../data/projects";
 import { bioflowFilm } from "../data/bioflow";
 import { pawmindFilm } from "../data/pawmind";
+import { conningStudio } from "../data/conningStudio";
 import { useLanguage } from "../context/LanguageContext";
 import type { Language } from "../context/LanguageContext";
 import LanguageSwitcher from "../components/LanguageSwitcher";
@@ -147,6 +148,25 @@ export default function ProjectDetail() {
             </div>
           </div>
 
+          {slug === "conning-display" && (
+            <a href={assetUrl(conningStudio.href)} aria-label={conningStudio.label[language]}
+              className="group mt-10 block rounded-xl border border-white/15 bg-white/[.03] transition-colors hover:border-sky-200/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-200 md:mt-14">
+              <div className="flex flex-col items-start justify-between gap-4 p-5 md:flex-row md:items-center md:gap-8 md:p-7">
+                <div className="max-w-2xl">
+                  <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
+                    {isEnglish ? "Interactive attention study" : "视觉注意设计平台"}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">{conningStudio.summary[language]}</p>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-3 rounded-full bg-sky-100 px-5 py-3 text-sm font-medium text-slate-900 transition-colors group-hover:bg-white">
+                  {conningStudio.label[language]} <ArrowUpRight size={17} aria-hidden="true" />
+                </span>
+              </div>
+              <img src={assetUrl(conningStudio.cover)} width="1440" height="900"
+                alt={isEnglish ? "Docking layout with attention forecasts and task feedback" : "靠泊情景中的注意力变化预测和任务支持度诊断"}
+                className="block h-auto w-full rounded-b-xl" />
+            </a>
+          )}
           {film && (
             <figure className="mt-10 md:mt-14">
               <figcaption className="mb-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">

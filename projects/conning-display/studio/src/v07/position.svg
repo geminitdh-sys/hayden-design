@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="224" viewBox="1446 832 450 224" fill="none"><defs><clipPath id="clip44_46927_2005">
+<rect width="78" height="19" fill="white" transform="translate(1462 844)" />
+</clipPath>
+<clipPath id="clip45_46927_2005">
+<rect width="78" height="19" fill="white" transform="translate(1462 844)" />
+</clipPath>
+<clipPath id="clip46_46927_2005">
+<rect width="409" height="99" fill="white" transform="translate(1466.5 877.5)" />
+</clipPath>
+<clipPath id="clip47_46927_2005">
+<rect width="88" height="21.814" fill="white" transform="translate(1471 890.593)" />
+</clipPath>
+</defs><g id="AOI / Position_S2">
+<rect x="1446.5" y="832.5" width="449" height="223" rx="11.5" fill="#EAEAEA" />
+<rect x="1446.5" y="832.5" width="449" height="223" rx="11.5" stroke="#CBD5DB" />
+<g id="Legends_6">
+<g id="LineLegends_6" clip-path="url(#clip44_46927_2005)">
+<g id="Legend_6" clip-path="url(#clip45_46927_2005)">
+<text id="Position" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0.12em"><tspan x="1462" y="859.318">Position</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2177_6">
+<g id="Frame 2185_3">
+<rect x="1463" y="878" width="416" height="98" rx="15.5" stroke="#ABABAB" />
+<g id="container-output_6" clip-path="url(#clip46_46927_2005)">
+<g id="container-data_3">
+<g id="container-output_7">
+<g id="contianer-value_6">
+<g id="Frame 2189_4" clip-path="url(#clip47_46927_2005)">
+<g id="Group">
+<path id="Vector" d="M1493.34 911.851L1493.33 911.853L1493.26 911.888L1493.24 911.892L1493.23 911.888L1493.16 911.852C1493.15 911.85 1493.14 911.852 1493.13 911.858L1493.13 911.868L1493.11 912.296L1493.12 912.316L1493.13 912.329L1493.23 912.403L1493.24 912.407L1493.26 912.403L1493.36 912.329L1493.37 912.313L1493.38 912.296L1493.36 911.869C1493.36 911.859 1493.35 911.853 1493.34 911.851ZM1493.61 911.738L1493.59 911.74L1493.41 911.833L1493.4 911.843L1493.4 911.854L1493.41 912.284L1493.42 912.296L1493.43 912.304L1493.63 912.396C1493.64 912.4 1493.65 912.397 1493.66 912.388L1493.66 912.374L1493.63 911.76C1493.62 911.748 1493.62 911.74 1493.61 911.738ZM1492.89 911.74C1492.89 911.738 1492.88 911.737 1492.88 911.738C1492.87 911.739 1492.87 911.742 1492.87 911.746L1492.86 911.76L1492.83 912.374C1492.83 912.386 1492.83 912.394 1492.84 912.398L1492.86 912.396L1493.06 912.303L1493.07 912.295L1493.07 912.284L1493.09 911.854L1493.09 911.842L1493.08 911.832L1492.89 911.74Z" fill="#1F1F1F" />
+<path id="Vector_2" d="M1487.29 907.964C1486.8 907.864 1486.51 908.421 1486.91 908.714C1487.52 909.153 1488.18 909.522 1488.88 909.814C1490.1 910.33 1491.42 910.594 1492.75 910.593C1494.08 910.595 1495.4 910.33 1496.62 909.815C1497.32 909.523 1497.98 909.154 1498.58 908.716C1498.99 908.424 1498.7 907.866 1498.2 907.965C1494.12 908.794 1491.27 908.771 1487.29 907.964ZM1484.54 905.676C1484.25 905.624 1484 905.449 1483.87 905.189C1483.29 904.071 1482.92 902.85 1482.8 901.593H1502.7C1502.58 902.851 1502.21 904.072 1501.63 905.191C1501.5 905.449 1501.25 905.624 1500.96 905.676C1494.67 906.824 1490.9 906.818 1484.54 905.676ZM1502.7 899.593H1482.8C1482.92 898.335 1483.29 897.114 1483.87 895.995C1484 895.736 1484.25 895.561 1484.54 895.509C1490.86 894.362 1494.63 894.391 1500.96 895.511C1501.24 895.562 1501.5 895.738 1501.63 895.998C1502.21 897.116 1502.58 898.336 1502.7 899.593ZM1492.75 890.593C1491.42 890.591 1490.1 890.856 1488.88 891.371C1488.16 891.67 1487.49 892.051 1486.87 892.504C1486.47 892.796 1486.76 893.352 1487.24 893.261C1491.37 892.489 1494.24 892.5 1498.25 893.257C1498.74 893.349 1499.03 892.792 1498.63 892.5C1498.01 892.049 1497.33 891.67 1496.62 891.371C1495.4 890.856 1494.08 890.591 1492.75 890.593Z" fill="#1F1F1F" />
+</g>
+<text id="LAT" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0.12em"><tspan x="1513.49" y="907.318">LAT</tspan></text>
+</g>
+<g id="text-value_6">
+<g id="value-actual_10">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="1697.84" y="911.182">37°15.115′ N</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="1697.84" y="911.182">37°15.115′ N</tspan></text>
+</g>
+</g>
+</g>
+<g id="contianer-value_7">
+<g id="text-value_7">
+<g id="value-actual_11">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="1677.71" y="963.182">137°50.133′ E</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="1677.71" y="963.182">137°50.133′ E</tspan></text>
+</g>
+</g>
+<g id="Frame 2190_2">
+<g id="Group_2">
+<path id="Vector_3" d="M1486.6 944.622C1486.88 944.461 1487.15 944.834 1486.96 945.098C1486.81 945.31 1486.66 945.531 1486.53 945.758C1485.3 947.769 1484.5 950.496 1484.5 953.476C1484.5 956.466 1485.35 959.195 1486.6 961.2C1486.76 961.457 1486.93 961.707 1487.11 961.949C1487.31 962.207 1487.04 962.574 1486.76 962.419C1485.38 961.666 1484.19 960.592 1483.29 959.277C1482.12 957.574 1481.5 955.549 1481.5 953.475C1481.5 949.677 1483.55 946.364 1486.6 944.622ZM1490.32 944.662C1490.4 944.622 1490.5 944.681 1490.5 944.771V962.345C1489.79 961.986 1489.01 961.258 1488.29 960.111C1487.25 958.442 1486.5 956.093 1486.5 953.475C1486.5 950.844 1487.21 948.495 1488.22 946.83C1488.89 945.751 1489.62 945.039 1490.32 944.662ZM1496.02 945.077C1495.83 944.815 1496.1 944.449 1496.38 944.609C1497.72 945.369 1498.88 946.436 1499.75 947.731C1500.89 949.422 1501.5 951.425 1501.5 953.475C1501.5 957.273 1499.45 960.585 1496.4 962.327C1496.12 962.488 1495.85 962.115 1496.04 961.851C1496.19 961.639 1496.34 961.419 1496.47 961.192C1497.71 959.18 1498.5 956.452 1498.5 953.475C1498.5 950.497 1497.71 947.769 1496.47 945.758C1496.33 945.524 1496.18 945.297 1496.02 945.077ZM1492.5 944.575C1493.26 944.923 1494.06 945.661 1494.78 946.83C1495.8 948.496 1496.5 950.845 1496.5 953.475C1496.5 956.104 1495.8 958.455 1494.78 960.119C1494.11 961.199 1493.38 961.91 1492.68 962.288L1492.5 962.375V944.574V944.575Z" fill="#1F1F1F" />
+</g>
+<text id="LON" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0.12em"><tspan x="1511.83" y="959.318">LON</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 2193_6">
+<g id="Frame 2193_7">
+<rect x="1731" y="991" width="87" height="40" rx="8" fill="#DADADA" />
+<text id="GPS 1_3" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1735.81" y="1016.82">GPS 1</tspan></text>
+<g id="options-icon_6">
+<path id="Icon_9" d="M1797 1008.33L1802 1015L1807 1008.33H1797Z" fill="black" fill-opacity="0.42" />
+</g>
+</g>
+<g id="Frame 2194">
+<text id="WGS84" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="500" letter-spacing="0em"><tspan x="1822.56" y="1015.36">WGS84</tspan></text>
+</g>
+</g>
+</g>
+</svg>

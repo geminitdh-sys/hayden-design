@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="224" viewBox="24 584 450 224" fill="none"><defs><clipPath id="clip6_46927_3">
+<rect width="38" height="19" fill="white" transform="translate(40 596)" />
+</clipPath>
+<clipPath id="clip7_46927_3">
+<rect width="38" height="19" fill="white" transform="translate(40 596)" />
+</clipPath>
+<clipPath id="clip8_46927_3">
+<rect width="402" height="50" fill="white" transform="translate(48 635)" />
+</clipPath>
+<clipPath id="clip9_46927_3">
+<path d="M89 735C89 732.791 90.7909 731 93 731H411C413.209 731 415 732.791 415 735V763C415 765.209 413.209 767 411 767H93C90.7909 767 89 765.209 89 763V735Z" fill="white" />
+</clipPath>
+</defs><g id="AOI / ROT_S1">
+<defs data-direction-revision="native-port-pink-stbd-green-v1"><clipPath id="direction-N_C1-1-port-clip" clipPathUnits="userSpaceOnUse"><rect x="-10000" y="-10000" width="10252" height="20000" /></clipPath><clipPath id="direction-N_C1-1-stbd-clip" clipPathUnits="userSpaceOnUse"><rect x="252" y="-10000" width="9748" height="20000" /></clipPath></defs><rect x="24.5" y="584.5" width="449" height="223" rx="11.5" fill="#EAEAEA" />
+<rect x="24.5" y="584.5" width="449" height="223" rx="11.5" stroke="#CBD5DB" />
+<g id="Legends">
+<g id="LineLegends" clip-path="url(#clip6_46927_3)">
+<g id="Legend" clip-path="url(#clip7_46927_3)">
+<text id="ROT" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0.12em"><tspan x="40" y="611.318">ROT</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2177">
+<g id="Frame 2217" clip-path="url(#clip8_46927_3)">
+<g id="Frame 2218">
+<rect x="180" y="638" width="129" height="44" rx="8" fill="white" />
+<g id="-10.7">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-bound-value="+0.0"><tspan x="188.361" y="670.182">+0.0</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-bound-value="+0.0"><tspan x="188.361" y="670.182">+0.0</tspan></text>
+</g>
+<text id="Â°/min" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="261.488" y="664.364">°/min</tspan></text>
+</g>
+<g id="Frame 2220">
+<g id="Frame 2193_2">
+<rect x="314" y="638" width="109" height="44" rx="8" fill="#DADADA" />
+<text id="ROT 1" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="500" letter-spacing="0em"><tspan x="322.359" y="667.273">ROT 1</tspan></text>
+<g id="options-icon_2">
+<path id="Icon_2" d="M398.5 658L403.5 663L408.5 658H398.5Z" fill="black" fill-opacity="0.42" />
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 2216">
+<g id="Container">
+<g id="Container_2">
+<g id="Text">
+<text id="-60" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="79.9834" y="720.663">-60</tspan></text>
+</g>
+<g id="Text_2">
+<text id="-30" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="160.978" y="720.663">-30</tspan></text>
+</g>
+<g id="Text_3">
+<text id="0_3" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="248.5" y="720.663">0</tspan></text>
+</g>
+<g id="Text_4">
+<text id="30" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="324.93" y="720.663">30</tspan></text>
+</g>
+<g id="Text_5">
+<text id="60" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="406.506" y="720.663">60</tspan></text>
+</g>
+</g>
+<g id="Container_3">
+<g clip-path="url(#clip9_46927_3)">
+<path d="M89 735C89 732.791 90.7909 731 93 731H411C413.209 731 415 732.791 415 735V763C415 765.209 413.209 767 411 767H93C90.7909 767 89 765.209 89 763V735Z" fill="#B23E68" fill-opacity="0.2" clip-path="url(#direction-N_C1-1-port-clip)" data-direction-revision="native-port-pink-stbd-green-v1" data-direction-half="PORT" data-direction-zero-x="252" />
+<path d="M89 735C89 732.791 90.7909 731 93 731H411C413.209 731 415 732.791 415 735V763C415 765.209 413.209 767 411 767H93C90.7909 767 89 765.209 89 763V735Z" fill="#4AA690" id="direction-N_C1-1-stbd-shape" fill-opacity="0.2" clip-path="url(#direction-N_C1-1-stbd-clip)" data-direction-revision="native-port-pink-stbd-green-v1" data-direction-half="STBD" data-direction-zero-x="252" />
+<g id="Frame 8">
+<g id="Container_4">
+<rect width="1" height="36" transform="translate(89 731)" fill="#A3A3A3" />
+</g>
+<g id="Container_5">
+<rect width="1" height="36" transform="translate(170 731)" fill="#A3A3A3" />
+</g>
+<g id="Container_6">
+<rect width="2" height="36" transform="translate(251 731)" fill="#666666" />
+</g>
+<g id="Container_7">
+<rect width="1" height="36" transform="translate(333 731)" fill="#A3A3A3" />
+</g>
+<g id="Container_8">
+<rect width="1" height="36" transform="translate(414 731)" fill="#A3A3A3" />
+</g>
+</g>
+<g id="Group 7">
+<g id="Container_9">
+<rect width="0.0" height="28" transform="translate(253.0 735.0)" fill="#2768ED" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<text id="C1 rotation convention" fill="#595959" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="40" y="794.864">PORT (−)    |    (+) STBD</tspan></text>
+</g>
+</svg>

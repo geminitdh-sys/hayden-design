@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="224" viewBox="1446 584 450 224" fill="none"><defs><clipPath id="clip22_46927_799">
+<rect width="126" height="19" fill="white" transform="translate(1462 596)" />
+</clipPath>
+<clipPath id="clip23_46927_799">
+<rect width="126" height="19" fill="white" transform="translate(1462 596)" />
+</clipPath>
+<clipPath id="clip24_46927_799">
+<rect width="188" height="165" fill="white" transform="translate(1470 627)" />
+</clipPath>
+<clipPath id="clip25_46927_799">
+<rect width="173" height="65" fill="white" transform="translate(1477.5 654)" />
+</clipPath>
+<clipPath id="clip26_46927_799">
+<rect width="79" height="33" fill="white" transform="translate(1477.5 658)" />
+</clipPath>
+<clipPath id="clip27_46927_799">
+<rect width="44" height="19" fill="white" transform="translate(1477.5 695.5)" />
+</clipPath>
+<clipPath id="clip28_46927_799">
+<rect width="173" height="65" fill="white" transform="translate(1477.5 719)" />
+</clipPath>
+<clipPath id="clip29_46927_799">
+<rect width="90" height="33" fill="white" transform="translate(1477.5 723)" />
+</clipPath>
+<clipPath id="clip30_46927_799">
+<rect width="36" height="19" fill="white" transform="translate(1477.5 760.5)" />
+</clipPath>
+<clipPath id="clip31_46927_799">
+<rect width="188" height="165" fill="white" transform="translate(1684 627)" />
+</clipPath>
+<clipPath id="clip32_46927_799">
+<rect width="173" height="65" fill="white" transform="translate(1691.5 654)" />
+</clipPath>
+<clipPath id="clip33_46927_799">
+<rect width="80" height="33" fill="white" transform="translate(1691.5 658)" />
+</clipPath>
+<clipPath id="clip34_46927_799">
+<rect width="44" height="19" fill="white" transform="translate(1691.5 695.5)" />
+</clipPath>
+<clipPath id="clip35_46927_799">
+<rect width="173" height="65" fill="white" transform="translate(1691.5 719)" />
+</clipPath>
+<clipPath id="clip36_46927_799">
+<rect width="90" height="33" fill="white" transform="translate(1691.5 723)" />
+</clipPath>
+<clipPath id="clip37_46927_799">
+<rect width="36" height="19" fill="white" transform="translate(1691.5 760.5)" />
+</clipPath>
+</defs><g id="AOI / Maneuvering_S1">
+<rect x="1446.5" y="584.5" width="449" height="223" rx="11.5" fill="#EAEAEA" />
+<rect x="1446.5" y="584.5" width="449" height="223" rx="11.5" stroke="#CBD5DB" />
+<g id="Legends_3">
+<g id="LineLegends_3" clip-path="url(#clip22_46927_799)">
+<g id="Legend_3" clip-path="url(#clip23_46927_799)">
+<text id="Main Engines" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0.12em"><tspan x="1462" y="611.318">Main Engines</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2177_3">
+<g id="Frame 6504_2" clip-path="url(#clip24_46927_799)">
+<g id="Frame 2282">
+<g id="Frame 2278">
+<text id="PORT" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0.12em"><tspan x="1539.49" y="650.318">PORT</tspan></text>
+</g>
+<g id="Frame 2280">
+<g id="Frame 2287" clip-path="url(#clip25_46927_799)">
+<g id="Frame 2283" clip-path="url(#clip26_46927_799)">
+<g id="115">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-bound-value="71"><tspan x="1477.58" y="684.682">71</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-bound-value="71"><tspan x="1477.58" y="684.682">71</tspan></text>
+</g>
+<text id="RPM" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="500" letter-spacing="0em"><tspan x="1525.73" y="679.591">RPM</tspan></text>
+</g>
+<g id="Frame 2285">
+<g id="Frame 6508" clip-path="url(#clip27_46927_799)">
+<g id="Frame 7">
+<g id="container-icon_3">
+<path id="Icon_7" d="M1481.5 701C1481.5 700.176 1482.44 699.706 1483.1 700.2L1489.5 705L1483.1 709.8C1482.44 710.294 1481.5 709.824 1481.5 709V701Z" fill="#325B9A" />
+</g>
+<text id="120" fill="#325B9A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-bound-value="71"><tspan x="1493.5" y="710.818">71</tspan></text>
+</g>
+</g>
+<g id="main-engine-component">
+<g id="Group 6">
+<g id="ThrusterElement">
+<g id="Track_2">
+<rect x="1641" y="708.4" width="111" height="6.8" transform="rotate(-180 1641 708.4)" fill="#F0F0F0" />
+<rect x="1641" y="708.4" width="111" height="6.8" transform="rotate(-180 1641 708.4)" stroke="#D9D9D9" />
+</g>
+<g id="power-current">
+<rect id="Bar" x="1585.75" y="701.4" width="19.7025" height="7.2" fill="#2768ED" />
+</g>
+</g>
+<path id="center-line" d="M1585.75 711V699" stroke="#2768ED" stroke-width="2" />
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 2290" clip-path="url(#clip28_46927_799)">
+<g id="Frame 2283_2" clip-path="url(#clip29_46927_799)">
+<g id="50_3">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-bound-value="38"><tspan x="1477.78" y="749.682">38</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-bound-value="38"><tspan x="1477.78" y="749.682">38</tspan></text>
+</g>
+<text id="Pitch %" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="500" letter-spacing="0em"><tspan x="1517.88" y="744.591">Pitch %</tspan></text>
+</g>
+<g id="Frame 2284">
+<g id="Frame 6508_2" clip-path="url(#clip30_46927_799)">
+<g id="Frame 7_2">
+<g id="container-icon_4">
+<path id="Icon_8" d="M1481.5 766C1481.5 765.176 1482.44 764.706 1483.1 765.2L1489.5 770L1483.1 774.8C1482.44 775.294 1481.5 774.824 1481.5 774V766Z" fill="#325B9A" />
+</g>
+<text id="50_4" fill="#325B9A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-bound-value="38"><tspan x="1493.5" y="775.818">38</tspan></text>
+</g>
+</g>
+<g id="main-engine-component_2">
+<g id="Group 6_2">
+<g id="ThrusterElement_2">
+<g id="Track_3">
+<rect x="1641" y="773.4" width="111" height="6.8" transform="rotate(-180 1641 773.4)" fill="#F0F0F0" />
+<rect x="1641" y="773.4" width="111" height="6.8" transform="rotate(-180 1641 773.4)" stroke="#D9D9D9" />
+</g>
+<g id="power-current_2">
+<rect id="Bar_2" x="1585.75" y="766.4" width="21.09" height="7.2" fill="#2768ED" />
+</g>
+</g>
+<path id="center-line_2" d="M1585.75 776V764" stroke="#2768ED" stroke-width="2" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 6501">
+<rect width="2" height="140" transform="translate(1670 639.5)" fill="#C2C2C2" />
+</g>
+<g id="Frame 6502" clip-path="url(#clip31_46927_799)">
+<g id="Frame 2282_2">
+<g id="Frame 2278_2">
+<text id="STBD" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0.12em"><tspan x="1753.75" y="650.318">STBD</tspan></text>
+</g>
+<g id="Frame 2280_2">
+<g id="Frame 2287_2" clip-path="url(#clip32_46927_799)">
+<g id="Frame 2283_3" clip-path="url(#clip33_46927_799)">
+<g id="113">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-bound-value="71"><tspan x="1691.74" y="684.682">71</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-bound-value="71"><tspan x="1691.74" y="684.682">71</tspan></text>
+</g>
+<text id="RPM_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="500" letter-spacing="0em"><tspan x="1740.73" y="679.591">RPM</tspan></text>
+</g>
+<g id="Frame 2285_2">
+<g id="Frame 6508_3" clip-path="url(#clip34_46927_799)">
+<g id="Frame 7_3">
+<g id="container-icon_5">
+<path id="Icon_9" d="M1695.5 701C1695.5 700.176 1696.44 699.706 1697.1 700.2L1703.5 705L1697.1 709.8C1696.44 710.294 1695.5 709.824 1695.5 709V701Z" fill="#325B9A" />
+</g>
+<text id="120_2" fill="#325B9A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-bound-value="71"><tspan x="1707.5" y="710.818">71</tspan></text>
+</g>
+</g>
+<g id="main-engine-component_3">
+<g id="Group 6_3">
+<g id="ThrusterElement_3">
+<g id="Track_4">
+<rect x="1855" y="708.4" width="111" height="6.8" transform="rotate(-180 1855 708.4)" fill="#F0F0F0" />
+<rect x="1855" y="708.4" width="111" height="6.8" transform="rotate(-180 1855 708.4)" stroke="#D9D9D9" />
+</g>
+<g id="power-current_3">
+<rect id="Bar_3" x="1799.75" y="701.4" width="19.7025" height="7.2" fill="#2768ED" />
+</g>
+</g>
+<path id="center-line_3" d="M1799.75 711V699" stroke="#2768ED" stroke-width="2" />
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 2290_2" clip-path="url(#clip35_46927_799)">
+<g id="Frame 2283_4" clip-path="url(#clip36_46927_799)">
+<g id="50_5">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-bound-value="38"><tspan x="1691.78" y="749.682">38</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-bound-value="38"><tspan x="1691.78" y="749.682">38</tspan></text>
+</g>
+<text id="Pitch %_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="500" letter-spacing="0em"><tspan x="1731.88" y="744.591">Pitch %</tspan></text>
+</g>
+<g id="Frame 2284_2">
+<g id="Frame 6508_4" clip-path="url(#clip37_46927_799)">
+<g id="Frame 7_4">
+<g id="container-icon_6">
+<path id="Icon_10" d="M1695.5 766C1695.5 765.176 1696.44 764.706 1697.1 765.2L1703.5 770L1697.1 774.8C1696.44 775.294 1695.5 774.824 1695.5 774V766Z" fill="#325B9A" />
+</g>
+<text id="50_6" fill="#325B9A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-bound-value="38"><tspan x="1707.5" y="775.818">38</tspan></text>
+</g>
+</g>
+<g id="main-engine-component_4">
+<g id="Group 6_4">
+<g id="ThrusterElement_4">
+<g id="Track_5">
+<rect x="1855" y="773.4" width="111" height="6.8" transform="rotate(-180 1855 773.4)" fill="#F0F0F0" />
+<rect x="1855" y="773.4" width="111" height="6.8" transform="rotate(-180 1855 773.4)" stroke="#D9D9D9" />
+</g>
+<g id="power-current_4">
+<rect id="Bar_4" x="1799.75" y="766.4" width="21.09" height="7.2" fill="#2768ED" />
+</g>
+</g>
+<path id="center-line_4" d="M1799.75 776V764" stroke="#2768ED" stroke-width="2" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="224" viewBox="24 832 450 224" fill="none"><defs><clipPath id="clip39_46927_799">
+<rect width="56" height="19" fill="white" transform="translate(40 844)" />
+</clipPath>
+<clipPath id="clip40_46927_799">
+<rect width="56" height="19" fill="white" transform="translate(40 844)" />
+</clipPath>
+<clipPath id="clip41_46927_799">
+<rect width="239" height="180" fill="white" transform="translate(40.5 871)" />
+</clipPath>
+<clipPath id="clip42_46927_799">
+<rect width="174" height="172" fill="white" transform="translate(283.5 871)" />
+</clipPath>
+<clipPath id="clip43_46927_799">
+<rect width="20" height="14" fill="white" transform="translate(379.5 937)" />
+</clipPath>
+</defs><g id="AOI / Depth_S1" data-depth-revision="depth-drop12-range40-v1">
+<rect x="24.5" y="832.5" width="449" height="223" rx="11.5" fill="#EAEAEA" />
+<rect x="24.5" y="832.5" width="449" height="223" rx="11.5" stroke="#CBD5DB" />
+<g id="Legends_4">
+<g id="LineLegends_4" clip-path="url(#clip39_46927_799)">
+<g id="Legend_4" clip-path="url(#clip40_46927_799)">
+<text id="Depth" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0.12em"><tspan x="40" y="859.318">Depth</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2177_4">
+<g id="Frame 2178" clip-path="url(#clip41_46927_799)">
+<g id="Chart&amp;Axis">
+<g id="MainChart">
+<g id="Graphi&amp;Grid">
+<g id="xLines">
+<line id="Line" x1="41" y1="875.5" x2="215" y2="875.5" stroke="#00001A" stroke-opacity="0.15" />
+<line id="Line_2" x1="41" y1="916.75" x2="215" y2="916.75" stroke="#00001A" stroke-opacity="0.15" />
+<line id="Line_3" x1="41" y1="958" x2="215" y2="958" stroke="#00001A" stroke-opacity="0.15" />
+<line id="Line_4" x1="41" y1="999.25" x2="215" y2="999.25" stroke="#00001A" stroke-opacity="0.15" />
+<line id="Line_5" x1="41" y1="1040.5" x2="215" y2="1040.5" stroke="#00001A" stroke-opacity="0.3" />
+</g>
+<g id="LineArea">
+<g id="LineGroup0">
+<path id="singleLine0" d="M41 976.975H215" stroke="#537FF1" stroke-width="2" fill="none" data-field="depth_history_flat_laststep" />
+</g>
+</g>
+</g>
+<g id="Arrow bar">
+<mask id="path-174-outside-2_46927_799" maskUnits="userSpaceOnUse" x="214" y="875" width="16" height="166" fill="black">
+<rect fill="white" x="214" y="875" width="16" height="166" />
+<path d="M215 876H229V1040H215V876Z" />
+</mask>
+<path d="M215 876H229V1040H215V876Z" fill="white" />
+<path d="M215 876V875H214V876H215ZM229 876H230V875H229V876ZM229 1040V1041H230V1040H229ZM215 1040H214V1041H215V1040ZM215 876V877H229V876V875H215V876ZM229 876H228V1040H229H230V876H229ZM229 1040V1039H215V1040V1041H229V1040ZM215 1040H216V876H215H214V1040H215Z" fill="#D9D9D9" mask="url(#path-174-outside-2_46927_799)" />
+<g id="bar_3">
+<g id="Arrow_4">
+<line id="Line 1" x1="217.5" y1="976.975" x2="226.5" y2="976.975" stroke="#0070D6" stroke-width="5" stroke-linecap="round" data-field="depth_marker" />
+</g>
+</g>
+</g>
+<g id="bar-tickmarks">
+<g id="Ruler">
+<g id="Primary tickmarks">
+<path id="Tickmarks" d="M237 958L229 958M237 1040.5L229 1040.5M237 875.5L229 875.5" stroke="#707070" />
+</g>
+</g>
+</g>
+</g>
+<g id="yAxisRight">
+<text id="0_4" fill="black" fill-opacity="0.7" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-field="depth_scale_tick"><tspan x="241" y="879.864">0</tspan></text>
+<text id="50_7" fill="black" fill-opacity="0.7" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-field="depth_scale_tick"><tspan x="241" y="921.114">10</tspan></text>
+<text id="100_3" fill="black" fill-opacity="0.7" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-field="depth_scale_tick"><tspan x="241" y="962.364">20</tspan></text>
+<text id="150" fill="black" fill-opacity="0.7" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-field="depth_scale_tick"><tspan x="241" y="1003.614">30</tspan></text>
+<text id="200" fill="black" fill-opacity="0.7" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-field="depth_scale_tick"><tspan x="241" y="1044.864">40</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2179" clip-path="url(#clip42_46927_799)">
+<g id="Frame 1">
+<g id="Frame 330">
+<path d="M286 940.64C286 928.794 286 922.871 288.982 918.697C290.007 917.263 291.263 916.007 292.697 914.982C296.871 912 302.794 912 314.64 912H426.36C438.206 912 444.129 912 448.303 914.982C449.737 916.007 450.993 917.263 452.018 918.697C455 922.871 455 928.794 455 940.64V976H286V940.64Z" fill="#FAFAFA" />
+<g id="Frame 331">
+<g id="75_3">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="depth_m" text-anchor="end"><tspan x="381.285" y="954.182">24.6</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="depth_m" text-anchor="end"><tspan x="381.285" y="954.182">24.6</tspan></text>
+</g>
+</g>
+<g id="Frame 332" clip-path="url(#clip43_46927_799)">
+<text id="m" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="384.285" y="948.364">m</tspan></text>
+</g>
+</g>
+<g id="Dropdown">
+<rect width="169" height="26" transform="translate(286 976)" fill="#E0E0E0" />
+<g id="Button">
+<g id="button">
+<g id="content">
+<g id="textbox">
+<text id="label" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0em"><tspan x="289.5" y="994.818">Below Transducer</tspan></text>
+</g>
+</g>
+<g id="trailing-icon">
+<path id="Icon_11" d="M442.5 987L447.5 992L452.5 987H442.5Z" fill="black" fill-opacity="0.55" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

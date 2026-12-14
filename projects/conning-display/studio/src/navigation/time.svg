@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="224" viewBox="972 832 450 224" fill="none"><defs><clipPath id="clip34_46927_3">
+<rect width="45" height="19" fill="white" transform="translate(988 844)" />
+</clipPath>
+<clipPath id="clip35_46927_3">
+<rect width="45" height="19" fill="white" transform="translate(988 844)" />
+</clipPath>
+<clipPath id="clip36_46927_3">
+<rect width="417" height="99" fill="white" transform="translate(988.5 881.5)" />
+</clipPath>
+</defs><g id="AOI / Time_S1">
+<rect x="972.5" y="832.5" width="449" height="223" rx="11.5" fill="#EAEAEA" />
+<rect x="972.5" y="832.5" width="449" height="223" rx="11.5" stroke="#CBD5DB" />
+<g id="Legends_5">
+<g id="LineLegends_5" clip-path="url(#clip34_46927_3)">
+<g id="Legend_5" clip-path="url(#clip35_46927_3)">
+<text id="Time" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0.12em"><tspan x="988" y="859.318">Time</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2177_5">
+<rect x="988.5" y="875.5" width="417" height="111" rx="15.5" stroke="#ABABAB" />
+<g id="Frame 2185">
+<g id="container-output_7" clip-path="url(#clip36_46927_3)">
+<g id="container-data_9">
+<g id="container-output_8">
+<g id="contianer-value_5">
+<g id="Frame 2189">
+<text id="Time_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0.12em"><tspan x="1014.8" y="911.318">Time</tspan></text>
+</g>
+<g id="text-value_5">
+<g id="value-actual_7">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="time_utc"><tspan x="1261.67" y="915.682">09:50:04</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="time_utc"><tspan x="1261.67" y="915.682">09:50:04</tspan></text>
+</g>
+</g>
+</g>
+<g id="contianer-value_6">
+<g id="Frame 2190">
+<text id="Date" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0.12em"><tspan x="1015.83" y="963.318">Date</tspan></text>
+</g>
+<g id="text-value_6">
+<g id="value-actual_8">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="date_utc"><tspan x="1226.72" y="967.682">2026-11-20</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="date_utc"><tspan x="1226.72" y="967.682">2026-11-20</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 2191">
+<g id="Frame 2193_5">
+<rect x="1320" y="999" width="84" height="40" rx="8" fill="#DADADA" />
+<text id="UTC" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="500" letter-spacing="0em" data-field="time_reference"><tspan x="1324.14" y="1026.27">UTC</tspan></text>
+<g id="options-icon_5">
+<path id="Icon_9" d="M1383 1017L1388 1022L1393 1017H1383Z" fill="black" fill-opacity="0.42" />
+</g>
+</g>
+</g>
+</g>
+</svg>

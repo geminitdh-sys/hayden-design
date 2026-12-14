@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="472" viewBox="1446 88 450 472" fill="none"><defs><clipPath id="clip15_46927_3">
+<path d="M1847 331C1847 329.895 1847.9 329 1849 329H1869C1870.1 329 1871 329.895 1871 331C1871 332.105 1870.1 333 1869 333H1849C1847.9 333 1847 332.105 1847 331Z" fill="white" />
+</clipPath>
+<clipPath id="clip16_46927_3">
+<rect width="416" height="38" fill="white" transform="translate(1463 390)" />
+</clipPath>
+</defs><g id="AOI / Route_M1">
+<rect x="1446.5" y="88.5" width="449" height="471" rx="11.5" fill="#EAEAEA" />
+<rect x="1446.5" y="88.5" width="449" height="471" rx="11.5" stroke="#CBD5DB" />
+<g id="Container_10">
+<g id="Paragraph">
+<text id="Route &amp; Autopilot" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0.12em"><tspan x="1467" y="116.318">Route &amp; Autopilot</tspan></text>
+</g>
+</g>
+<g id="Container_11">
+<g id="Container_12">
+<g id="Text_6">
+<text id="From waypoint" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1487" y="153.418">From waypoint</tspan></text>
+</g>
+<g id="Text_7">
+<text id="1" fill="#18191A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-field="route_from" data-layout-original-x="1634.02" data-layout-original-y="157.382" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1634.020" y="157.382">1</tspan></text>
+</g>
+</g>
+<g id="Container_13">
+<g id="Text_8">
+<text id="To waypoint" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1710.84" y="153.418">To waypoint</tspan></text>
+</g>
+<g id="Text_9">
+<text id="2" fill="#18191A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-field="route_to" data-layout-original-x="1840.27" data-layout-original-y="157.382" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1840.270" y="157.382">2</tspan></text>
+</g>
+</g>
+</g>
+<rect id="Rectangle 379" x="1463" y="178" width="416" height="1" fill="#C2C2C2" />
+<g id="Container_14">
+<g id="Container_15">
+<g id="Container_16">
+<g id="Text_10">
+<text id="BRG:" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-layout-original-x="1471" data-layout-original-y="228.818"><tspan x="1471" y="228.818">BRG:</tspan></text>
+</g>
+<g id="Text_11">
+<text id="58" fill="#18191A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-field="leg_bearing_deg" text-anchor="start" data-layout-original-x="1569.91" data-layout-original-y="233.182" data-component-layout="heading-route-text-slots-v2"><tspan x="1517.000" y="233.182">254</tspan></text>
+</g>
+<g id="Text_12">
+<text id="Â°" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="1572.91" data-layout-original-y="227.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1580.000" y="227.364">°</tspan></text>
+</g>
+</g>
+<g id="Container_17">
+<g id="Text_13">
+<text id="Next Crs:" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1693.38" y="228.818">Next Crs:</tspan></text>
+</g>
+<g id="Text_14">
+<text id="120" fill="#18191A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-field="route_next_course_deg" text-anchor="start" data-layout-original-x="1842" data-layout-original-y="233.182" data-component-layout="heading-route-text-slots-v2"><tspan x="1780.000" y="233.182">254</tspan></text>
+</g>
+<g id="Text_15">
+<text id="Â°_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="1845" data-layout-original-y="227.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1845.000" y="227.364">°</tspan></text>
+</g>
+<g id="Container_18">
+<path d="M1863 223C1863 220.791 1864.79 219 1867 219C1869.21 219 1871 220.791 1871 223C1871 225.209 1869.21 227 1867 227C1864.79 227 1863 225.209 1863 223Z" fill="#2E7CF6" />
+</g>
+</g>
+</g>
+<g id="Container_19">
+<g id="Container_20">
+<g id="Text_16">
+<text id="DTG:" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-layout-original-x="1471" data-layout-original-y="282.818"><tspan x="1471" y="282.818">DTG:</tspan></text>
+</g>
+<g id="Text_17">
+<text id="1_2" fill="#18191A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-field="route_dtg_nm" text-anchor="start" data-layout-original-x="1545.39" data-layout-original-y="287.182" data-component-layout="heading-route-text-slots-v2"><tspan x="1529.000" y="287.182">3</tspan></text>
+</g>
+<g id="Text_18">
+<text id="NM" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="1548.39" data-layout-original-y="281.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2" data-route-distance-spacing="dtg-unit-slot-v1"><tspan x="1593.000" y="281.364">NM</tspan></text>
+</g>
+</g>
+<g id="Container_21">
+<g id="Text_19">
+<text id="TTG:" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1716.02" y="282.818">TTG:</tspan></text>
+</g>
+<g id="Text_20">
+<text id="0_4" fill="#18191A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-field="route_ttg_h" text-anchor="start" data-layout-original-x="1787.38" data-layout-original-y="287.182" data-component-layout="heading-route-text-slots-v2"><tspan x="1762.380" y="287.182">0</tspan></text>
+</g>
+<g id="Text_21">
+<text id="h" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="1790.38" data-layout-original-y="281.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1790.380" y="281.364">h</tspan></text>
+</g>
+<g id="Text_22">
+<text id="15" fill="#18191A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-field="route_ttg_min" text-anchor="start" data-layout-original-x="1847" data-layout-original-y="287.182" data-component-layout="heading-route-text-slots-v2"><tspan x="1804.000" y="287.182">13</tspan></text>
+</g>
+<g id="Text_23">
+<text id="min" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="1850" data-layout-original-y="281.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1850.000" y="281.364">min</tspan></text>
+</g>
+</g>
+</g>
+<g id="Container_22">
+<g id="Container_23">
+<g id="Text_24">
+<text id="XTE:" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-layout-original-x="1471" data-layout-original-y="336.818"><tspan x="1471" y="336.818">XTE:</tspan></text>
+</g>
+<g id="Text_25">
+<text id="L" fill="#2768ED" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-field="xte_side" data-layout-original-x="1518" data-layout-original-y="341.182" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1518.000" y="341.182">L</tspan></text>
+</g>
+<g id="Text_26">
+<text id="0.1" fill="#18191A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em" data-field="xte_abs_nm" text-anchor="start" data-layout-original-x="1599.38" data-layout-original-y="341.182" data-component-layout="heading-route-text-slots-v2"><tspan x="1549.000" y="341.182">0.04</tspan></text>
+</g>
+<g id="Text_27">
+<text id="NM_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="1602.38" data-layout-original-y="335.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1636.000" y="335.364">NM</tspan></text>
+</g>
+</g>
+<g id="Container_24">
+<g id="Text_28">
+<text id="Limit:" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1718" y="336.818">Limit:</tspan></text>
+</g>
+<g id="Text_29">
+<text id="0.3" fill="#18191A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="500" letter-spacing="0em"><tspan x="1767.5" y="341.182">0.3</tspan></text>
+</g>
+<g id="Text_30">
+<text id="NM_3" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="1819" y="335.364">NM</tspan></text>
+</g>
+<g id="Container_25">
+<g clip-path="url(#clip15_46927_3)">
+<g id="Container_26">
+<rect width="10" height="4" transform="translate(1847 329)" fill="#D0D0D0" />
+</g>
+<g id="Container_27">
+<rect width="4" height="4" transform="translate(1857 329)" fill="#2E7CF6" />
+</g>
+<g id="Container_28">
+<rect width="10" height="4" transform="translate(1861 329)" fill="#D0D0D0" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<rect id="Rectangle 380" x="1463" y="377" width="416" height="1" fill="#C2C2C2" />
+<g id="Frame 2306">
+<g id="Frame 2309" clip-path="url(#clip16_46927_3)">
+<g id="Frame 2241">
+<text id="Autopilot Mode" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0.12em"><tspan x="1475" y="414.818">Autopilot Mode</tspan></text>
+<g id="Track">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24" font-weight="500" letter-spacing="0em" data-field="steering_mode" data-layout-original-x="1792" data-layout-original-y="419.182" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1792.000" y="419.182">Manual</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24" font-weight="500" letter-spacing="0em" data-field="steering_mode" data-layout-original-x="1792" data-layout-original-y="419.182" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1792.000" y="419.182">Manual</tspan></text>
+</g>
+</g>
+</g>
+<rect id="Rectangle 379_2" x="1463" y="436" width="416" height="1" fill="#C2C2C2" />
+<g id="Frame 2310">
+<g id="Frame 5">
+<text id="Actual" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1487.33" y="495.818">Actual</tspan></text>
+<g id="Frame 7">
+<g id="Frame 3">
+<g id="25_3">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="32" font-weight="600" letter-spacing="0em" data-field="route_actual_hdg_deg" text-anchor="start" data-layout-original-x="1639.05" data-layout-original-y="488.136" data-component-layout="heading-route-text-slots-v2"><tspan x="1564.050" y="488.136">254</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="32" font-weight="600" letter-spacing="0em" data-field="route_actual_hdg_deg" text-anchor="start" data-layout-original-x="1639.05" data-layout-original-y="488.136" data-component-layout="heading-route-text-slots-v2"><tspan x="1564.050" y="488.136">254</tspan></text>
+</g>
+<g id="Frame 6">
+<text id="Â°_3" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="1642.05" data-layout-original-y="471.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1642.050" y="471.364">°</tspan></text>
+<text id="HDG_3" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1642.27" y="489.818">HDG</tspan></text>
+</g>
+</g>
+<g id="Frame 6_2">
+<g id="container-icon">
+<path id="Icon_6" d="M1595.5 509.5C1595.5 508.676 1596.44 508.206 1597.1 508.7L1603.5 513.5L1597.1 518.3C1596.44 518.794 1595.5 518.324 1595.5 517.5V509.5Z" fill="#325B9A" />
+</g>
+<text id="Set" fill="#325B9A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-layout-original-x="1612.17" data-layout-original-y="519.318" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1611.500" y="519.318">Set</tspan></text>
+<g id="Frame 7_2">
+<text id="30_2" fill="#325B9A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-field="route_set_hdg_deg" text-anchor="start" data-layout-original-x="1659.5" data-layout-original-y="519.318" data-component-layout="heading-route-text-slots-v2"><tspan x="1647.500" y="519.318">254</tspan></text>
+<text id="Â°_4" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="1662.5" data-layout-original-y="517.864" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1684.500" y="517.318">°</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 5_2">
+<g id="Frame 7_3">
+<g id="2.3">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="32" font-weight="600" letter-spacing="0em" data-field="route_actual_rot_deg_min" text-anchor="start" data-layout-original-x="1819.98" data-layout-original-y="488.136" data-component-layout="heading-route-text-slots-v2"><tspan x="1744.980" y="488.136">0.0</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="32" font-weight="600" letter-spacing="0em" data-field="route_actual_rot_deg_min" text-anchor="start" data-layout-original-x="1819.98" data-layout-original-y="488.136" data-component-layout="heading-route-text-slots-v2"><tspan x="1744.980" y="488.136">0.0</tspan></text>
+</g>
+<g id="Frame 6_3">
+<text id="Â°/min_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="1822.98" data-layout-original-y="471.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1822.980" y="471.364">°/min</tspan></text>
+<text id="ROT_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1822" y="489.818">ROT</tspan></text>
+</g>
+</g>
+<g id="Frame 4">
+<g id="container-icon_2">
+<path id="Icon_7" d="M1751.5 509.5C1751.5 508.676 1752.44 508.206 1753.1 508.7L1759.5 513.5L1753.1 518.3C1752.44 518.794 1751.5 518.324 1751.5 517.5V509.5Z" fill="#325B9A" />
+</g>
+<text id="Set_2" fill="#325B9A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-layout-original-x="1772.17" data-layout-original-y="519.318" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1767.500" y="519.318">Set</tspan></text>
+<g id="Frame 7_4">
+<text id="2_2" fill="#325B9A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-field="route_set_rot_deg_min" text-anchor="start" data-layout-original-x="1813.48" data-layout-original-y="519.318" data-component-layout="heading-route-text-slots-v2"><tspan x="1803.500" y="519.318">0</tspan></text>
+<text id="Â°/min_3" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="1816.48" data-layout-original-y="519.864" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="1840.500" y="519.318">°/min</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

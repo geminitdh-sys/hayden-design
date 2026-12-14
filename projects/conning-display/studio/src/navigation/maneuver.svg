@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="224" viewBox="1446 584 450 224" fill="none"><defs><clipPath id="clip17_46927_3">
+<rect width="126" height="19" fill="white" transform="translate(1462 596)" />
+</clipPath>
+<clipPath id="clip18_46927_3">
+<rect width="126" height="19" fill="white" transform="translate(1462 596)" />
+</clipPath>
+<clipPath id="clip19_46927_3">
+<rect width="148.125" height="40" fill="white" transform="translate(1630 635.438) rotate(90)" />
+</clipPath>
+<clipPath id="clip20_46927_3">
+<rect width="148.125" height="40" fill="white" transform="translate(1752 635.438) rotate(90)" />
+</clipPath>
+</defs><g id="AOI / Maneuvering_S2">
+<rect x="1446.5" y="584.5" width="449" height="223" rx="11.5" fill="#EAEAEA" />
+<rect x="1446.5" y="584.5" width="449" height="223" rx="11.5" stroke="#CBD5DB" />
+<g id="Legends_2">
+<g id="LineLegends_2" clip-path="url(#clip17_46927_3)">
+<g id="Legend_2" clip-path="url(#clip18_46927_3)">
+<text id="Main Engines" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0.12em"><tspan x="1462" y="611.318">Main Engines</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2177_2">
+<g id="Frame 2312">
+<g id="Frame 4_2">
+<g id="Frame 2315">
+<text id="PORT" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0.12em"><tspan x="1528.49" y="642.318">PORT</tspan></text>
+</g>
+<g id="Frame 4_3">
+<g id="Frame 2283">
+<text id="58_2" fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-bound-value="65"><tspan x="1552.22" y="746.273">65</tspan></text>
+<text id="Pitch %" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1522.22" y="766.318">Pitch %</tspan></text>
+</g>
+<g id="Frame 2283_2">
+<g id="115">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-bound-value="111"><tspan x="1533.19" y="693.182">111</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-bound-value="111"><tspan x="1533.19" y="693.182">111</tspan></text>
+</g>
+<text id="RPM" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1543.19" y="715.318">RPM</tspan></text>
+</g>
+</g>
+</g>
+<g id="main-engine-component">
+<g id="ThrusterElement">
+<rect x="1629.5" y="635" width="149" height="39" rx="1.5" transform="rotate(90 1629.5 635)" fill="white" />
+<rect x="1629.5" y="635" width="149" height="39" rx="1.5" transform="rotate(90 1629.5 635)" stroke="#D9D9D9" />
+<g id="Tickmarks" clip-path="url(#clip19_46927_3)">
+<path id="Subtract" d="M1590 635.5L1590 634.5L1595 634.5L1595 635.5L1590 635.5ZM1590 672.75L1590 671.75L1595 671.75L1595 672.75L1590 672.75ZM1590 710L1590 709L1595 709L1595 710L1590 710ZM1590 747.25L1590 746.25L1595 746.25L1595 747.25L1590 747.25ZM1590 784.5L1590 783.5L1595 783.5L1595 784.5L1590 784.5ZM1625 635.5L1625 634.5L1630 634.5L1630 635.5L1625 635.5ZM1625 672.75L1625 671.75L1630 671.75L1630 672.75L1625 672.75ZM1625 710L1625 709L1630 709L1630 710L1625 710ZM1625 747.25L1625 746.25L1630 746.25L1630 747.25L1625 747.25ZM1625 784.5L1625 783.5L1630 783.5L1630 784.5L1625 784.5Z" fill="#D9D9D9" />
+</g>
+<g id="Track_2">
+<rect x="1622.5" y="635" width="149" height="25" transform="rotate(90 1622.5 635)" fill="#F0F0F0" />
+<rect x="1622.5" y="635" width="149" height="25" transform="rotate(90 1622.5 635)" stroke="#D9D9D9" />
+</g>
+<g id="power-current">
+<rect id="Bar" x="1598.0" y="661.075" width="24" height="48.424999999999955" fill="#2768ED" />
+</g>
+<g id="Setpoint_2" transform="translate(0 6.8875000000000455)">
+<g id="Arrow_3">
+<path id="Shape_2" d="M1590.58 658.705C1589.91 659.171 1589 658.697 1589 657.887L1589 650.488C1589 649.678 1589.91 649.204 1590.58 649.67L1597 654.188L1590.58 658.705ZM1631 657.887C1631 658.697 1630.09 659.171 1629.42 658.705L1623 654.188L1629.42 649.67C1630.09 649.204 1631 649.678 1631 650.488L1631 657.887Z" fill="#325B9A" />
+</g>
+</g>
+</g>
+<path id="FrontArrow" d="M1619.97 632.609C1620.45 632.836 1620.29 633.563 1619.75 633.562L1600.24 633.562C1599.71 633.562 1599.55 632.836 1600.03 632.609L1610 627.937L1619.97 632.609Z" fill="#333333" />
+<path id="center-line" d="M1630 709.5L1590 709.5" stroke="#D9D9D9" />
+</g>
+</g>
+<g id="Frame 6501">
+<rect width="2" height="140" transform="translate(1670 639.5)" fill="#C2C2C2" />
+</g>
+<g id="Frame 6502">
+<g id="main-engine-component_2">
+<g id="ThrusterElement_2">
+<rect x="1751.5" y="635" width="149" height="39" rx="1.5" transform="rotate(90 1751.5 635)" fill="white" />
+<rect x="1751.5" y="635" width="149" height="39" rx="1.5" transform="rotate(90 1751.5 635)" stroke="#D9D9D9" />
+<g id="Tickmarks_2" clip-path="url(#clip20_46927_3)">
+<path id="Subtract_2" d="M1712 635.5L1712 634.5L1717 634.5L1717 635.5L1712 635.5ZM1712 672.75L1712 671.75L1717 671.75L1717 672.75L1712 672.75ZM1712 710L1712 709L1717 709L1717 710L1712 710ZM1712 747.25L1712 746.25L1717 746.25L1717 747.25L1712 747.25ZM1712 784.5L1712 783.5L1717 783.5L1717 784.5L1712 784.5ZM1747 635.5L1747 634.5L1752 634.5L1752 635.5L1747 635.5ZM1747 672.75L1747 671.75L1752 671.75L1752 672.75L1747 672.75ZM1747 710L1747 709L1752 709L1752 710L1747 710ZM1747 747.25L1747 746.25L1752 746.25L1752 747.25L1747 747.25ZM1747 784.5L1747 783.5L1752 783.5L1752 784.5L1747 784.5Z" fill="#D9D9D9" />
+</g>
+<g id="Track_3">
+<rect x="1744.5" y="635" width="149" height="25" transform="rotate(90 1744.5 635)" fill="#F0F0F0" />
+<rect x="1744.5" y="635" width="149" height="25" transform="rotate(90 1744.5 635)" stroke="#D9D9D9" />
+</g>
+<g id="power-current_2">
+<rect id="Bar_2" x="1720.0" y="661.075" width="24" height="48.424999999999955" fill="#2768ED" />
+</g>
+<g id="Setpoint_3" transform="translate(0 6.8875000000000455)">
+<g id="Arrow_4">
+<path id="Shape_3" d="M1712.58 658.705C1711.91 659.171 1711 658.697 1711 657.887L1711 650.488C1711 649.678 1711.91 649.204 1712.58 649.67L1719 654.188L1712.58 658.705ZM1753 657.887C1753 658.697 1752.09 659.171 1751.42 658.705L1745 654.188L1751.42 649.67C1752.09 649.204 1753 649.678 1753 650.488L1753 657.887Z" fill="#325B9A" />
+</g>
+</g>
+</g>
+<path id="FrontArrow_2" d="M1741.97 632.609C1742.45 632.836 1742.29 633.563 1741.75 633.562L1722.24 633.562C1721.71 633.562 1721.55 632.836 1722.03 632.609L1732 627.937L1741.97 632.609Z" fill="#333333" />
+<path id="center-line_2" d="M1752 709.5L1712 709.5" stroke="#D9D9D9" />
+</g>
+<g id="Frame 4_4">
+<g id="Frame 2315_2">
+<text id="STBD" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0.12em"><tspan x="1768.25" y="642.318">STBD</tspan></text>
+</g>
+<g id="Frame 4_5">
+<g id="Frame 2283_3">
+<text id="58_3" fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-bound-value="65"><tspan x="1764.22" y="746.273">65</tspan></text>
+<text id="Pitch %_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1764.22" y="766.318">Pitch %</tspan></text>
+</g>
+<g id="Frame 2283_4">
+<g id="113">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-bound-value="111"><tspan x="1764.43" y="693.182">111</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-bound-value="111"><tspan x="1764.43" y="693.182">111</tspan></text>
+</g>
+<text id="RPM_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="1764.19" y="715.318">RPM</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

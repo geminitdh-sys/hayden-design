@@ -1,0 +1,14 @@
+{
+  "origins": {
+    "maneuver": "Maneuvering_M3_Wide",
+    "rot": "ROT_M2",
+    "heading": "Heading_M1",
+    "speed": "Speed_S1",
+    "route": "Route_S1",
+    "depth": "Depth_S1",
+    "time": "Time_S1",
+    "wind": "Wind_S1",
+    "motion": "LocalMotion_Compact",
+    "position": "Position_S2"
+  }
+}

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="224" viewBox="498 584 450 224" fill="none"><defs><clipPath id="clip24_46927_2005">
+<rect width="168" height="19" fill="white" transform="translate(514 596)" />
+</clipPath>
+<clipPath id="clip25_46927_2005">
+<rect width="168" height="19" fill="white" transform="translate(514 596)" />
+</clipPath>
+<clipPath id="clip26_46927_2005">
+<rect width="196" height="29" fill="white" transform="translate(732 701.5)" />
+</clipPath>
+<clipPath id="clip27_46927_2005">
+<rect width="196" height="29" fill="white" transform="translate(732 742.5)" />
+</clipPath>
+</defs><g id="AOI / Route_S1">
+<rect x="498.5" y="584.5" width="449" height="223" rx="11.5" fill="#EAEAEA" />
+<rect x="498.5" y="584.5" width="449" height="223" rx="11.5" stroke="#CBD5DB" />
+<g id="Legends_2">
+<g id="LineLegends_2" clip-path="url(#clip24_46927_2005)">
+<g id="Legend_2" clip-path="url(#clip25_46927_2005)">
+<text id="Route &amp; Autopilot" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0.12em"><tspan x="514" y="611.318">Route &amp; Autopilot</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2177_2">
+<g id="Frame 6505">
+<g id="Frame 2239">
+<text id="Leg:" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="522" y="649.818">Leg:</tspan></text>
+<text id="01" fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-field="route_from_to" data-layout-original-x="587" data-layout-original-y="651.273" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="587.000" y="651.273">01→02</tspan></text>
+</g>
+<g id="Frame 2240">
+<g id="Frame 2235">
+<text id="BRG:" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="522.062" y="686.818">BRG:</tspan></text>
+<g id="Frame 2">
+<text id="58_3" fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-field="leg_bearing_deg" text-anchor="start" data-layout-original-x="618.551" data-layout-original-y="688.273" data-component-layout="heading-route-text-slots-v2"><tspan x="576.551" y="688.273">285</tspan></text>
+<text id="Â°_5" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="621.551" data-layout-original-y="685.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="621.551" y="685.364">°</tspan></text>
+</g>
+</g>
+<g id="Frame 2237">
+<text id="TTG:" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="522.656" y="718.818">TTG:</tspan></text>
+<g id="Frame 4_3">
+<g id="Frame 6_4">
+<g id="0">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-field="route_ttg_h" text-anchor="start" data-layout-original-x="606.91" data-layout-original-y="720.273" data-component-layout="heading-route-text-slots-v2"><tspan x="589.910" y="720.273">0</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-field="route_ttg_h" text-anchor="start" data-layout-original-x="606.91" data-layout-original-y="720.273" data-component-layout="heading-route-text-slots-v2"><tspan x="589.910" y="720.273">0</tspan></text>
+</g>
+<text id="h" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="609.91" data-layout-original-y="717.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="609.910" y="717.364">h</tspan></text>
+</g>
+<g id="Frame 5">
+<g id="15">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-field="route_ttg_min" text-anchor="start" data-layout-original-x="653.703" data-layout-original-y="720.273" data-component-layout="heading-route-text-slots-v2"><tspan x="624.703" y="720.273">26</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-field="route_ttg_min" text-anchor="start" data-layout-original-x="653.703" data-layout-original-y="720.273" data-component-layout="heading-route-text-slots-v2"><tspan x="624.703" y="720.273">26</tspan></text>
+</g>
+<text id="min" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="656.703" data-layout-original-y="717.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="656.703" y="717.364">min</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2236">
+<text id="DTG:" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-layout-original-x="522.906" data-layout-original-y="750.818"><tspan x="522.906" y="750.818">DTG:</tspan></text>
+<g id="Frame 2_2">
+<text id="1" fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-field="route_dtg_nm" text-anchor="start" data-layout-original-x="603.289" data-layout-original-y="752.273" data-component-layout="heading-route-text-slots-v2"><tspan x="572.289" y="752.273">0.13</tspan></text>
+<text id="NM" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="606.289" data-layout-original-y="749.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2" data-route-distance-spacing="dtg-unit-slot-v1"><tspan x="624.289" y="749.364">NM</tspan></text>
+</g>
+</g>
+<g id="Frame 2236_2">
+<text id="XTE:" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-layout-original-x="522.5" data-layout-original-y="782.818"><tspan x="522.5" y="782.818">XTE:</tspan></text>
+<text id="L" fill="#2768ED" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-field="xte_side" data-layout-original-x="589.672" data-layout-original-y="784.273" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="589.672" y="784.273">L</tspan></text>
+<g id="Frame 2_3">
+<text id="0.1" fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-field="xte_abs_nm" text-anchor="start" data-layout-original-x="661.289" data-layout-original-y="784.273" data-component-layout="heading-route-text-slots-v2"><tspan x="608.500" y="784.273">0.005</tspan></text>
+<text id="NM_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="664.289" data-layout-original-y="781.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="672.500" y="781.364">NM</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 6503">
+<rect width="2" height="146" transform="translate(722 638.5)" fill="#C2C2C2" />
+</g>
+<g id="Frame 6504_2">
+<g id="Frame 2241">
+<text id="Mode" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="744" y="661.818">Mode</tspan></text>
+<g id="Track_4">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24" font-weight="600" letter-spacing="0em" data-field="steering_mode" data-layout-original-x="850" data-layout-original-y="664.727" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="850.000" y="664.727">Manual</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24" font-weight="600" letter-spacing="0em" data-field="steering_mode" data-layout-original-x="850" data-layout-original-y="664.727" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="850.000" y="664.727">Manual</tspan></text>
+</g>
+</g>
+<rect id="Rectangle 380" x="732.5" y="680.5" width="195" height="1" fill="#D9D9D9" />
+<g id="Frame 2242">
+<g id="Frame 2237_2" clip-path="url(#clip26_46927_2005)">
+<g id="Frame 9_3">
+<text id="HDG_5" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="736.574" y="720.364">HDG</tspan></text>
+<g id="Frame 8">
+<g id="Frame 3_3">
+<g id="25">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-field="route_actual_hdg_deg" text-anchor="start" data-layout-original-x="803.551" data-layout-original-y="724.727" data-component-layout="heading-route-text-slots-v2"><tspan x="767.000" y="724.500">285</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-field="route_actual_hdg_deg" text-anchor="start" data-layout-original-x="803.551" data-layout-original-y="724.727" data-component-layout="heading-route-text-slots-v2"><tspan x="767.000" y="724.500">285</tspan></text>
+</g>
+<g id="Frame 8_2">
+<text id="Â°_6" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="806.551" data-layout-original-y="713.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="815.000" y="715.500">°</tspan></text>
+</g>
+</g>
+<g id="Frame 2_4">
+<g id="Frame 8_3">
+<g id="container-icon">
+<path id="Icon_5" d="M858 712C858 711.176 858.941 710.706 859.6 711.2L866 716L859.6 720.8C858.941 721.294 858 720.824 858 720V712Z" fill="#325B9A" transform="translate(-9.000 0)" data-component-layout="heading-route-text-slots-v2" />
+</g>
+<text id="30" fill="#325B9A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-field="route_set_hdg_deg" text-anchor="start" data-layout-original-x="890" data-layout-original-y="721.818" data-component-layout="heading-route-text-slots-v2"><tspan x="862.000" y="721.500">285</tspan></text>
+</g>
+<text id="Â°_7" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="893" data-layout-original-y="720.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="898.000" y="719.500">°</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 2236_3" clip-path="url(#clip27_46927_2005)">
+<g id="Frame 9_4">
+<text id="ROT_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="736.848" y="761.364">ROT</tspan></text>
+<g id="Frame 8_4">
+<g id="Frame 3_4">
+<g id="2.3">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-field="route_actual_rot_deg_min" text-anchor="start" data-layout-original-x="801.977" data-layout-original-y="765.727" data-component-layout="heading-route-text-slots-v2"><tspan x="767.000" y="765.500">-3.0</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="600" letter-spacing="0em" data-field="route_actual_rot_deg_min" text-anchor="start" data-layout-original-x="801.977" data-layout-original-y="765.727" data-component-layout="heading-route-text-slots-v2"><tspan x="767.000" y="765.500">-3.0</tspan></text>
+</g>
+<g id="Frame 8_5">
+<text id="Â°/min" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="804.977" data-layout-original-y="761.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="815.000" y="762.500">°/min</tspan></text>
+</g>
+</g>
+<g id="Frame 2_5">
+<g id="Group 8">
+<g id="container-icon_2">
+<path id="Icon_6" d="M859 753C859 752.176 859.941 751.706 860.6 752.2L867 757L860.6 761.8C859.941 762.294 859 761.824 859 761V753Z" fill="#325B9A" transform="translate(-10.000 0)" data-component-layout="heading-route-text-slots-v2" />
+</g>
+<text id="2" fill="#325B9A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-field="route_set_rot_deg_min" text-anchor="start" data-layout-original-x="890.977" data-layout-original-y="762.818" data-component-layout="heading-route-text-slots-v2"><tspan x="862.000" y="762.500">-3</tspan></text>
+</g>
+<text id="Â°/min_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em" data-layout-original-x="893.977" data-layout-original-y="761.364" text-anchor="start" data-component-layout="heading-route-text-slots-v2"><tspan x="898.000" y="762.500">°/min</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

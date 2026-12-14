@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="687" height="720" viewBox="735 88 687 720" fill="none"><defs><clipPath id="clip6_46927_799">
+<rect x="735" y="88" width="687" height="720" rx="18.3051" fill="white" />
+</clipPath>
+<clipPath id="clip7_46927_799">
+<rect width="90" height="25" fill="white" transform="translate(1039.34 450.458)" />
+</clipPath>
+<clipPath id="clip8_46927_799">
+<rect width="686.441" height="48.3051" fill="white" transform="translate(736.525 88)" />
+</clipPath>
+</defs><g id="AOI / ROT_M2">
+<defs data-direction-revision="native-port-pink-stbd-green-v1"><clipPath id="direction-H_C1-1-port-clip" clipPathUnits="userSpaceOnUse"><rect x="-10000" y="-10000" width="11079" height="20000" /></clipPath><clipPath id="direction-H_C1-1-stbd-clip" clipPathUnits="userSpaceOnUse"><rect x="1079" y="-10000" width="8921" height="20000" /></clipPath></defs><g clip-path="url(#clip6_46927_799)">
+<rect x="735" y="88" width="687" height="720" rx="18.3051" fill="#E4EEF3" />
+<g id="ROT-radial">
+<g id="spacer-vertical">
+<g id="instrument-container">
+<g id="visual-target">
+<g id="instrument">
+<g id="Watch-face">
+<g id="frame-container">
+<g id="Frame">
+<path id="scale" fill-rule="evenodd" clip-rule="evenodd" d="M1079 197.068C1217.59 197.068 1329.93 309.414 1329.93 448C1329.93 586.586 1217.59 698.932 1079 698.932C940.414 698.932 828.068 586.586 828.068 448C828.068 309.414 940.414 197.068 1079 197.068ZM1079 325.203C1011.18 325.203 956.203 380.181 956.203 448C956.203 515.819 1011.18 570.797 1079 570.797C1146.82 570.797 1201.8 515.819 1201.8 448C1201.8 380.181 1146.82 325.203 1079 325.203Z" fill="white" stroke="white" stroke-width="1.52542" />
+<path id="track_2" fill-rule="evenodd" clip-rule="evenodd" d="M1079 229.102C1199.89 229.102 1297.9 327.106 1297.9 448C1297.9 568.894 1199.89 666.898 1079 666.898C958.106 666.898 860.102 568.894 860.102 448C860.102 327.106 958.106 229.102 1079 229.102ZM1079 293.169C993.489 293.169 924.169 362.489 924.169 448C924.169 533.51 993.489 602.83 1079 602.83C1164.51 602.83 1233.83 533.51 1233.83 448C1233.83 362.489 1164.51 293.169 1079 293.169Z" fill="#EAEAEA" stroke="#F0F0F0" stroke-width="1.52542" />
+<path id="outline" fill-rule="evenodd" clip-rule="evenodd" d="M1079 197.068C1217.59 197.068 1329.93 309.414 1329.93 448C1329.93 586.586 1217.59 698.932 1079 698.932C940.414 698.932 828.068 586.586 828.068 448C828.068 309.414 940.414 197.068 1079 197.068ZM1079 325.203C1011.18 325.203 956.203 380.181 956.203 448C956.203 515.819 1011.18 570.797 1079 570.797C1146.82 570.797 1201.8 515.819 1201.8 448C1201.8 380.181 1146.82 325.203 1079 325.203Z" stroke="#BEBEBE" stroke-width="1.52542" />
+<g id="cross-hair-container">
+<mask id="mask1_46927_799" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="737" y="106" width="684" height="684">
+<g id="mask">
+<path id="scale_2" fill-rule="evenodd" clip-rule="evenodd" d="M1079 197.068C1217.59 197.068 1329.93 309.414 1329.93 448C1329.93 586.586 1217.59 698.932 1079 698.932C940.414 698.932 828.068 586.586 828.068 448C828.068 309.414 940.414 197.068 1079 197.068ZM1079 325.203C1011.18 325.203 956.203 380.181 956.203 448C956.203 515.819 1011.18 570.797 1079 570.797C1146.82 570.797 1201.8 515.819 1201.8 448C1201.8 380.181 1146.82 325.203 1079 325.203Z" fill="white" stroke="white" stroke-width="1.52542" />
+</g>
+</mask>
+<g mask="url(#mask1_46927_799)">
+<g id="Cross-hair">
+<path id="horizontal" d="M737.305 448H1420.7" stroke="#E16290" stroke-width="4.57627" stroke-linecap="square" stroke-opacity="0.35" clip-path="url(#direction-H_C1-1-port-clip)" data-direction-revision="native-port-pink-stbd-green-v1" data-direction-half="PORT" data-direction-zero-x="1079" />
+<path id="direction-H_C1-1-stbd-shape" d="M737.305 448H1420.7" stroke="#359E85" stroke-width="4.57627" stroke-linecap="square" stroke-opacity="0.35" clip-path="url(#direction-H_C1-1-stbd-clip)" data-direction-revision="native-port-pink-stbd-green-v1" data-direction-half="STBD" data-direction-zero-x="1079" />
+<path id="vertical" d="M1079 106.305L1079 789.695" stroke="#BEBEBE" stroke-width="1.52542" stroke-linecap="square" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="scale-container">
+<mask id="mask2_46927_799" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="737" y="106" width="684" height="684">
+<g id="mask_2">
+<g id="Scale-mask">
+<path id="scale_3" fill-rule="evenodd" clip-rule="evenodd" d="M1079 197.068C1217.59 197.068 1329.93 309.414 1329.93 448C1329.93 586.586 1217.59 698.932 1079 698.932C940.414 698.932 828.068 586.586 828.068 448C828.068 309.414 940.414 197.068 1079 197.068ZM1079 229.102C958.106 229.102 860.102 327.106 860.102 448C860.102 568.894 958.106 666.898 1079 666.898C1199.89 666.898 1297.9 568.894 1297.9 448C1297.9 327.106 1199.89 229.102 1079 229.102Z" fill="white" stroke="black" stroke-width="1.52542" />
+</g>
+</g>
+</mask>
+<g mask="url(#mask2_46927_799)">
+<g id="Scale">
+<g id="primary-marks-container">
+<mask id="mask3_46927_799" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="737" y="106" width="684" height="684">
+<g id="mask_3">
+<g id="Mask-radial-tick-marks-proportional">
+<path id="frame-size" d="M1079.31 192.034C1220.84 192.034 1335.58 306.771 1335.58 448.305C1335.58 589.84 1220.84 704.576 1079.31 704.577C937.771 704.577 823.034 589.84 823.034 448.305C823.034 306.771 937.771 192.034 1079.31 192.034ZM1079.31 224.068C955.463 224.068 855.068 324.462 855.068 448.305C855.068 572.148 955.463 672.542 1079.31 672.542C1203.15 672.542 1303.54 572.148 1303.54 448.305C1303.54 324.462 1203.15 224.068 1079.31 224.068Z" fill="black" />
+</g>
+</g>
+</mask>
+<g mask="url(#mask3_46927_799)">
+<g id="primary-tick-marks">
+<path id="tick-marks_3" d="M1079.31 181.051V448M1079.31 448H812.356M1079.31 448V714.949M1079.31 448H1346.25" stroke="#BEBEBE" stroke-width="1.52542" />
+</g>
+</g>
+</g>
+<g id="main-marks-container">
+<mask id="mask4_46927_799" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="737" y="106" width="684" height="684">
+<g id="mask_4">
+<g id="Mask-radial-tick-marks-proportional_2">
+<path id="frame-size_2" d="M1079.31 192.034C1220.84 192.034 1335.58 306.771 1335.58 448.305C1335.58 589.84 1220.84 704.576 1079.31 704.577C937.771 704.577 823.034 589.84 823.034 448.305C823.034 306.771 937.771 192.034 1079.31 192.034ZM1079.31 229.407C958.411 229.407 860.407 327.411 860.407 448.305C860.407 569.199 958.411 667.204 1079.31 667.204C1200.2 667.203 1298.2 569.199 1298.2 448.305C1298.2 327.411 1200.2 229.407 1079.31 229.407Z" fill="black" />
+</g>
+</g>
+</mask>
+<g mask="url(#mask4_46927_799)">
+<g id="main-tick-marks">
+<path id="tick-marks_4" d="M1079.31 181.051V448M1079.31 448H812.356M1079.31 448V714.949M1079.31 448H1346.25" stroke="#BEBEBE" stroke-width="1.52542" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="bar-container">
+<mask id="mask5_46927_799" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="737" y="106" width="684" height="684">
+<g id="mask_5">
+<g id="track-area">
+<path id="track_3" fill-rule="evenodd" clip-rule="evenodd" d="M1079 229.102C1199.89 229.102 1297.9 327.106 1297.9 448C1297.9 568.894 1199.89 666.898 1079 666.898C958.106 666.898 860.102 568.894 860.102 448C860.102 327.106 958.106 229.102 1079 229.102ZM1079 293.169C993.489 293.169 924.169 362.489 924.169 448C924.169 533.51 993.489 602.83 1079 602.83C1164.51 602.83 1233.83 533.51 1233.83 448C1233.83 362.489 1164.51 293.169 1079 293.169Z" fill="white" stroke="black" stroke-width="1.52542" />
+</g>
+</g>
+</mask>
+<g mask="url(#mask5_46927_799)">
+<g id="ROT-bar">
+<g id="bar">
+<g id="bar_2">
+<path d="M1079.0 229.102 A218.898 218.898 0 0 0 1056.1189284476372 230.30114614767572 L1062.815753503806 294.0171804182349 A154.831 154.831 0 0 1 1079.0 293.169Z" fill="#9CC1F5" />
+<path d="M1079.0 229.102 A218.898 218.898 0 0 0 1056.1189284476372 230.30114614767572 L1062.815753503806 294.0171804182349 A154.831 154.831 0 0 1 1079.0 293.169Z" fill="#9CC1F5" />
+</g>
+</g>
+</g>
+<g id="ROT-needle" transform="rotate(-40.50000000 1079 448) ">
+<g id="Instrument">
+<rect id="arrow-head" x="1198.59" y="264.576" width="10.678" height="64.0678" rx="5.33898" transform="rotate(34.5 1198.59 264.576)" fill="#2768ED" stroke="#9CC1F5" stroke-width="1.52542" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Center-label">
+<g id="Frame 6497">
+<g id="Readout">
+<g id="readout">
+<g id="Value">
+<g id="value-container">
+<g id="Value_2">
+<g id="value-actual_3">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="44.34" font-weight="600" letter-spacing="0em" data-bound-value="-4.0"><tspan x="1034.5" y="441.74">-4.0</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="44.34" font-weight="600" letter-spacing="0em" data-bound-value="-4.0"><tspan x="1034.5" y="441.74">-4.0</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="instrument-label-unit-container">
+<g id="Unit">
+<g id="value-container_2" clip-path="url(#clip7_46927_799)">
+<g id="Value_3">
+<text id="value-actual_4" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18.3051" letter-spacing="0em"><tspan x="1039.34" y="469.614">°/min</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="Source">
+<g id="button-container">
+<g id="content-container">
+<text id="SRC" fill="#535353" style="white-space: pre" xml:space="preserve" font-family="Noto Sans" font-size="17.5424" letter-spacing="0em"><tspan x="1042.3" y="494.171">ROT 1</tspan></text>
+</g>
+<g id="drop-down-google">
+<path id="icon" d="M1100.38 485.627C1099.76 485.627 1099.46 485.627 1099.31 485.749C1099.19 485.854 1099.12 486.013 1099.14 486.175C1099.15 486.362 1099.37 486.58 1099.8 487.016L1102.92 490.136C1103.13 490.338 1103.23 490.438 1103.34 490.476C1103.44 490.509 1103.55 490.509 1103.66 490.476C1103.77 490.438 1103.87 490.338 1104.08 490.136L1107.2 487.016C1107.63 486.58 1107.85 486.362 1107.86 486.175C1107.88 486.013 1107.81 485.854 1107.69 485.749C1107.54 485.627 1107.24 485.627 1106.62 485.627H1100.38Z" fill="#535353" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 2323" clip-path="url(#clip8_46927_799)">
+<text id="ROT" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24.4068" font-weight="bold" letter-spacing="0.12em"><tspan x="761.203" y="130.18">ROT</tspan></text>
+</g>
+<text id="C1 rotation convention" fill="#595959" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18.3051" letter-spacing="0em"><tspan x="759.407" y="787.521">PORT (−)    |    (+) STBD</tspan></text>
+<text id="C1 scale/zero" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="21.3559" letter-spacing="0em"><tspan x="1072.12" y="181.986">0</tspan></text>
+<text id="C1 scale/port" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="21.3559" letter-spacing="0em"><tspan x="765.508" y="456.563">−60</tspan></text>
+<text id="C1 scale/starboard" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="21.3559" letter-spacing="0em"><tspan x="1348.22" y="456.563">+60</tspan></text>
+</g>
+<rect x="735.763" y="88.7627" width="685.475" height="718.475" rx="17.5424" stroke="#CBD5DB" stroke-width="1.52542" />
+</g>
+</svg>

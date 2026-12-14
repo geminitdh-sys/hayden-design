@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="472" viewBox="972 88 450 472" fill="none"><defs><clipPath id="clip13_46927_2005">
+<rect x="972" y="88" width="450" height="472" rx="12" fill="white" />
+</clipPath>
+<clipPath id="clip14_46927_2005">
+<rect width="59" height="16" fill="white" transform="translate(1171 326)" />
+</clipPath>
+</defs><g id="AOI / ROT_M2">
+<defs data-direction-revision="native-port-pink-stbd-green-v1"><clipPath id="direction-D_C1-4-port-clip" clipPathUnits="userSpaceOnUse"><rect x="-10000" y="-10000" width="11197" height="20000" /></clipPath><clipPath id="direction-D_C1-4-stbd-clip" clipPathUnits="userSpaceOnUse"><rect x="1197" y="-10000" width="8803" height="20000" /></clipPath></defs><g clip-path="url(#clip13_46927_2005)">
+<rect x="972" y="88" width="450" height="472" rx="12" fill="#E4EEF3" />
+<g id="ROT-radial">
+<g id="spacer-vertical">
+<g id="instrument-container">
+<g id="visual-target">
+<g id="instrument">
+<g id="Watch-face">
+<g id="frame-container">
+<g id="Frame">
+<path id="scale" fill-rule="evenodd" clip-rule="evenodd" d="M1197 159.5C1287.85 159.5 1361.5 233.149 1361.5 324C1361.5 414.851 1287.85 488.5 1197 488.5C1106.15 488.5 1032.5 414.851 1032.5 324C1032.5 233.149 1106.15 159.5 1197 159.5ZM1197 243.5C1152.54 243.5 1116.5 279.541 1116.5 324C1116.5 368.459 1152.54 404.5 1197 404.5C1241.46 404.5 1277.5 368.459 1277.5 324C1277.5 279.541 1241.46 243.5 1197 243.5Z" fill="white" stroke="white" />
+<path id="track_3" fill-rule="evenodd" clip-rule="evenodd" d="M1197 180.5C1276.25 180.5 1340.5 244.747 1340.5 324C1340.5 403.253 1276.25 467.5 1197 467.5C1117.75 467.5 1053.5 403.253 1053.5 324C1053.5 244.747 1117.75 180.5 1197 180.5ZM1197 222.5C1140.94 222.5 1095.5 267.943 1095.5 324C1095.5 380.057 1140.94 425.5 1197 425.5C1253.06 425.5 1298.5 380.057 1298.5 324C1298.5 267.943 1253.06 222.5 1197 222.5Z" fill="#EAEAEA" stroke="#F0F0F0" />
+<path id="outline" fill-rule="evenodd" clip-rule="evenodd" d="M1197 159.5C1287.85 159.5 1361.5 233.149 1361.5 324C1361.5 414.851 1287.85 488.5 1197 488.5C1106.15 488.5 1032.5 414.851 1032.5 324C1032.5 233.149 1106.15 159.5 1197 159.5ZM1197 243.5C1152.54 243.5 1116.5 279.541 1116.5 324C1116.5 368.459 1152.54 404.5 1197 404.5C1241.46 404.5 1277.5 368.459 1277.5 324C1277.5 279.541 1241.46 243.5 1197 243.5Z" stroke="#BEBEBE" />
+<g id="cross-hair-container">
+<mask id="mask4_46927_2005" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="973" y="100" width="448" height="448">
+<g id="mask">
+<path id="scale_2" fill-rule="evenodd" clip-rule="evenodd" d="M1197 159.5C1287.85 159.5 1361.5 233.149 1361.5 324C1361.5 414.851 1287.85 488.5 1197 488.5C1106.15 488.5 1032.5 414.851 1032.5 324C1032.5 233.149 1106.15 159.5 1197 159.5ZM1197 243.5C1152.54 243.5 1116.5 279.541 1116.5 324C1116.5 368.459 1152.54 404.5 1197 404.5C1241.46 404.5 1277.5 368.459 1277.5 324C1277.5 279.541 1241.46 243.5 1197 243.5Z" fill="white" stroke="white" />
+</g>
+</mask>
+<g mask="url(#mask4_46927_2005)">
+<g id="Cross-hair">
+<path id="horizontal" d="M973 324H1421" stroke="#E16290" stroke-width="3" stroke-linecap="square" stroke-opacity="0.35" clip-path="url(#direction-D_C1-4-port-clip)" data-direction-revision="native-port-pink-stbd-green-v1" data-direction-half="PORT" data-direction-zero-x="1197" />
+<path id="direction-D_C1-4-stbd-shape" d="M973 324H1421" stroke="#359E85" stroke-width="3" stroke-linecap="square" stroke-opacity="0.35" clip-path="url(#direction-D_C1-4-stbd-clip)" data-direction-revision="native-port-pink-stbd-green-v1" data-direction-half="STBD" data-direction-zero-x="1197" />
+<path id="vertical" d="M1197 100L1197 548" stroke="#BEBEBE" stroke-linecap="square" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="scale-container">
+<mask id="mask5_46927_2005" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="973" y="100" width="448" height="448">
+<g id="mask_2">
+<g id="Scale-mask">
+<path id="scale_3" fill-rule="evenodd" clip-rule="evenodd" d="M1197 159.5C1287.85 159.5 1361.5 233.149 1361.5 324C1361.5 414.851 1287.85 488.5 1197 488.5C1106.15 488.5 1032.5 414.851 1032.5 324C1032.5 233.149 1106.15 159.5 1197 159.5ZM1197 180.5C1117.75 180.5 1053.5 244.747 1053.5 324C1053.5 403.253 1117.75 467.5 1197 467.5C1276.25 467.5 1340.5 403.253 1340.5 324C1340.5 244.747 1276.25 180.5 1197 180.5Z" fill="white" stroke="black" />
+</g>
+</g>
+</mask>
+<g mask="url(#mask5_46927_2005)">
+<g id="Scale">
+<g id="primary-marks-container">
+<mask id="mask6_46927_2005" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="973" y="100" width="448" height="448">
+<g id="mask_3">
+<g id="Mask-radial-tick-marks-proportional">
+<path id="frame-size" d="M1197 156C1289.78 156 1365 231.216 1365 324C1365 416.784 1289.78 492 1197 492C1104.22 492 1029 416.784 1029 324C1029 231.216 1104.22 156 1197 156ZM1197 177C1115.81 177 1050 242.814 1050 324C1050 405.186 1115.81 471 1197 471C1278.19 471 1344 405.186 1344 324C1344 242.814 1278.19 177 1197 177Z" fill="black" />
+</g>
+</g>
+</mask>
+<g mask="url(#mask6_46927_2005)">
+<g id="primary-tick-marks_3">
+<path id="tick-marks_7" d="M1197 149V324M1197 324H1022M1197 324V499M1197 324H1372" stroke="#BEBEBE" />
+</g>
+</g>
+</g>
+<g id="main-marks-container">
+<mask id="mask7_46927_2005" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="973" y="100" width="448" height="448">
+<g id="mask_4">
+<g id="Mask-radial-tick-marks-proportional_2">
+<path id="frame-size_2" d="M1197 156C1289.78 156 1365 231.216 1365 324C1365 416.784 1289.78 492 1197 492C1104.22 492 1029 416.784 1029 324C1029 231.216 1104.22 156 1197 156ZM1197 180.5C1117.75 180.5 1053.5 244.747 1053.5 324C1053.5 403.253 1117.75 467.5 1197 467.5C1276.25 467.5 1340.5 403.253 1340.5 324C1340.5 244.747 1276.25 180.5 1197 180.5Z" fill="black" />
+</g>
+</g>
+</mask>
+<g mask="url(#mask7_46927_2005)">
+<g id="main-tick-marks">
+<path id="tick-marks_8" d="M1197 149V324M1197 324H1022M1197 324V499M1197 324H1372" stroke="#BEBEBE" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="bar-container">
+<mask id="mask8_46927_2005" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="973" y="100" width="448" height="448">
+<g id="mask_5">
+<g id="track-area">
+<path id="track_4" fill-rule="evenodd" clip-rule="evenodd" d="M1197 180.5C1276.25 180.5 1340.5 244.747 1340.5 324C1340.5 403.253 1276.25 467.5 1197 467.5C1117.75 467.5 1053.5 403.253 1053.5 324C1053.5 244.747 1117.75 180.5 1197 180.5ZM1197 222.5C1140.94 222.5 1095.5 267.943 1095.5 324C1095.5 380.057 1140.94 425.5 1197 425.5C1253.06 425.5 1298.5 380.057 1298.5 324C1298.5 267.943 1253.06 222.5 1197 222.5Z" fill="white" stroke="black" />
+</g>
+</g>
+</mask>
+<g mask="url(#mask8_46927_2005)">
+<g id="ROT-bar">
+<g id="bar_5">
+<g id="bar_6">
+<path d="M1197.0 180.5 A143.5 143.5 0 0 0 1185.7411197630543 180.94236260929614 L1189.0364017836237 222.8128906260875 A101.5 101.5 0 0 1 1197.0 222.5Z" fill="#9CC1F5" />
+<path d="M1197.0 180.5 A143.5 143.5 0 0 0 1185.7411197630543 180.94236260929614 L1189.0364017836237 222.8128906260875 A101.5 101.5 0 0 1 1197.0 222.5Z" fill="#9CC1F5" />
+</g>
+</g>
+</g>
+<g id="ROT-needle" transform="rotate(-39.00000000 1197 324) ">
+<g id="Instrument">
+<rect id="arrow-head" x="1275.39" y="203.755" width="7" height="42" rx="3.5" transform="rotate(34.5 1275.39 203.755)" fill="#2768ED" stroke="#9CC1F5" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Center-label">
+<g id="Frame 6497">
+<g id="Readout">
+<g id="readout">
+<g id="Value">
+<g id="value-container">
+<g id="Value_2">
+<g id="value-actual_4">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="36" font-weight="600" letter-spacing="0em" data-bound-value="-3.0"><tspan x="1169.5" y="320.091">-3.0</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="36" font-weight="600" letter-spacing="0em" data-bound-value="-3.0"><tspan x="1169.5" y="320.091">-3.0</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="instrument-label-unit-container">
+<g id="Unit">
+<g id="value-container_2" clip-path="url(#clip14_46927_2005)">
+<g id="Value_3">
+<text id="value-actual_5" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="1171" y="338.364">°/min</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="Source">
+<g id="button-container">
+<g id="content-container">
+<text id="SRC" fill="#535353" style="white-space: pre" xml:space="preserve" font-family="Noto Sans" font-size="11.5" letter-spacing="0em"><tspan x="1174" y="354.462">ROT 1</tspan></text>
+</g>
+<g id="drop-down-google">
+<path id="icon" d="M1209.95 348.667C1209.55 348.667 1209.35 348.667 1209.26 348.747C1209.17 348.816 1209.13 348.92 1209.14 349.026C1209.15 349.149 1209.29 349.292 1209.58 349.577L1211.62 351.623C1211.75 351.755 1211.82 351.821 1211.9 351.846C1211.96 351.868 1212.04 351.868 1212.1 351.846C1212.18 351.821 1212.25 351.755 1212.38 351.623L1214.42 349.577C1214.71 349.292 1214.85 349.149 1214.86 349.026C1214.87 348.92 1214.83 348.816 1214.75 348.747C1214.65 348.667 1214.45 348.667 1214.05 348.667H1209.95Z" fill="#535353" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 2323">
+<text id="ROT" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0.12em"><tspan x="989.494" y="115.318">ROT</tspan></text>
+</g>
+<text id="C1 rotation convention" fill="#595959" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="988" y="546.864">PORT (−)    |    (+) STBD</tspan></text>
+<text id="C1 scale/zero" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" letter-spacing="0em"><tspan x="1193" y="149.591">0</tspan></text>
+<text id="C1 scale/port" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" letter-spacing="0em"><tspan x="992" y="329.591">−60</tspan></text>
+<text id="C1 scale/starboard" fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" letter-spacing="0em"><tspan x="1374" y="329.591">+60</tspan></text>
+</g>
+<rect x="972.5" y="88.5" width="449" height="471" rx="11.5" stroke="#CBD5DB" />
+</g>
+</svg>

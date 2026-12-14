@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="224" viewBox="24 832 450 224" fill="none"><defs><clipPath id="clip22_46927_3">
+<rect width="47" height="19" fill="white" transform="translate(40 844)" />
+</clipPath>
+<clipPath id="clip23_46927_3">
+<rect width="47" height="19" fill="white" transform="translate(40 844)" />
+</clipPath>
+<clipPath id="clip24_46927_3">
+<rect width="152" height="152" fill="white" transform="translate(68.5 879)" />
+</clipPath>
+<clipPath id="clip25_46927_3">
+<rect width="77" height="34" fill="white" transform="translate(136.5 930)" />
+</clipPath>
+<clipPath id="clip26_46927_3">
+<rect width="152" height="56" fill="white" transform="translate(68.5 975)" />
+</clipPath>
+<clipPath id="clip27_46927_3">
+<rect width="152" height="152" fill="white" transform="translate(277.5 879)" />
+</clipPath>
+<clipPath id="clip28_46927_3">
+<rect width="75" height="34" fill="white" transform="translate(345.5 930)" />
+</clipPath>
+</defs><g id="AOI / Wind_S1">
+<rect x="24.5" y="832.5" width="449" height="223" rx="11.5" fill="#EAEAEA" />
+<rect x="24.5" y="832.5" width="449" height="223" rx="11.5" stroke="#CBD5DB" />
+<g id="Legends_3">
+<g id="LineLegends_3" clip-path="url(#clip22_46927_3)">
+<g id="Legend_3" clip-path="url(#clip23_46927_3)">
+<text id="Wind" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0.12em"><tspan x="40" y="859.318">Wind</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2177_3">
+<g id="Frame 2201">
+<g id="Frame 2201_2" clip-path="url(#clip24_46927_3)">
+<g id="Frame 2202">
+<text id="True / N" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0.12em" data-field="true_wind_reference"><tspan x="68.5" y="904.818">True / N</tspan></text>
+</g>
+<g id="Frame 2203">
+<text id="SPD" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="68.5" y="952.818">SPD</tspan></text>
+<g id="Frame 2205" clip-path="url(#clip25_46927_3)">
+<g id="25.7">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="true_wind_kn" text-anchor="end"><tspan x="196.953" y="957.182">17.0</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="true_wind_kn" text-anchor="end"><tspan x="196.953" y="957.182">17.0</tspan></text>
+</g>
+<text id="kn" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="199.953" y="951.364">kn</tspan></text>
+</g>
+</g>
+<g id="Frame 2205_2" clip-path="url(#clip26_46927_3)">
+<text id="FROM" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-field="wind_direction_semantics"><tspan x="68.5" y="1008.82">FROM</tspan></text>
+<g id="Frame 2205_3">
+<g id="127">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="true_wind_from_deg" text-anchor="end"><tspan x="213.051" y="1013.18">180.0</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="true_wind_from_deg" text-anchor="end"><tspan x="213.051" y="1013.18">180.0</tspan></text>
+</g>
+<text id="Â°_5" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="216.051" y="1007.36">°</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 6502_2">
+<rect width="1" height="116" transform="translate(248.5 897)" fill="#C2C2C2" />
+</g>
+<g id="Frame 2199">
+<g id="Frame 2201_3" clip-path="url(#clip27_46927_3)">
+<g id="Frame 2202_2">
+<text id="Rel. / bow" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0.12em" data-field="relative_wind_reference"><tspan x="277.5" y="904.818">Rel. / bow</tspan></text>
+</g>
+<g id="Frame 2203_2">
+<text id="SPD_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em"><tspan x="277.5" y="952.818">SPD</tspan></text>
+<g id="Frame 2205_4" clip-path="url(#clip28_46927_3)">
+<g id="18.3">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="relative_wind_kn" text-anchor="end"><tspan x="403.953" y="957.182">25.4</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="relative_wind_kn" text-anchor="end"><tspan x="403.953" y="957.182">25.4</tspan></text>
+</g>
+<text id="kn_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="406.953" y="951.364">kn</tspan></text>
+</g>
+</g>
+<g id="Frame 2205_5">
+<text id="FROM_2" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" letter-spacing="0em" data-field="wind_direction_semantics"><tspan x="277.5" y="1008.82">FROM</tspan></text>
+<g id="Frame 2205_6">
+<g id="95">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="relative_wind_from_bow_deg" text-anchor="end"><tspan x="410.051" y="1013.18">316.4</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em" data-field="relative_wind_from_bow_deg" text-anchor="end"><tspan x="410.051" y="1013.18">316.4</tspan></text>
+</g>
+<text id="Â°_6" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="413.051" y="1007.36">°</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

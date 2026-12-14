@@ -1,5 +1,6 @@
 import { bioflowFilm } from "../data/bioflow";
 import { pawmindFilm } from "../data/pawmind";
+import { conningStudio } from "../data/conningStudio";
 
 export type Language = "zh" | "en";
 export type Localized = { zh: string; en: string };
@@ -28,6 +29,8 @@ export type CatalogItem = {
   caseHref?: string;
   /** An interactive exhibit opens from the introduction, ahead of the design notes. */
   exhibitLink?: Localized;
+  /** A standalone prototype can coexist with the original case study. */
+  exhibitHref?: string;
 };
 export type CatalogShelf = {
   id: ShelfId;
@@ -43,7 +46,7 @@ export type CatalogShelf = {
 export const localized = (value: Localized, language: Language) => value[language];
 export function casePath(item: CatalogItem, language: Language) {
   if (!item.caseHref) return "projects.html#case/" + item.id;
-  const bilingual = item.caseHref === "/projects/su7" || !!item.exhibitLink;
+  const bilingual = item.caseHref === "/projects/su7" || (!!item.exhibitLink && !item.exhibitHref);
   return bilingual && language === "en" ? item.caseHref + "?lang=en" : item.caseHref;
 }
 const text = (zh: string, en: string): Localized => ({ zh, en });
@@ -79,13 +82,14 @@ export const SHELVES: CatalogShelf[] = [
         title: text("船舶驾控台", "Conning Display"),
         subtitle: text("用视觉注意力组织航行信息", "Navigation shaped by visual attention"),
         year: "2026", role: text("HMI 设计 / 人因研究", "HMI design / Human factors research"),
-        tools: ["Figma", "Tobii Pro Lab", "Python"],
-        summary: text("以视觉注意力与眼动评估为线索，重构船舶驾控台的核心信息层级，让界面响应航行场景与操作任务。", "A maritime HMI study connecting visual attention, eye-tracking evaluation and scenario-based information hierarchy."),
-        cover: null, videoUrl: null, duration: null, caseHref: "/projects/conning-display",
+        tools: ["Figma", "Tobii Pro Lab", "Python", "React"],
+        summary: conningStudio.summary,
+        cover: conningStudio.cover, videoUrl: null, duration: null, caseHref: conningStudio.caseHref,
+        exhibitLink: conningStudio.label, exhibitHref: conningStudio.href,
         accordions: accordions(
           text("高负荷航行任务要求操作者快速辨识航向、航速与告警。研究关注密集信息与任务优先级之间的关系。", "High-load navigation requires quick recognition of heading, speed and alerts. The study considers dense information in relation to task priorities."),
           text("把核心航行信息拆解为组件，并围绕港内航行、靠泊等场景调整尺寸、位置、表现形态与对比度。", "Core navigation data becomes a component system, with size, position, visual form and contrast adapted to harbor navigation and berthing."),
-          text("使用 Figma 构建界面，结合 Tobii Pro Lab 与 Python 分析 RFT、TTFF、AFC 指标。完整案例保留研究过程与页面展示。", "Figma supports interface construction; Tobii Pro Lab and Python support RFT, TTFF and AFC analysis. The full case retains the research and design documentation."),
+          text("使用 Figma 设计仪表，用 Tobii Pro Lab 和 Python 分析眼动数据。E-GDTA Studio 将研究发现转化为可操作的设计建议，匹配度表示当前配置符合建议的比例。", "I designed the instruments in Figma and analyzed gaze data with Tobii Pro Lab and Python. E-GDTA Studio turns these findings into design guidance. The match score shows how many recommendations the layout meets."),
         ),
       },
       {

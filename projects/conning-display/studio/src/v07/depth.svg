@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="224" viewBox="972 584 450 224" fill="none"><defs><clipPath id="clip28_46927_2005">
+<rect width="56" height="19" fill="white" transform="translate(988 596)" />
+</clipPath>
+<clipPath id="clip29_46927_2005">
+<rect width="56" height="19" fill="white" transform="translate(988 596)" />
+</clipPath>
+<clipPath id="clip30_46927_2005">
+<rect width="239" height="172" fill="white" transform="translate(988.5 623)" />
+</clipPath>
+<clipPath id="clip31_46927_2005">
+<rect width="174" height="172" fill="white" transform="translate(1231.5 623)" />
+</clipPath>
+<clipPath id="clip32_46927_2005">
+<rect width="20" height="14" fill="white" transform="translate(1327.5 689)" />
+</clipPath>
+</defs><g id="AOI / Depth_S1">
+<rect x="972.5" y="584.5" width="449" height="223" rx="11.5" fill="#EAEAEA" />
+<rect x="972.5" y="584.5" width="449" height="223" rx="11.5" stroke="#CBD5DB" />
+<g id="Legends_3">
+<g id="LineLegends_3" clip-path="url(#clip28_46927_2005)">
+<g id="Legend_3" clip-path="url(#clip29_46927_2005)">
+<text id="Depth" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0.12em"><tspan x="988" y="611.318">Depth</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2177_3">
+<g id="Frame 2178" clip-path="url(#clip30_46927_2005)">
+<g id="Chart&amp;Axis">
+<g id="MainChart">
+<g id="Graphi&amp;Grid">
+<g id="xLines">
+<line id="Line" x1="989" y1="627.5" x2="1163" y2="627.5" stroke="#00001A" stroke-opacity="0.15" />
+<line id="Line_2" x1="989" y1="668.75" x2="1163" y2="668.75" stroke="#00001A" stroke-opacity="0.15" />
+<line id="Line_3" x1="989" y1="710" x2="1163" y2="710" stroke="#00001A" stroke-opacity="0.15" />
+<line id="Line_4" x1="989" y1="751.25" x2="1163" y2="751.25" stroke="#00001A" stroke-opacity="0.15" />
+<line id="Line_5" x1="989" y1="792.5" x2="1163" y2="792.5" stroke="#00001A" stroke-opacity="0.3" />
+</g>
+<g id="LineArea">
+<g id="LineGroup0">
+<path id="singleLine0" d="M989 720C989 720 1008.14 709.294 1018 698.667C1027.86 688.039 1034.67 672 1047 672C1059.33 672 1066.14 678.933 1076 688C1085.86 697.067 1092.67 704 1105 704C1117.33 704 1124.14 696.592 1134 693.333C1143.86 690.075 1163 688 1163 688" stroke="#537FF1" stroke-width="2" />
+</g>
+</g>
+</g>
+<g id="Arrow bar">
+<mask id="path-220-outside-5_46927_2005" maskUnits="userSpaceOnUse" x="1162" y="627" width="16" height="166" fill="black">
+<rect fill="white" x="1162" y="627" width="16" height="166" />
+<path d="M1163 628H1177V792H1163V628Z" />
+</mask>
+<path d="M1163 628H1177V792H1163V628Z" fill="white" />
+<path d="M1163 628V627H1162V628H1163ZM1177 628H1178V627H1177V628ZM1177 792V793H1178V792H1177ZM1163 792H1162V793H1163V792ZM1163 628V629H1177V628V627H1163V628ZM1177 628H1176V792H1177H1178V628H1177ZM1177 792V791H1163V792V793H1177V792ZM1163 792H1164V628H1163H1162V792H1163Z" fill="#D9D9D9" mask="url(#path-220-outside-5_46927_2005)" />
+<g id="bar_7">
+<g id="Arrow_15">
+<line id="Line 1" x1="1165.5" y1="687.5" x2="1174.5" y2="687.5" stroke="#0070D6" stroke-width="5" stroke-linecap="round" />
+</g>
+</g>
+</g>
+<g id="bar-tickmarks">
+<g id="Ruler">
+<g id="Primary tickmarks">
+<path id="Tickmarks_2" d="M1185 710L1177 710M1185 792.5L1177 792.5M1185 627.5L1177 627.5" stroke="#707070" />
+</g>
+</g>
+</g>
+</g>
+<g id="yAxisRight">
+<text id="0_2" fill="black" fill-opacity="0.7" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="1189" y="639.864">0</tspan></text>
+<text id="50" fill="black" fill-opacity="0.7" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="1189" y="677.614">50</tspan></text>
+<text id="100" fill="black" fill-opacity="0.7" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="1189" y="715.364">100</tspan></text>
+<text id="150" fill="black" fill-opacity="0.7" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="1189" y="753.114">150</tspan></text>
+<text id="200" fill="black" fill-opacity="0.7" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="1189" y="790.864">200</tspan></text>
+</g>
+</g>
+</g>
+<g id="Frame 2179" clip-path="url(#clip31_46927_2005)">
+<g id="Frame 1">
+<g id="Frame 330">
+<path d="M1234 692.64C1234 680.794 1234 674.871 1236.98 670.697C1238.01 669.263 1239.26 668.007 1240.7 666.982C1244.87 664 1250.79 664 1262.64 664H1374.36C1386.21 664 1392.13 664 1396.3 666.982C1397.74 668.007 1398.99 669.263 1400.02 670.697C1403 674.871 1403 680.794 1403 692.64V728H1234V692.64Z" fill="#FAFAFA" />
+<g id="Frame 331">
+<g id="75">
+<text fill="#1D1E1F" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="1289.5" y="706.182">75</tspan></text>
+<text fill="black" fill-opacity="0.17" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="28" font-weight="600" letter-spacing="0em"><tspan x="1289.5" y="706.182">75</tspan></text>
+</g>
+</g>
+<g id="Frame 332" clip-path="url(#clip32_46927_2005)">
+<text id="m" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="1332.29" y="700.364">m</tspan></text>
+</g>
+</g>
+<g id="Dropdown">
+<rect width="169" height="26" transform="translate(1234 728)" fill="#E0E0E0" />
+<g id="Button">
+<g id="button">
+<g id="content">
+<g id="textbox">
+<text id="label" fill="#666666" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="500" letter-spacing="0em"><tspan x="1237.5" y="746.818">Below Transducer</tspan></text>
+</g>
+</g>
+<g id="trailing-icon">
+<path id="Icon_7" d="M1390.5 739L1395.5 744L1400.5 739H1390.5Z" fill="black" fill-opacity="0.55" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>
