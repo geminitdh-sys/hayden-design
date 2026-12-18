@@ -3,6 +3,7 @@ import { intents, levels, level, views, readout, createModel, localizeModel } fr
 import { brand, symbols, cameras, icons, svg } from './icons.js'
 import { guidance, createConcierge } from './concierge.js'
 import { ambience } from './sound.js'
+import { musicPicker } from './music.js'
 import { showFallback } from './fallback.js'
 import { t, switchLanguage } from './language.js'
 import './language.css'
@@ -25,7 +26,7 @@ $('#ui').innerHTML = `
   </nav>
   <div class="tools">
     ${tool('language', 'Switch to English', 'EN')}
-    ${tool('sound', '开启空间音景', icons.muted)}
+    ${tool('sound', '空间音乐', '')}
     ${tool('guide', '交互指南', icons.help)}
     ${tool('full', '进入全屏', icons.full)}
   </div>
@@ -56,6 +57,7 @@ ${guidance}
   <div class="logo">${brand}<span>SOMA</span></div>
   <h2 id="guideTitle" data-en="Living with SOMA">与空间相处</h2>
   <dl>
+    <dt data-en="Music">音乐</dt><dd data-en="Open Music in the top right and choose a piece. Pause or adjust the volume there. Changing the room keeps your selection.">点右上角音符，选一首纯音乐播放。可随时暂停、调节音量。切换空间意图时会保留当前曲目。</dd>
     <dt data-en="SOMA">管家</dt><dd data-en="Hover over the floating form and tap to wake SOMA. You can also open the roof, change the sky, frost the glass or summon the drones directly.">靠近悬浮体，点击唤醒指令。你也可以直接开启天穹、切换天色、雾化玻璃或召唤微机群。</dd>
     <dt data-en="Sky">观景</dt><dd data-en="Tap the time of day to cycle through skies or use the arrow to choose one. Open the roof during Polar night to see the Milky Way.">点击天色名称切换到下一时段，用旁边的箭头选择任意时段。在极夜开启天穹，就能仰望银河。</dd>
     <dt data-en="Intent">意图</dt><dd data-en="Sanctuary quiets notifications. Synthesis maps your ideas in space. Care reveals room scans and the paths of the cleaning drones.">选择静谧修复，让外界信息安静下来。深度共创展开思维拓扑，自主维护则显现扫描层与微型机器人的清扫轨迹。</dd>
@@ -86,7 +88,6 @@ function intent(i) {
   choose('intent', i)
   $('h1').textContent = intents[i].name
   $('h1').classList.toggle('long', i === 2)
-  audio.tune(i)
   status()
 }
 function tune(n) {
@@ -132,12 +133,7 @@ $('dialog').addEventListener('click', (event) => {
   )
     $('dialog').close()
 })
-$('#sound').onclick = async (e) => {
-  const btn = e.currentTarget
-  const playing = await audio.toggle(model.intent)
-  btn.setAttribute('aria-pressed', String(playing))
-  syncTools()
-}
+musicPicker(audio)
 if (!document.fullscreenEnabled) $('#full').hidden = true
 $('#full').onclick = async () => {
   if (document.fullscreenElement) await document.exitFullscreen()
@@ -145,9 +141,7 @@ $('#full').onclick = async () => {
 }
 function syncTools() {
   const full = document.fullscreenElement
-  const playing = $('#sound').getAttribute('aria-pressed') === 'true'
   setTool($('#full'), full ? t('退出全屏', 'Exit fullscreen') : t('进入全屏', 'Enter fullscreen'), full ? icons.exit : icons.full)
-  setTool($('#sound'), playing ? t('关闭空间音景', 'Mute soundscape') : t('开启空间音景', 'Play soundscape'), playing ? icons.sound : icons.muted)
 }
 document.addEventListener('fullscreenchange', syncTools)
 

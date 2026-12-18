@@ -4,7 +4,7 @@
 }
 .preview #ui { background: none; }
 .preview #space, .preview #guidance, .preview #loading, .preview footer,
-.preview .views, .preview .tools button:not(#language) { display: none; }
+.preview .views, .preview .tools button:not(#language):not(#sound) { display: none; }
 .preview header { grid-template-columns: 1fr auto; }
 .preview .film {
   min-height: 100%;

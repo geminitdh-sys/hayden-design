@@ -1,0 +1,319 @@
+/* Keep the room interactive outside the small, non-modal player. */
+#ui header:has(#music:not([hidden])) {
+  z-index: 5;
+}
+.tools #sound {
+  gap: 7px;
+  width: auto;
+  min-width: 36px;
+}
+.tools #sound span {
+  font-size: 13px;
+  letter-spacing: 0.055em;
+}
+.tools #sound:is([aria-expanded='true'], [data-playing='true']) {
+  color: var(--accent);
+  opacity: 1;
+}
+#music {
+  position: absolute;
+  z-index: 8;
+  right: 0;
+  top: calc(100% + 16px);
+  width: min(316px, calc(100vw - 2 * var(--side)));
+  max-height: calc(100dvh - var(--top) - 135px);
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid #ffffff4a;
+  border-radius: 23px;
+  background: linear-gradient(133deg, #303b3fe3, #20292ceb);
+  box-shadow:
+    inset 0 1px 1px #ffffff15,
+    0 18px 60px #0f1e2530;
+  backdrop-filter: blur(30px) saturate(0.68);
+  color: #f9fcfb;
+  pointer-events: auto;
+  text-align: left;
+  font-size: 14px;
+  transform-origin: top right;
+  animation: musicIn 0.25s ease-out both;
+}
+@keyframes musicIn {
+  from {
+    transform: translateY(-5px) scale(0.985);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+#music :is(button, input):focus-visible {
+  outline-offset: 2px;
+}
+.musicHeading,
+.musicControls,
+#closeMusic,
+#playMusic,
+.musicMark {
+  display: flex;
+  align-items: center;
+}
+.musicHeading {
+  justify-content: space-between;
+  padding: 0 2px 8px 10px;
+}
+.musicHeading strong {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+#closeMusic,
+#playMusic,
+.musicMark {
+  justify-content: center;
+  border-radius: 50%;
+}
+#closeMusic {
+  width: 32px;
+  height: 32px;
+  color: #ffffffca;
+}
+#closeMusic:hover,
+.pieces button:hover {
+  background: #ffffff11;
+}
+#closeMusic svg {
+  height: 17px;
+}
+.pieces {
+  display: grid;
+  gap: 3px;
+}
+.pieces button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 13px;
+  height: 63px;
+  padding: 0 15px 0 10px;
+  border-radius: 15px;
+  transition:
+    background-color 0.26s,
+    transform 0.28s;
+}
+.pieces button:active {
+  transform: scale(0.985);
+}
+.pieces [aria-pressed='true'] {
+  background-color: #d0f4ef1a;
+  color: var(--accent);
+}
+.musicMark {
+  height: 37px;
+  width: 37px;
+  border: 1px solid #ffffff26;
+  color: #fff5e9;
+  background: linear-gradient(150deg, #debfa677, #dfc7a809);
+}
+.musicMark svg {
+  height: 21px;
+  stroke-width: 1.25;
+}
+[data-track='tide'] .musicMark {
+  color: #dcfff7;
+  background: linear-gradient(150deg, #84d5cb72, #8bdad505);
+}
+[data-track='orbit'] .musicMark {
+  color: #e9e8ff;
+  background: linear-gradient(150deg, #b5b9f479, #a898e310);
+}
+.record {
+  display: grid;
+  gap: 3px;
+}
+.record b {
+  font-weight: 450;
+  letter-spacing: 0.045em;
+}
+.record small {
+  font-size: 11.5px;
+  color: #f1f7f6bc;
+  letter-spacing: 0.04em;
+}
+.length,
+.levelValue {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #f1f7f6c9;
+}
+.length {
+  margin-left: auto;
+}
+.musicBars {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  height: 22px;
+  margin-left: auto;
+}
+#music[data-playing='true'] [aria-pressed='true'] .musicBars {
+  display: flex;
+}
+#music[data-playing='true'] [aria-pressed='true'] .length {
+  display: none;
+}
+#music[data-playing='false'] [aria-pressed='true'] .length {
+  color: var(--accent);
+}
+.tools #sound[data-muted='true'] {
+  opacity: 0.65;
+}
+.musicBars i {
+  height: 6px;
+  background: currentColor;
+  width: 2px;
+  border-radius: 1px;
+}
+.musicBars i:nth-child(2n) {
+  height: 13px;
+  animation-delay: -0.6s;
+}
+.musicBars i:nth-child(3) {
+  height: 19px;
+  animation-delay: -0.34s;
+}
+.musicBars i:nth-child(4) {
+  animation-delay: -0.14s;
+}
+#music[data-playing='true'] .musicBars i {
+  animation-name: musicMeter;
+  animation-duration: 0.88s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes musicMeter {
+  0% {
+    transform: scaleY(0.26);
+  }
+  52% {
+    transform: scaleY(1.05);
+  }
+  100% {
+    transform: scaleY(0.54);
+  }
+}
+.musicControls {
+  gap: 12px;
+  margin: 10px 8px 0;
+  padding: 13px 0 3px;
+  border-top: 1px solid #ffffff26;
+}
+#playMusic {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  color: #233336;
+  background: #e0f7f1;
+}
+#playMusic:hover {
+  background: white;
+}
+#playMusic svg {
+  height: 21px;
+}
+.musicWait {
+  border: 1.5px solid #47575652;
+  border-top-color: #233336;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  animation: musicLoad 1s linear infinite;
+}
+@keyframes musicLoad {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.levelMark svg {
+  height: 17px;
+}
+.levelValue {
+  width: 34px;
+  text-align: right;
+  flex: none;
+}
+#musicVolume {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  background: linear-gradient(to right, var(--accent) var(--gain), #ffffff3d var(--gain)) center / 100%
+    2px no-repeat;
+}
+#musicVolume::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 1px 6px #1117;
+}
+#musicVolume::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  border: none;
+}
+.musicNotice:not(:empty) {
+  padding: 8px;
+  color: #ffe1ca;
+  font-size: 12px;
+}
+@media (max-width: 1120px) {
+  .tools #sound span {
+    display: none;
+  }
+  .tools #sound {
+    width: 32px;
+    min-width: 0;
+  }
+}
+@media (orientation: portrait) and (max-width: 480px) {
+  #music {
+    width: 100%;
+    top: calc(100% + 12px);
+  }
+}
+@media (max-width: 369px), (orientation: landscape) and (max-width: 690px) {
+  .tools #sound {
+    width: 26px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #music {
+    top: calc(100% + 5px);
+    padding: 7px;
+    width: 278px;
+    max-height: calc(100dvh - var(--top) - 46px);
+  }
+  .musicHeading {
+    padding-bottom: 1px;
+  }
+  .pieces button {
+    height: 44px;
+  }
+  .musicMark {
+    width: 30px;
+    height: 30px;
+  }
+  .record {
+    gap: 0;
+  }
+  .musicControls {
+    margin-top: 5px;
+    padding-top: 5px;
+  }
+}
